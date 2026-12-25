@@ -29,6 +29,9 @@ jobs:
           9.0.x
           10.0.x
 
+    - name: Select the .NET 10 SDK for MAUI
+      run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+
     - name: Install MAUI workload
       run: dotnet workload install maui
 
