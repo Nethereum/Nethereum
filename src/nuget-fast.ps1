@@ -59,7 +59,7 @@ $projects = @(
     "Nethereum.Model"
     "Nethereum.StandardNonFungibleTokenERC721"
     "Nethereum.Besu"
-    "Nethereum.RSK"
+    "Nethereum.Rsk"
     "Nethereum.BlockchainProcessing"
     "Nethereum.Signer.EIP712"
     "Nethereum.GnosisSafe"
