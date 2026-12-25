@@ -189,7 +189,7 @@ foreach ($nativeProject in $nativeProjects) {
         dotnet pack $nativeCsproj -c $Configuration --include-symbols -p:SymbolPackageFormat=snupkg @props -o $nativeArtifacts
         if ($LASTEXITCODE -ne 0) { Write-Host "$nativeProject pack failed" -ForegroundColor Red; exit 1 }
     } else {
-        Write-Host "  SKIP: $nativeProject (not found)" -ForegroundColor Yellow
+        throw "Native project not found: $nativeProject"
     }
 }
 
@@ -200,7 +200,7 @@ foreach ($p in $projects) {
     if ($path -and (Test-Path $path)) {
         $csprojPaths += $path
     } else {
-        Write-Host "  SKIP: $p (not found)" -ForegroundColor Yellow
+        throw "Package project not found: $p"
     }
 }
 
