@@ -60,6 +60,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: nuget-packages
+        if-no-files-found: error
         path: src/packages/*.nupkg
         retention-days: 30
 
