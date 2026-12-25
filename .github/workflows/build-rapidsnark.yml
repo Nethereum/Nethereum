@@ -23,7 +23,7 @@ jobs:
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
-          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake make m4 diffutils tar xz curl
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake make m4 diffutils tar xz curl git
 
       - name: Clone rapidsnark
         run: git clone --recursive https://github.com/iden3/rapidsnark.git ../rapidsnark

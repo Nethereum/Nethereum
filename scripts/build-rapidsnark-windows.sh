@@ -3,7 +3,7 @@
 #
 # Prerequisites (one-time):
 #   winget install MSYS2.MSYS2
-#   C:/msys64/usr/bin/bash.exe -lc "pacman -S --noconfirm mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake make m4 diffutils tar xz"
+#   C:/msys64/usr/bin/bash.exe -lc "pacman -S --noconfirm mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake make m4 diffutils tar xz curl git"
 #
 # Usage:
 #   C:/msys64/usr/bin/env.exe MSYSTEM=MINGW64 C:/msys64/usr/bin/bash.exe -l scripts/build-rapidsnark-windows.sh
