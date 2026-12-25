@@ -45,14 +45,6 @@ jobs:
         $suffix = "ci.$ts.$sha"
         echo "SUFFIX=$suffix" >> $env:GITHUB_OUTPUT
 
-    - name: Pack Herumi to nativeartifacts
-      shell: pwsh
-      run: |
-        $suffix = "${{ steps.suffix.outputs.SUFFIX }}"
-        $props = @("-c", "Release", "--include-symbols", "-p:SymbolPackageFormat=snupkg", "-o", "nativeartifacts")
-        if ($suffix) { $props += "/property:ReleaseSuffix=$suffix" }
-        dotnet pack src/Nethereum.Signer.Bls.Herumi/Nethereum.Signer.Bls.Herumi.csproj @props
-
     - name: Build & Pack
       shell: pwsh
       run: |
