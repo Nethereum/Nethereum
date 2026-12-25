@@ -65,7 +65,7 @@ jobs:
         retention-days: 30
 
     - name: Push to GitHub Packages
-      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master' && !github.event.repository.fork
       shell: pwsh
       run: |
         dotnet nuget add source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" `
