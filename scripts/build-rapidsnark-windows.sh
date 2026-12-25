@@ -35,38 +35,7 @@ git submodule update --init --recursive
 if [ ! -f depends/gmp/package/lib/libgmp.a ]; then
     bash build_gmp.sh windows
 fi
+make windows_x86_64
 
-# ---- Build rapidsnark ----
-echo ""
-echo "=== Building rapidsnark DLL ==="
-cd "$RAPIDSNARK_DIR"
-
-rm -rf build_prover_win
-mkdir build_prover_win && cd build_prover_win
-
-cmake .. -G "MSYS Makefiles" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX=../package_win \
-    -DUSE_ASM=NO \
-    -DUSE_OPENMP=OFF \
-    -DBUILD_TESTS=OFF \
-    -DCMAKE_CXX_FLAGS="-Duint=unsigned -std=c++17" \
-    -DCMAKE_C_FLAGS="-std=gnu17 -Duint=unsigned" \
-    -DCMAKE_SHARED_LINKER_FLAGS="-static-libgcc -static-libstdc++ -static"
-
-make -j"$(nproc)" rapidsnark
-
-# ---- Copy to Nethereum runtimes ----
-echo ""
-echo "=== Copying DLL ==="
 mkdir -p "$OUTPUT_DIR"
-cp src/librapidsnark.dll "$OUTPUT_DIR/rapidsnark.dll"
-
-echo ""
-echo "=== Build complete ==="
-ls -lh "$OUTPUT_DIR/rapidsnark.dll"
-
-# Verify no MinGW runtime dependencies
-echo ""
-echo "DLL dependencies:"
-objdump -p "$OUTPUT_DIR/rapidsnark.dll" | grep "DLL Name" || true
+cp build_prover_windows_x86_64/src/librapidsnark.dll "$OUTPUT_DIR/rapidsnark.dll"
