@@ -32,44 +32,11 @@ fi
 cd "$RAPIDSNARK_DIR"
 git submodule update --init --recursive
 
-# ---- Step 1: Build GMP ----
-echo ""
-echo "=== Building GMP 6.3.0 ==="
-GMP_DIR="$RAPIDSNARK_DIR/depends/gmp"
-
-if [ -f "$GMP_DIR/package/lib/libgmp.a" ]; then
-    echo "GMP already built, skipping."
-else
-    cd "$GMP_DIR"
-
-    # Download GMP if needed
-    GMP_ARCHIVE="gmp-6.3.0.tar.xz"
-    if [ ! -f "$GMP_ARCHIVE" ]; then
-        echo "Downloading GMP..."
-        curl -L -O "https://ftpmirror.gnu.org/gmp/$GMP_ARCHIVE" || \
-        curl -L -O "https://gmplib.org/download/gmp/$GMP_ARCHIVE" || \
-        curl -L -O "https://ftp.gnu.org/gnu/gmp/$GMP_ARCHIVE"
-    fi
-
-    if [ ! -d "gmp" ]; then
-        tar -xf "$GMP_ARCHIVE"
-        mv gmp-6.3.0 gmp
-    fi
-
-    cd gmp
-    rm -rf build_win package
-
-    mkdir build_win && cd build_win
-    # -std=gnu17 required for GCC 14+/15+ compat with GMP configure tests
-    CC=gcc CFLAGS="-O2 -std=gnu17" ../configure \
-        --prefix="$GMP_DIR/package" \
-        --with-pic --disable-fft --disable-assembly
-    make -j"$(nproc)"
-    make install
-    echo "GMP installed to $GMP_DIR/package"
+if [ ! -f depends/gmp/package/lib/libgmp.a ]; then
+    bash build_gmp.sh windows
 fi
 
-# ---- Step 2: Build rapidsnark ----
+# ---- Build rapidsnark ----
 echo ""
 echo "=== Building rapidsnark DLL ==="
 cd "$RAPIDSNARK_DIR"
@@ -89,7 +56,7 @@ cmake .. -G "MSYS Makefiles" \
 
 make -j"$(nproc)" rapidsnark
 
-# ---- Step 3: Copy to Nethereum runtimes ----
+# ---- Copy to Nethereum runtimes ----
 echo ""
 echo "=== Copying DLL ==="
 mkdir -p "$OUTPUT_DIR"
