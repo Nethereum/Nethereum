@@ -207,13 +207,14 @@ foreach ($p in $projects) {
 # Step 2: Parallel restore (shared lock can conflict, so restore first)
 Write-Host "`n=== Step 2: Restoring all projects ===" -ForegroundColor Cyan
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
-dotnet restore (Join-Path $scriptDir ".." | Join-Path -ChildPath "Nethereum.AllPackages.sln") @props --nologo -v q 2>&1 | Out-Null
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "  Solution restore failed, falling back to per-project restore" -ForegroundColor Yellow
-    $csprojPaths | ForEach-Object -ThrottleLimit $MaxParallel -Parallel {
-        dotnet restore $_ $using:propsArr --nologo -v q 2>&1 | Out-Null
-    }
-}
+$solution = Join-Path $nativeArtifacts "Nethereum.AllPackages.slnx"
+dotnet new sln --format slnx -n Nethereum.AllPackages -o $nativeArtifacts --force
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+dotnet sln $solution add --include-references false @csprojPaths
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+dotnet restore $solution -p:Configuration=$Configuration @props --nologo -v q
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host "Restore phase: $($sw.Elapsed.TotalSeconds.ToString('F1'))s" -ForegroundColor Cyan
 
 # Step 3: Parallel build
