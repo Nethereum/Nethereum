@@ -1,5 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+scripts/build-rapidsnark-windows.sh text eol=lf
 *.sol linguist-language=Solidity
 
 # Custom for Visual Studio
