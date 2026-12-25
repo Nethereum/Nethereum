@@ -13,9 +13,8 @@ $nativeArtifacts = Join-Path $repoRoot "nativeartifacts"
 if ($MaxParallel -le 0) { $MaxParallel = [Environment]::ProcessorCount }
 Write-Host "Using $MaxParallel parallel threads" -ForegroundColor Cyan
 
-$propsArr = @("/property:TargetNet35=false")
-if ($ReleaseSuffix) { $propsArr += "/property:ReleaseSuffix=$ReleaseSuffix" }
-$props = $propsArr
+$props = @("/property:TargetNet35=false")
+if ($ReleaseSuffix) { $props += "/property:ReleaseSuffix=$ReleaseSuffix" }
 
 # All projects to pack (same list as nuget.bat)
 $projects = @(
@@ -216,23 +215,10 @@ Write-Host "`n=== Step 2: Restore and build all projects ===" -ForegroundColor C
 dotnet build $solution -c $Configuration @props -m:$MaxParallel --nologo -v q
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-# Step 3: Parallel pack (--no-build = fast)
-Write-Host "`n=== Step 3: Packing (no-build, parallel x$MaxParallel) ===" -ForegroundColor Cyan
-if (-not (Test-Path $outputDir)) { New-Item -ItemType Directory -Path $outputDir | Out-Null }
-
-$sw = [System.Diagnostics.Stopwatch]::StartNew()
-$packResults = [System.Collections.Concurrent.ConcurrentDictionary[string, bool]]::new()
-
-$csprojPaths | ForEach-Object -ThrottleLimit $MaxParallel -Parallel {
-    $csproj = $_
-    $name = [System.IO.Path]::GetFileNameWithoutExtension($csproj)
-    $pr = $using:packResults
-    $output = dotnet pack $csproj -c $using:Configuration --no-build --no-restore --include-symbols -p:SymbolPackageFormat=snupkg $using:propsArr --nologo -v q -o $using:outputDir 2>&1
-    $pr[$name] = ($LASTEXITCODE -eq 0)
-}
-
-$packed = ($packResults.Values | Where-Object { $_ }).Count
-Write-Host "Pack phase: $($sw.Elapsed.TotalSeconds.ToString('F1'))s ($packed packages)" -ForegroundColor Cyan
+Write-Host "`n=== Step 3: Pack all projects ===" -ForegroundColor Cyan
+dotnet pack $solution -c $Configuration @props -m:$MaxParallel --no-build --include-symbols `
+    -p:SymbolPackageFormat=snupkg -p:PackageOutputPath=$outputDir --nologo -v q
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 # Summary
 $nupkgCount = (Get-ChildItem -Path $outputDir -Filter "*.nupkg" -ErrorAction SilentlyContinue).Count
