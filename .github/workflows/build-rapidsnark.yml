@@ -106,11 +106,11 @@ jobs:
         run: |
           mkdir -p src/Nethereum.ZkProofs.RapidSnark/runtimes/{win-x64,linux-x64,osx-arm64}/native
           cp native-artifacts/rapidsnark-win-x64/rapidsnark.dll \
-             src/Nethereum.ZkProofs.RapidSnark/runtimes/win-x64/native/ 2>/dev/null || true
+             src/Nethereum.ZkProofs.RapidSnark/runtimes/win-x64/native/
           cp native-artifacts/rapidsnark-linux-x64/librapidsnark.so \
-             src/Nethereum.ZkProofs.RapidSnark/runtimes/linux-x64/native/ 2>/dev/null || true
+             src/Nethereum.ZkProofs.RapidSnark/runtimes/linux-x64/native/
           cp native-artifacts/rapidsnark-osx-arm64/librapidsnark.dylib \
-             src/Nethereum.ZkProofs.RapidSnark/runtimes/osx-arm64/native/ 2>/dev/null || true
+             src/Nethereum.ZkProofs.RapidSnark/runtimes/osx-arm64/native/
 
       - name: Build and test
         run: |
