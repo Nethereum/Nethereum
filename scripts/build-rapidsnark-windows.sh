@@ -22,14 +22,14 @@ echo "=== Nethereum rapidsnark Windows build ==="
 echo "rapidsnark source: $RAPIDSNARK_DIR"
 echo "output dir:        $OUTPUT_DIR"
 
+# Use the Windows port documented in Nethereum.ZkProofs.RapidSnark. It includes
+# the MinGW file loader and the thread-pool shutdown fix in its ffiasm submodule.
 if [ ! -d "$RAPIDSNARK_DIR" ]; then
-    echo "Cloning iden3/rapidsnark..."
-    git clone --recursive https://github.com/iden3/rapidsnark.git "$RAPIDSNARK_DIR"
+    git clone -c core.autocrlf=false --no-checkout https://github.com/Nethereum/rapidsnark.git "$RAPIDSNARK_DIR"
+    git -C "$RAPIDSNARK_DIR" checkout --detach 660e84cc517b7f63fbb4467740adada5294f9f30
 fi
 
 cd "$RAPIDSNARK_DIR"
-
-# Ensure submodules
 git submodule update --init --recursive
 
 # ---- Step 1: Build GMP ----
@@ -69,235 +69,7 @@ else
     echo "GMP installed to $GMP_DIR/package"
 fi
 
-# ---- Step 2: Apply Windows portability patches ----
-echo ""
-echo "=== Applying Windows patches ==="
-cd "$RAPIDSNARK_DIR"
-
-# Fix u_int types (BSD → standard C++) in all source files
-fix_uint_types() {
-    local file="$1"
-    if grep -q 'u_int' "$file" 2>/dev/null; then
-        sed -i 's/u_int64_t/uint64_t/g; s/u_int32_t/uint32_t/g' "$file"
-        echo "  Fixed u_int types in $file"
-    fi
-}
-
-for f in src/binfile_utils.hpp src/binfile_utils.cpp src/zkey_utils.hpp \
-         src/wtns_utils.hpp src/prover.cpp src/groth16.hpp src/groth16.cpp \
-         depends/ffiasm/c/fft.hpp depends/ffiasm/c/fft.cpp \
-         depends/ffiasm/c/multiexp.cpp depends/ffiasm/c/pointparallelprocessor.hpp \
-         depends/ffiasm/c/binfile_utils.hpp depends/ffiasm/c/binfile_utils.cpp \
-         depends/ffiasm/c/wtns_utils.hpp depends/ffiasm/c/zkey_utils.hpp; do
-    fix_uint_types "$f"
-done
-
-# Add #include <cstdint> where needed (idempotent)
-add_cstdint() {
-    local file="$1"
-    if ! grep -q '#include <cstdint>' "$file" 2>/dev/null; then
-        sed -i '1i #include <cstdint>' "$file"
-        echo "  Added <cstdint> to $file"
-    fi
-}
-
-for f in src/binfile_utils.hpp src/zkey_utils.hpp src/wtns_utils.hpp \
-         src/groth16.hpp depends/ffiasm/c/fft.hpp depends/ffiasm/c/multiexp.cpp \
-         depends/ffiasm/c/pointparallelprocessor.hpp; do
-    add_cstdint "$f"
-done
-
-# Remove POSIX-only includes from binfile_utils.cpp (idempotent)
-if grep -q 'sys/mman.h' src/binfile_utils.cpp 2>/dev/null; then
-    sed -i '/#include <sys\/mman.h>/d; /#include <sys\/stat.h>/d; /#include <fcntl.h>/d; /#include <unistd.h>/d' src/binfile_utils.cpp
-    echo "  Removed POSIX includes from binfile_utils.cpp"
-fi
-
-# Patch fileloader for Windows (CreateFileMapping/MapViewOfFile)
-if ! grep -q '_WIN32' src/fileloader.hpp 2>/dev/null; then
-    echo "  Patching fileloader.hpp/cpp for Windows..."
-    cat > src/fileloader.hpp << 'HPPEOF'
-#ifndef FILELOADER_HPP
-#define FILELOADER_HPP
-
-#include <cstddef>
-#include <string>
-
-#ifdef _WIN32
-#include <windows.h>
-#endif
-
-namespace BinFileUtils {
-
-class FileLoader
-{
-public:
-    FileLoader();
-    FileLoader(const std::string& fileName);
-    ~FileLoader();
-
-    void load(const std::string& fileName);
-
-    void*  dataBuffer() { return addr; }
-    size_t dataSize() const { return size; }
-
-    std::string dataAsString() { return std::string((char*)addr, size); }
-
-private:
-    void*   addr;
-    size_t  size;
-#ifdef _WIN32
-    HANDLE  hFile;
-    HANDLE  hMapping;
-#else
-    int     fd;
-#endif
-};
-
-}
-
-#endif // FILELOADER_HPP
-HPPEOF
-
-    cat > src/fileloader.cpp << 'CPPEOF'
-#ifdef _WIN32
-#include <windows.h>
-#include <stdexcept>
-#include <system_error>
-#else
-#include <sys/mman.h>
-#include <sys/stat.h>
-#include <fcntl.h>
-#include <unistd.h>
-#include <system_error>
-#include <stdexcept>
-#endif
-
-#include "fileloader.hpp"
-
-namespace BinFileUtils {
-
-#ifdef _WIN32
-
-FileLoader::FileLoader()
-    : addr(nullptr), size(0), hFile(INVALID_HANDLE_VALUE), hMapping(nullptr)
-{
-}
-
-FileLoader::FileLoader(const std::string& fileName)
-    : addr(nullptr), size(0), hFile(INVALID_HANDLE_VALUE), hMapping(nullptr)
-{
-    load(fileName);
-}
-
-void FileLoader::load(const std::string& fileName)
-{
-    if (hFile != INVALID_HANDLE_VALUE) {
-        throw std::invalid_argument("file already loaded");
-    }
-
-    hFile = CreateFileA(fileName.c_str(), GENERIC_READ, FILE_SHARE_READ,
-                        nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (hFile == INVALID_HANDLE_VALUE) {
-        throw std::system_error(GetLastError(), std::system_category(), "CreateFile");
-    }
-
-    LARGE_INTEGER fileSize;
-    if (!GetFileSizeEx(hFile, &fileSize)) {
-        CloseHandle(hFile);
-        hFile = INVALID_HANDLE_VALUE;
-        throw std::system_error(GetLastError(), std::system_category(), "GetFileSizeEx");
-    }
-
-    size = static_cast<size_t>(fileSize.QuadPart);
-
-    hMapping = CreateFileMappingA(hFile, nullptr, PAGE_READONLY, 0, 0, nullptr);
-    if (hMapping == nullptr) {
-        CloseHandle(hFile);
-        hFile = INVALID_HANDLE_VALUE;
-        throw std::system_error(GetLastError(), std::system_category(), "CreateFileMapping");
-    }
-
-    addr = MapViewOfFile(hMapping, FILE_MAP_READ, 0, 0, 0);
-    if (addr == nullptr) {
-        CloseHandle(hMapping);
-        CloseHandle(hFile);
-        hMapping = nullptr;
-        hFile = INVALID_HANDLE_VALUE;
-        throw std::system_error(GetLastError(), std::system_category(), "MapViewOfFile");
-    }
-}
-
-FileLoader::~FileLoader()
-{
-    if (addr != nullptr) {
-        UnmapViewOfFile(addr);
-    }
-    if (hMapping != nullptr) {
-        CloseHandle(hMapping);
-    }
-    if (hFile != INVALID_HANDLE_VALUE) {
-        CloseHandle(hFile);
-    }
-}
-
-#else
-
-FileLoader::FileLoader()
-    : fd(-1)
-{
-}
-
-FileLoader::FileLoader(const std::string& fileName)
-    : fd(-1)
-{
-    load(fileName);
-}
-
-void FileLoader::load(const std::string& fileName)
-{
-    if (fd != -1) {
-        throw std::invalid_argument("file already loaded");
-    }
-
-    struct stat sb;
-
-    fd = open(fileName.c_str(), O_RDONLY);
-    if (fd == -1)
-        throw std::system_error(errno, std::generic_category(), "open");
-
-    if (fstat(fd, &sb) == -1) {
-        close(fd);
-        throw std::system_error(errno, std::generic_category(), "fstat");
-    }
-
-    size = sb.st_size;
-
-    addr = mmap(nullptr, size, PROT_READ, MAP_PRIVATE, fd, 0);
-
-    if (addr == MAP_FAILED) {
-        close(fd);
-        throw std::system_error(errno, std::generic_category(), "mmap failed");
-    }
-
-    madvise(addr, size, MADV_SEQUENTIAL);
-}
-
-FileLoader::~FileLoader()
-{
-    if (fd != -1) {
-        munmap(addr, size);
-        close(fd);
-    }
-}
-
-#endif
-
-} // Namespace
-CPPEOF
-fi
-
-# ---- Step 3: Build rapidsnark ----
+# ---- Step 2: Build rapidsnark ----
 echo ""
 echo "=== Building rapidsnark DLL ==="
 cd "$RAPIDSNARK_DIR"
@@ -317,7 +89,7 @@ cmake .. -G "MSYS Makefiles" \
 
 make -j"$(nproc)" rapidsnark
 
-# ---- Step 4: Copy to Nethereum runtimes ----
+# ---- Step 3: Copy to Nethereum runtimes ----
 echo ""
 echo "=== Copying DLL ==="
 mkdir -p "$OUTPUT_DIR"
