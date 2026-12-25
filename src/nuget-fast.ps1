@@ -267,7 +267,7 @@ $nupkgCount = (Get-ChildItem -Path $outputDir -Filter "*.nupkg" -ErrorAction Sil
 $snupkgCount = (Get-ChildItem -Path $outputDir -Filter "*.snupkg" -ErrorAction SilentlyContinue).Count
 Write-Host "`n=== Done ===" -ForegroundColor Green
 Write-Host "  Packages: $outputDir ($nupkgCount nupkg, $snupkgCount snupkg)"
-Write-Host "  Herumi:   $nativeArtifacts"
+Write-Host "  Native packages: $nativeArtifacts"
 if ($failedNames) {
     Write-Host "  Build failures: $($failedNames -join ', ')" -ForegroundColor Red
 }
