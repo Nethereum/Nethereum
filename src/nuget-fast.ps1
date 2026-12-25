@@ -204,58 +204,29 @@ foreach ($p in $projects) {
     }
 }
 
-# Step 2: Parallel restore (shared lock can conflict, so restore first)
-Write-Host "`n=== Step 2: Restoring all projects ===" -ForegroundColor Cyan
-$sw = [System.Diagnostics.Stopwatch]::StartNew()
+# Nethereum.slnx contains non-package projects and omits some packages. Build the
+# exact list above in one MSBuild graph so shared dependencies are built once.
 $solution = Join-Path $nativeArtifacts "Nethereum.AllPackages.slnx"
 dotnet new sln --format slnx -n Nethereum.AllPackages -o $nativeArtifacts --force
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 dotnet sln $solution add --include-references false @csprojPaths
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-dotnet restore $solution -p:Configuration=$Configuration @props --nologo -v q
+Write-Host "`n=== Step 2: Restore and build all projects ===" -ForegroundColor Cyan
+dotnet build $solution -c $Configuration @props -m:$MaxParallel --nologo -v q
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-Host "Restore phase: $($sw.Elapsed.TotalSeconds.ToString('F1'))s" -ForegroundColor Cyan
 
-# Step 3: Parallel build
-Write-Host "`n=== Step 3: Building all projects (parallel x$MaxParallel) ===" -ForegroundColor Cyan
-$sw.Restart()
-$buildResults = [System.Collections.Concurrent.ConcurrentDictionary[string, bool]]::new()
-
-$csprojPaths | ForEach-Object -ThrottleLimit $MaxParallel -Parallel {
-    $csproj = $_
-    $name = [System.IO.Path]::GetFileNameWithoutExtension($csproj)
-    $result = $using:buildResults
-    $output = dotnet build $csproj -c $using:Configuration $using:propsArr --no-restore --nologo -v q 2>&1
-    if ($LASTEXITCODE -eq 0) {
-        $result[$name] = $true
-    } else {
-        $result[$name] = $false
-    }
-}
-
-$built = ($buildResults.Values | Where-Object { $_ }).Count
-$failedCount = ($buildResults.Values | Where-Object { -not $_ }).Count
-$failedNames = ($buildResults.GetEnumerator() | Where-Object { -not $_.Value } | ForEach-Object { $_.Key })
-Write-Host "Build phase: $($sw.Elapsed.TotalSeconds.ToString('F1'))s ($built OK, $failedCount failed)" -ForegroundColor Cyan
-if ($failedNames) { Write-Host "  Failed: $($failedNames -join ', ')" -ForegroundColor Red }
-
-# Step 4: Parallel pack (--no-build = fast)
-Write-Host "`n=== Step 4: Packing (no-build, parallel x$MaxParallel) ===" -ForegroundColor Cyan
+# Step 3: Parallel pack (--no-build = fast)
+Write-Host "`n=== Step 3: Packing (no-build, parallel x$MaxParallel) ===" -ForegroundColor Cyan
 if (-not (Test-Path $outputDir)) { New-Item -ItemType Directory -Path $outputDir | Out-Null }
 
-$sw.Restart()
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
 $packResults = [System.Collections.Concurrent.ConcurrentDictionary[string, bool]]::new()
 
 $csprojPaths | ForEach-Object -ThrottleLimit $MaxParallel -Parallel {
     $csproj = $_
     $name = [System.IO.Path]::GetFileNameWithoutExtension($csproj)
-    $br = $using:buildResults
     $pr = $using:packResults
-    if ($br.ContainsKey($name) -and -not $br[$name]) {
-        $pr[$name] = $false
-        return
-    }
     $output = dotnet pack $csproj -c $using:Configuration --no-build --no-restore --include-symbols -p:SymbolPackageFormat=snupkg $using:propsArr --nologo -v q -o $using:outputDir 2>&1
     $pr[$name] = ($LASTEXITCODE -eq 0)
 }
@@ -269,6 +240,3 @@ $snupkgCount = (Get-ChildItem -Path $outputDir -Filter "*.snupkg" -ErrorAction S
 Write-Host "`n=== Done ===" -ForegroundColor Green
 Write-Host "  Packages: $outputDir ($nupkgCount nupkg, $snupkgCount snupkg)"
 Write-Host "  Native packages: $nativeArtifacts"
-if ($failedNames) {
-    Write-Host "  Build failures: $($failedNames -join ', ')" -ForegroundColor Red
-}
