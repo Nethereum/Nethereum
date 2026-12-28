@@ -13,9 +13,8 @@ $nativeArtifacts = Join-Path $repoRoot "nativeartifacts"
 if ($MaxParallel -le 0) { $MaxParallel = [Environment]::ProcessorCount }
 Write-Host "Using $MaxParallel parallel threads" -ForegroundColor Cyan
 
-$propsArr = @("/property:TargetNet35=false")
-if ($ReleaseSuffix) { $propsArr += "/property:ReleaseSuffix=$ReleaseSuffix" }
-$props = $propsArr
+$props = @("/property:TargetNet35=false")
+if ($ReleaseSuffix) { $props += "/property:ReleaseSuffix=$ReleaseSuffix" }
 
 # All projects to pack (same list as nuget.bat)
 $projects = @(
@@ -59,7 +58,7 @@ $projects = @(
     "Nethereum.Model"
     "Nethereum.StandardNonFungibleTokenERC721"
     "Nethereum.Besu"
-    "Nethereum.RSK"
+    "Nethereum.Rsk"
     "Nethereum.BlockchainProcessing"
     "Nethereum.Signer.EIP712"
     "Nethereum.GnosisSafe"
@@ -189,7 +188,7 @@ foreach ($nativeProject in $nativeProjects) {
         dotnet pack $nativeCsproj -c $Configuration --include-symbols -p:SymbolPackageFormat=snupkg @props -o $nativeArtifacts
         if ($LASTEXITCODE -ne 0) { Write-Host "$nativeProject pack failed" -ForegroundColor Red; exit 1 }
     } else {
-        Write-Host "  SKIP: $nativeProject (not found)" -ForegroundColor Yellow
+        throw "Native project not found: $nativeProject"
     }
 }
 
@@ -200,74 +199,30 @@ foreach ($p in $projects) {
     if ($path -and (Test-Path $path)) {
         $csprojPaths += $path
     } else {
-        Write-Host "  SKIP: $p (not found)" -ForegroundColor Yellow
+        throw "Package project not found: $p"
     }
 }
 
-# Step 2: Parallel restore (shared lock can conflict, so restore first)
-Write-Host "`n=== Step 2: Restoring all projects ===" -ForegroundColor Cyan
-$sw = [System.Diagnostics.Stopwatch]::StartNew()
-dotnet restore (Join-Path $scriptDir ".." | Join-Path -ChildPath "Nethereum.AllPackages.sln") @props --nologo -v q 2>&1 | Out-Null
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "  Solution restore failed, falling back to per-project restore" -ForegroundColor Yellow
-    $csprojPaths | ForEach-Object -ThrottleLimit $MaxParallel -Parallel {
-        dotnet restore $_ $using:propsArr --nologo -v q 2>&1 | Out-Null
-    }
-}
-Write-Host "Restore phase: $($sw.Elapsed.TotalSeconds.ToString('F1'))s" -ForegroundColor Cyan
+# Nethereum.slnx contains non-package projects and omits some packages. Build the
+# exact list above in one MSBuild graph so shared dependencies are built once.
+$solution = Join-Path $nativeArtifacts "Nethereum.AllPackages.slnx"
+dotnet new sln --format slnx -n Nethereum.AllPackages -o $nativeArtifacts --force
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+dotnet sln $solution add --include-references false @csprojPaths
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-# Step 3: Parallel build
-Write-Host "`n=== Step 3: Building all projects (parallel x$MaxParallel) ===" -ForegroundColor Cyan
-$sw.Restart()
-$buildResults = [System.Collections.Concurrent.ConcurrentDictionary[string, bool]]::new()
+Write-Host "`n=== Step 2: Restore and build all projects ===" -ForegroundColor Cyan
+dotnet build $solution -c $Configuration @props -m:$MaxParallel --nologo -v q
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-$csprojPaths | ForEach-Object -ThrottleLimit $MaxParallel -Parallel {
-    $csproj = $_
-    $name = [System.IO.Path]::GetFileNameWithoutExtension($csproj)
-    $result = $using:buildResults
-    $output = dotnet build $csproj -c $using:Configuration $using:propsArr --no-restore --nologo -v q 2>&1
-    if ($LASTEXITCODE -eq 0) {
-        $result[$name] = $true
-    } else {
-        $result[$name] = $false
-    }
-}
-
-$built = ($buildResults.Values | Where-Object { $_ }).Count
-$failedCount = ($buildResults.Values | Where-Object { -not $_ }).Count
-$failedNames = ($buildResults.GetEnumerator() | Where-Object { -not $_.Value } | ForEach-Object { $_.Key })
-Write-Host "Build phase: $($sw.Elapsed.TotalSeconds.ToString('F1'))s ($built OK, $failedCount failed)" -ForegroundColor Cyan
-if ($failedNames) { Write-Host "  Failed: $($failedNames -join ', ')" -ForegroundColor Red }
-
-# Step 4: Parallel pack (--no-build = fast)
-Write-Host "`n=== Step 4: Packing (no-build, parallel x$MaxParallel) ===" -ForegroundColor Cyan
-if (-not (Test-Path $outputDir)) { New-Item -ItemType Directory -Path $outputDir | Out-Null }
-
-$sw.Restart()
-$packResults = [System.Collections.Concurrent.ConcurrentDictionary[string, bool]]::new()
-
-$csprojPaths | ForEach-Object -ThrottleLimit $MaxParallel -Parallel {
-    $csproj = $_
-    $name = [System.IO.Path]::GetFileNameWithoutExtension($csproj)
-    $br = $using:buildResults
-    $pr = $using:packResults
-    if ($br.ContainsKey($name) -and -not $br[$name]) {
-        $pr[$name] = $false
-        return
-    }
-    $output = dotnet pack $csproj -c $using:Configuration --no-build --no-restore --include-symbols -p:SymbolPackageFormat=snupkg $using:propsArr --nologo -v q -o $using:outputDir 2>&1
-    $pr[$name] = ($LASTEXITCODE -eq 0)
-}
-
-$packed = ($packResults.Values | Where-Object { $_ }).Count
-Write-Host "Pack phase: $($sw.Elapsed.TotalSeconds.ToString('F1'))s ($packed packages)" -ForegroundColor Cyan
+Write-Host "`n=== Step 3: Pack all projects ===" -ForegroundColor Cyan
+dotnet pack $solution -c $Configuration @props -m:$MaxParallel --no-build --include-symbols `
+    -p:SymbolPackageFormat=snupkg -p:PackageOutputPath=$outputDir --nologo -v q
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 # Summary
 $nupkgCount = (Get-ChildItem -Path $outputDir -Filter "*.nupkg" -ErrorAction SilentlyContinue).Count
 $snupkgCount = (Get-ChildItem -Path $outputDir -Filter "*.snupkg" -ErrorAction SilentlyContinue).Count
 Write-Host "`n=== Done ===" -ForegroundColor Green
 Write-Host "  Packages: $outputDir ($nupkgCount nupkg, $snupkgCount snupkg)"
-Write-Host "  Herumi:   $nativeArtifacts"
-if ($failedNames) {
-    Write-Host "  Build failures: $($failedNames -join ', ')" -ForegroundColor Red
-}
+Write-Host "  Native packages: $nativeArtifacts"

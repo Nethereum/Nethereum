@@ -29,6 +29,9 @@ jobs:
           9.0.x
           10.0.x
 
+    - name: Select the .NET 10 SDK for MAUI
+      run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+
     - name: Install MAUI workload
       run: dotnet workload install maui
 
@@ -41,14 +44,6 @@ jobs:
         $ts = Get-Date -Format "yyyyMMddHHmmss"
         $suffix = "ci.$ts.$sha"
         echo "SUFFIX=$suffix" >> $env:GITHUB_OUTPUT
-
-    - name: Pack Herumi to nativeartifacts
-      shell: pwsh
-      run: |
-        $suffix = "${{ steps.suffix.outputs.SUFFIX }}"
-        $props = @("-c", "Release", "--include-symbols", "-p:SymbolPackageFormat=snupkg", "-o", "nativeartifacts")
-        if ($suffix) { $props += "/property:ReleaseSuffix=$suffix" }
-        dotnet pack src/Nethereum.Signer.Bls.Herumi/Nethereum.Signer.Bls.Herumi.csproj @props
 
     - name: Build & Pack
       shell: pwsh
@@ -65,11 +60,12 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: nuget-packages
+        if-no-files-found: error
         path: src/packages/*.nupkg
         retention-days: 30
 
     - name: Push to GitHub Packages
-      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master' && !github.event.repository.fork
       shell: pwsh
       run: |
         dotnet nuget add source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" `
