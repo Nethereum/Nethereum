@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Validator
 {
     public partial class ECDSASessionValidatorService: ECDSASessionValidatorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ECDSASessionValidatorDeployment eCDSASessionValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ECDSASessionValidatorDeployment eCDSASessionValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ECDSASessionValidatorDeployment>().SendRequestAndWaitForReceiptAsync(eCDSASessionValidatorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ECDSASessionValidatorDeployment>().SendRequestAndWaitForReceiptAsync(eCDSASessionValidatorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ECDSASessionValidatorDeployment eCDSASessionValidatorDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Validator
             return web3.Eth.GetContractDeploymentHandler<ECDSASessionValidatorDeployment>().SendRequestAsync(eCDSASessionValidatorDeployment);
         }
 
-        public static async Task<ECDSASessionValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ECDSASessionValidatorDeployment eCDSASessionValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ECDSASessionValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ECDSASessionValidatorDeployment eCDSASessionValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eCDSASessionValidatorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eCDSASessionValidatorDeployment, cancellationToken);
             return new ECDSASessionValidatorService(web3, receipt.ContractAddress);
         }
 

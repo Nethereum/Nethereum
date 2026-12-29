@@ -287,6 +287,7 @@ var receipt = await transferHandler.SendTransactionAndWaitForReceiptAsync(
     externalAccount.Address,
     null,
     null,
+    CancellationToken.None,
     transfer.To,
     transfer.Value
 );

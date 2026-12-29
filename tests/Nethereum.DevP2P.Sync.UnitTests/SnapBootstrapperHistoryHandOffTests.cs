@@ -207,6 +207,17 @@ namespace Nethereum.DevP2P.Sync.UnitTests
         }
 
         [Fact]
+        public async Task Given_TheOwnerHasNotRequestedCancellation_When_StoppingBackfill_Then_TheTokenIsRejected()
+        {
+            using var cts = new CancellationTokenSource();
+            var backfill = new TaskCompletionSource<bool>().Task;
+
+            await Assert.ThrowsAsync<ArgumentException>(() =>
+                SnapBootstrapper.StopBackfillAsync(cts.Token, backfill, new RecordingLogger()));
+            Assert.False(cts.IsCancellationRequested);
+        }
+
+        [Fact]
         public async Task Given_ABackfillThatNeverObservesCancellation_When_ItIsStopped_Then_TheStopReturnsAtTheBoundAndLogsTheTimeout()
         {
             using var cts = new CancellationTokenSource();
@@ -214,11 +225,11 @@ namespace Nethereum.DevP2P.Sync.UnitTests
             var log = new RecordingLogger();
             var sw = System.Diagnostics.Stopwatch.StartNew();
 
-            var stop = SnapBootstrapper.StopBackfillAsync(cts, neverStops, log);
+            cts.Cancel();
+            var stop = SnapBootstrapper.StopBackfillAsync(cts.Token, neverStops, log);
             var finished = await Task.WhenAny(stop, Task.Delay(SnapBootstrapper.BackfillStopTimeout + TimeSpan.FromSeconds(10)));
 
             Assert.Same(stop, finished);
-            Assert.True(cts.IsCancellationRequested);
             Assert.True(sw.Elapsed >= SnapBootstrapper.BackfillStopTimeout - TimeSpan.FromMilliseconds(100), $"the stop returned after {sw.Elapsed}, before the bound");
             Assert.Contains(log.Messages, m => m.StartsWith("snap.phase1.backfill.stop_timeout", StringComparison.Ordinal));
         }
@@ -229,7 +240,8 @@ namespace Nethereum.DevP2P.Sync.UnitTests
             using var cts = new CancellationTokenSource();
             var log = new RecordingLogger();
 
-            await SnapBootstrapper.StopBackfillAsync(cts, Task.FromException(new InvalidOperationException("disk gone")), log);
+            cts.Cancel();
+            await SnapBootstrapper.StopBackfillAsync(cts.Token, Task.FromException(new InvalidOperationException("disk gone")), log);
 
             Assert.Contains(log.Messages, m => m.StartsWith("snap.phase1.backfill.stopped_faulted", StringComparison.Ordinal));
         }

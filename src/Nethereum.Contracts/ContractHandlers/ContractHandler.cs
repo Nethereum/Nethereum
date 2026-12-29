@@ -44,17 +44,7 @@ namespace Nethereum.Contracts.ContractHandlers
 #if !DOTNET35
 
         public virtual Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage = null, CancellationTokenSource tokenSource = null)
-            where TEthereumContractFunctionMessage : FunctionMessage, new()
-        {
-            if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
-            var command = EthApiContractService.GetContractTransactionHandler<TEthereumContractFunctionMessage>();
-            SetAddressFrom(transactionMessage);
-            return command.SendRequestAndWaitForReceiptAsync(ContractAddress, transactionMessage, tokenSource);
-        }
-
-        public virtual Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage, CancellationToken cancellationToken)
+            TEthereumContractFunctionMessage transactionMessage = null, CancellationToken cancellationToken = default(CancellationToken))
             where TEthereumContractFunctionMessage : FunctionMessage, new()
         {
             if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();

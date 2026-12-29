@@ -270,17 +270,7 @@ namespace Nethereum.AccountAbstraction
         }
 
         public override async Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage = null, CancellationTokenSource tokenSource = null)
-        {
-            if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
-            SetAddressFrom(transactionMessage);
-
-            var packedOp = await CreateUserOperationAsync(transactionMessage);
-            return await SendAndWaitForReceiptAsync(packedOp, tokenSource?.Token);
-        }
-
-        public override async Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage, CancellationToken cancellationToken)
+            TEthereumContractFunctionMessage transactionMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
             SetAddressFrom(transactionMessage);

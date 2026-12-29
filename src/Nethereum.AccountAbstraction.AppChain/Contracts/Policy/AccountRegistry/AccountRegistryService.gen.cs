@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
 {
     public partial class AccountRegistryService: AccountRegistryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AccountRegistryDeployment accountRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AccountRegistryDeployment accountRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<AccountRegistryDeployment>().SendRequestAndWaitForReceiptAsync(accountRegistryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<AccountRegistryDeployment>().SendRequestAndWaitForReceiptAsync(accountRegistryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, AccountRegistryDeployment accountRegistryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
             return web3.Eth.GetContractDeploymentHandler<AccountRegistryDeployment>().SendRequestAsync(accountRegistryDeployment);
         }
 
-        public static async Task<AccountRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AccountRegistryDeployment accountRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<AccountRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AccountRegistryDeployment accountRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, accountRegistryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, accountRegistryDeployment, cancellationToken);
             return new AccountRegistryService(web3, receipt.ContractAddress);
         }
 
@@ -135,12 +135,12 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync<ActivateFunction>();
         }
 
-        public virtual Task<TransactionReceipt> ActivateRequestAndWaitForReceiptAsync(ActivateFunction activateFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ActivateRequestAndWaitForReceiptAsync(ActivateFunction activateFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(activateFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> ActivateRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ActivateRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<ActivateFunction>(null, cancellationToken);
         }
@@ -150,7 +150,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(activateAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> ActivateAccountRequestAndWaitForReceiptAsync(ActivateAccountFunction activateAccountFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ActivateAccountRequestAndWaitForReceiptAsync(ActivateAccountFunction activateAccountFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(activateAccountFunction, cancellationToken);
         }
@@ -163,7 +163,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(activateAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> ActivateAccountRequestAndWaitForReceiptAsync(string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ActivateAccountRequestAndWaitForReceiptAsync(string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var activateAccountFunction = new ActivateAccountFunction();
                 activateAccountFunction.Account = account;
@@ -176,7 +176,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(banFunction);
         }
 
-        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(BanFunction banFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(BanFunction banFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(banFunction, cancellationToken);
         }
@@ -190,7 +190,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(banFunction);
         }
 
-        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(string account, string reason, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(string account, string reason, CancellationToken cancellationToken = default(CancellationToken))
         {
             var banFunction = new BanFunction();
                 banFunction.Account = account;
@@ -328,7 +328,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(grantRoleFunction);
         }
 
-        public virtual Task<TransactionReceipt> GrantRoleRequestAndWaitForReceiptAsync(GrantRoleFunction grantRoleFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> GrantRoleRequestAndWaitForReceiptAsync(GrantRoleFunction grantRoleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(grantRoleFunction, cancellationToken);
         }
@@ -342,7 +342,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(grantRoleFunction);
         }
 
-        public virtual Task<TransactionReceipt> GrantRoleRequestAndWaitForReceiptAsync(byte[] role, string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> GrantRoleRequestAndWaitForReceiptAsync(byte[] role, string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var grantRoleFunction = new GrantRoleFunction();
                 grantRoleFunction.Role = role;
@@ -371,7 +371,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(inviteFunction);
         }
 
-        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(InviteFunction inviteFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(InviteFunction inviteFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(inviteFunction, cancellationToken);
         }
@@ -384,7 +384,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(inviteFunction);
         }
 
-        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var inviteFunction = new InviteFunction();
                 inviteFunction.Account = account;
@@ -397,7 +397,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(inviteBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> InviteBatchRequestAndWaitForReceiptAsync(InviteBatchFunction inviteBatchFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InviteBatchRequestAndWaitForReceiptAsync(InviteBatchFunction inviteBatchFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(inviteBatchFunction, cancellationToken);
         }
@@ -410,7 +410,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(inviteBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> InviteBatchRequestAndWaitForReceiptAsync(List<string> accountList, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InviteBatchRequestAndWaitForReceiptAsync(List<string> accountList, CancellationToken cancellationToken = default(CancellationToken))
         {
             var inviteBatchFunction = new InviteBatchFunction();
                 inviteBatchFunction.AccountList = accountList;
@@ -477,7 +477,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(renounceRoleFunction);
         }
 
-        public virtual Task<TransactionReceipt> RenounceRoleRequestAndWaitForReceiptAsync(RenounceRoleFunction renounceRoleFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RenounceRoleRequestAndWaitForReceiptAsync(RenounceRoleFunction renounceRoleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(renounceRoleFunction, cancellationToken);
         }
@@ -491,7 +491,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(renounceRoleFunction);
         }
 
-        public virtual Task<TransactionReceipt> RenounceRoleRequestAndWaitForReceiptAsync(byte[] role, string callerConfirmation, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RenounceRoleRequestAndWaitForReceiptAsync(byte[] role, string callerConfirmation, CancellationToken cancellationToken = default(CancellationToken))
         {
             var renounceRoleFunction = new RenounceRoleFunction();
                 renounceRoleFunction.Role = role;
@@ -505,7 +505,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(resetQuotaFunction);
         }
 
-        public virtual Task<TransactionReceipt> ResetQuotaRequestAndWaitForReceiptAsync(ResetQuotaFunction resetQuotaFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ResetQuotaRequestAndWaitForReceiptAsync(ResetQuotaFunction resetQuotaFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(resetQuotaFunction, cancellationToken);
         }
@@ -518,7 +518,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(resetQuotaFunction);
         }
 
-        public virtual Task<TransactionReceipt> ResetQuotaRequestAndWaitForReceiptAsync(string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ResetQuotaRequestAndWaitForReceiptAsync(string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var resetQuotaFunction = new ResetQuotaFunction();
                 resetQuotaFunction.Account = account;
@@ -531,7 +531,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(revokeRoleFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeRoleRequestAndWaitForReceiptAsync(RevokeRoleFunction revokeRoleFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeRoleRequestAndWaitForReceiptAsync(RevokeRoleFunction revokeRoleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeRoleFunction, cancellationToken);
         }
@@ -545,7 +545,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(revokeRoleFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeRoleRequestAndWaitForReceiptAsync(byte[] role, string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeRoleRequestAndWaitForReceiptAsync(byte[] role, string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeRoleFunction = new RevokeRoleFunction();
                 revokeRoleFunction.Role = role;
@@ -570,7 +570,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setDefaultQuotasFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetDefaultQuotasRequestAndWaitForReceiptAsync(SetDefaultQuotasFunction setDefaultQuotasFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetDefaultQuotasRequestAndWaitForReceiptAsync(SetDefaultQuotasFunction setDefaultQuotasFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setDefaultQuotasFunction, cancellationToken);
         }
@@ -585,7 +585,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setDefaultQuotasFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetDefaultQuotasRequestAndWaitForReceiptAsync(BigInteger gasQuota, uint opQuota, BigInteger valueQuota, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetDefaultQuotasRequestAndWaitForReceiptAsync(BigInteger gasQuota, uint opQuota, BigInteger valueQuota, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setDefaultQuotasFunction = new SetDefaultQuotasFunction();
                 setDefaultQuotasFunction.GasQuota = gasQuota;
@@ -600,7 +600,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setInviteRequiredFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetInviteRequiredRequestAndWaitForReceiptAsync(SetInviteRequiredFunction setInviteRequiredFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetInviteRequiredRequestAndWaitForReceiptAsync(SetInviteRequiredFunction setInviteRequiredFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setInviteRequiredFunction, cancellationToken);
         }
@@ -613,7 +613,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setInviteRequiredFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetInviteRequiredRequestAndWaitForReceiptAsync(bool required, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetInviteRequiredRequestAndWaitForReceiptAsync(bool required, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setInviteRequiredFunction = new SetInviteRequiredFunction();
                 setInviteRequiredFunction.Required = required;
@@ -626,7 +626,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setQuotaFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetQuotaRequestAndWaitForReceiptAsync(SetQuotaFunction setQuotaFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetQuotaRequestAndWaitForReceiptAsync(SetQuotaFunction setQuotaFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setQuotaFunction, cancellationToken);
         }
@@ -642,7 +642,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setQuotaFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetQuotaRequestAndWaitForReceiptAsync(string account, BigInteger gasQuota, uint opQuota, BigInteger valueQuota, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetQuotaRequestAndWaitForReceiptAsync(string account, BigInteger gasQuota, uint opQuota, BigInteger valueQuota, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setQuotaFunction = new SetQuotaFunction();
                 setQuotaFunction.Account = account;
@@ -658,7 +658,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setSelfActivationEnabledFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetSelfActivationEnabledRequestAndWaitForReceiptAsync(SetSelfActivationEnabledFunction setSelfActivationEnabledFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetSelfActivationEnabledRequestAndWaitForReceiptAsync(SetSelfActivationEnabledFunction setSelfActivationEnabledFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setSelfActivationEnabledFunction, cancellationToken);
         }
@@ -671,7 +671,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(setSelfActivationEnabledFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetSelfActivationEnabledRequestAndWaitForReceiptAsync(bool enabled, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetSelfActivationEnabledRequestAndWaitForReceiptAsync(bool enabled, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setSelfActivationEnabledFunction = new SetSelfActivationEnabledFunction();
                 setSelfActivationEnabledFunction.Enabled = enabled;
@@ -698,7 +698,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(suspendFunction);
         }
 
-        public virtual Task<TransactionReceipt> SuspendRequestAndWaitForReceiptAsync(SuspendFunction suspendFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SuspendRequestAndWaitForReceiptAsync(SuspendFunction suspendFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(suspendFunction, cancellationToken);
         }
@@ -712,7 +712,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(suspendFunction);
         }
 
-        public virtual Task<TransactionReceipt> SuspendRequestAndWaitForReceiptAsync(string account, ulong until, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SuspendRequestAndWaitForReceiptAsync(string account, ulong until, CancellationToken cancellationToken = default(CancellationToken))
         {
             var suspendFunction = new SuspendFunction();
                 suspendFunction.Account = account;
@@ -726,7 +726,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(unbanFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnbanRequestAndWaitForReceiptAsync(UnbanFunction unbanFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnbanRequestAndWaitForReceiptAsync(UnbanFunction unbanFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unbanFunction, cancellationToken);
         }
@@ -739,7 +739,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(unbanFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnbanRequestAndWaitForReceiptAsync(string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnbanRequestAndWaitForReceiptAsync(string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unbanFunction = new UnbanFunction();
                 unbanFunction.Account = account;
@@ -752,7 +752,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(unsuspendFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnsuspendRequestAndWaitForReceiptAsync(UnsuspendFunction unsuspendFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnsuspendRequestAndWaitForReceiptAsync(UnsuspendFunction unsuspendFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unsuspendFunction, cancellationToken);
         }
@@ -765,7 +765,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(unsuspendFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnsuspendRequestAndWaitForReceiptAsync(string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnsuspendRequestAndWaitForReceiptAsync(string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unsuspendFunction = new UnsuspendFunction();
                 unsuspendFunction.Account = account;
@@ -778,7 +778,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(useQuotaFunction);
         }
 
-        public virtual Task<TransactionReceipt> UseQuotaRequestAndWaitForReceiptAsync(UseQuotaFunction useQuotaFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UseQuotaRequestAndWaitForReceiptAsync(UseQuotaFunction useQuotaFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(useQuotaFunction, cancellationToken);
         }
@@ -793,7 +793,7 @@ namespace Nethereum.AccountAbstraction.AppChain.Contracts.Policy.AccountRegistry
              return ContractHandler.SendRequestAsync(useQuotaFunction);
         }
 
-        public virtual Task<TransactionReceipt> UseQuotaRequestAndWaitForReceiptAsync(string account, BigInteger gasUsed, BigInteger valueUsed, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UseQuotaRequestAndWaitForReceiptAsync(string account, BigInteger gasUsed, BigInteger valueUsed, CancellationToken cancellationToken = default(CancellationToken))
         {
             var useQuotaFunction = new UseQuotaFunction();
                 useQuotaFunction.Account = account;

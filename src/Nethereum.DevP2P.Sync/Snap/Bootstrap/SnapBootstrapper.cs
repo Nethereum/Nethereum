@@ -109,8 +109,14 @@ namespace Nethereum.DevP2P.Sync.Snap.Bootstrap
 
         public static readonly TimeSpan BackfillStopTimeout = ParallelBlockBackfiller.StageDrainTimeout + TimeSpan.FromSeconds(5);
 
-        public static Task StopBackfillAsync(CancellationTokenSource backfillCts, Task backfill, ILogger logger)
-            => Phase1History.StopAsync(backfillCts, backfill, logger);
+        /// <summary>Waits for the backfill to stop after its owner requests cancellation.</summary>
+        public static Task StopBackfillAsync(CancellationToken backfillToken, Task backfill, ILogger logger)
+        {
+            if (!backfillToken.IsCancellationRequested)
+                throw new ArgumentException("Request cancellation before waiting for the backfill to stop.", nameof(backfillToken));
+
+            return Phase1History.WaitForStopAsync(backfill, logger);
+        }
 
         [Obsolete("No longer used: bytecode completeness is guaranteed by Phase-2 and heal code fetches and the certify sweep.")]
         public static Task EnsureBytecodeCompleteAsync(

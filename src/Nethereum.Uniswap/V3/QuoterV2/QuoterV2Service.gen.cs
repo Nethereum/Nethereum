@@ -12,9 +12,9 @@ namespace Nethereum.Uniswap.V3.QuoterV2
 {
     public partial class QuoterV2Service: QuoterV2ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, QuoterV2Deployment quoterV2Deployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, QuoterV2Deployment quoterV2Deployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<QuoterV2Deployment>().SendRequestAndWaitForReceiptAsync(quoterV2Deployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<QuoterV2Deployment>().SendRequestAndWaitForReceiptAsync(quoterV2Deployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, QuoterV2Deployment quoterV2Deployment)
@@ -22,9 +22,9 @@ namespace Nethereum.Uniswap.V3.QuoterV2
             return web3.Eth.GetContractDeploymentHandler<QuoterV2Deployment>().SendRequestAsync(quoterV2Deployment);
         }
 
-        public static async Task<QuoterV2Service> DeployContractAndGetServiceAsync(IWeb3 web3, QuoterV2Deployment quoterV2Deployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<QuoterV2Service> DeployContractAndGetServiceAsync(IWeb3 web3, QuoterV2Deployment quoterV2Deployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, quoterV2Deployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, quoterV2Deployment, cancellationToken);
             return new QuoterV2Service(web3, receipt.ContractAddress);
         }
 

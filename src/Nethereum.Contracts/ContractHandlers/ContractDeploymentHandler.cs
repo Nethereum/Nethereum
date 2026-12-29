@@ -33,13 +33,7 @@ namespace Nethereum.Contracts.ContractHandlers
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(
-            TContractDeploymentMessage contractDeploymentMessage = null, CancellationTokenSource tokenSource = null)
-        {
-            return _receiptPollHandler.SendTransactionAsync(contractDeploymentMessage, tokenSource);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(
-            TContractDeploymentMessage contractDeploymentMessage, CancellationToken cancellationToken)
+            TContractDeploymentMessage contractDeploymentMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             return _receiptPollHandler.SendTransactionAsync(contractDeploymentMessage, cancellationToken);
         }

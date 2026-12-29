@@ -16,9 +16,9 @@ namespace Nethereum.PrivacyPools.PoseidonT4
 {
     public partial class PoseidonT4Service: PoseidonT4ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, PoseidonT4Deployment poseidonT4Deployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, PoseidonT4Deployment poseidonT4Deployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<PoseidonT4Deployment>().SendRequestAndWaitForReceiptAsync(poseidonT4Deployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<PoseidonT4Deployment>().SendRequestAndWaitForReceiptAsync(poseidonT4Deployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, PoseidonT4Deployment poseidonT4Deployment)
@@ -26,9 +26,9 @@ namespace Nethereum.PrivacyPools.PoseidonT4
             return web3.Eth.GetContractDeploymentHandler<PoseidonT4Deployment>().SendRequestAsync(poseidonT4Deployment);
         }
 
-        public static async Task<PoseidonT4Service> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, PoseidonT4Deployment poseidonT4Deployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<PoseidonT4Service> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, PoseidonT4Deployment poseidonT4Deployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, poseidonT4Deployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, poseidonT4Deployment, cancellationToken);
             return new PoseidonT4Service(web3, receipt.ContractAddress);
         }
 

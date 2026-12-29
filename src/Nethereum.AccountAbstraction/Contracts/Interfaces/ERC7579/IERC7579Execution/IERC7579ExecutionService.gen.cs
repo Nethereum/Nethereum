@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Exec
 {
     public partial class IERC7579ExecutionService: IERC7579ExecutionServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IERC7579ExecutionDeployment iERC7579ExecutionDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IERC7579ExecutionDeployment iERC7579ExecutionDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IERC7579ExecutionDeployment>().SendRequestAndWaitForReceiptAsync(iERC7579ExecutionDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IERC7579ExecutionDeployment>().SendRequestAndWaitForReceiptAsync(iERC7579ExecutionDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IERC7579ExecutionDeployment iERC7579ExecutionDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Exec
             return web3.Eth.GetContractDeploymentHandler<IERC7579ExecutionDeployment>().SendRequestAsync(iERC7579ExecutionDeployment);
         }
 
-        public static async Task<IERC7579ExecutionService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IERC7579ExecutionDeployment iERC7579ExecutionDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IERC7579ExecutionService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IERC7579ExecutionDeployment iERC7579ExecutionDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iERC7579ExecutionDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iERC7579ExecutionDeployment, cancellationToken);
             return new IERC7579ExecutionService(web3, receipt.ContractAddress);
         }
 
@@ -52,7 +52,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Exec
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFunction, cancellationToken);
         }
@@ -66,7 +66,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Exec
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFunction = new ExecuteFunction();
                 executeFunction.Mode = mode;
@@ -80,7 +80,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Exec
              return ContractHandler.SendRequestAsync(executeFromExecutorFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(ExecuteFromExecutorFunction executeFromExecutorFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(ExecuteFromExecutorFunction executeFromExecutorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFromExecutorFunction, cancellationToken);
         }
@@ -94,7 +94,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Exec
              return ContractHandler.SendRequestAsync(executeFromExecutorFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFromExecutorFunction = new ExecuteFromExecutorFunction();
                 executeFromExecutorFunction.Mode = mode;

@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
 {
     public partial class SudoPolicyService: SudoPolicyServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SudoPolicyDeployment sudoPolicyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SudoPolicyDeployment sudoPolicyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<SudoPolicyDeployment>().SendRequestAndWaitForReceiptAsync(sudoPolicyDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<SudoPolicyDeployment>().SendRequestAndWaitForReceiptAsync(sudoPolicyDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, SudoPolicyDeployment sudoPolicyDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
             return web3.Eth.GetContractDeploymentHandler<SudoPolicyDeployment>().SendRequestAsync(sudoPolicyDeployment);
         }
 
-        public static async Task<SudoPolicyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SudoPolicyDeployment sudoPolicyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<SudoPolicyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SudoPolicyDeployment sudoPolicyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, sudoPolicyDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, sudoPolicyDeployment, cancellationToken);
             return new SudoPolicyService(web3, receipt.ContractAddress);
         }
 
@@ -103,7 +103,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
              return ContractHandler.SendRequestAsync(initializeWithMultiplexerFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(InitializeWithMultiplexerFunction initializeWithMultiplexerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(InitializeWithMultiplexerFunction initializeWithMultiplexerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(initializeWithMultiplexerFunction, cancellationToken);
         }
@@ -118,7 +118,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
              return ContractHandler.SendRequestAsync(initializeWithMultiplexerFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(string account, byte[] configId, byte[] returnValue3, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(string account, byte[] configId, byte[] returnValue3, CancellationToken cancellationToken = default(CancellationToken))
         {
             var initializeWithMultiplexerFunction = new InitializeWithMultiplexerFunction();
                 initializeWithMultiplexerFunction.Account = account;

@@ -16,9 +16,9 @@ namespace Nethereum.Mud.Contracts.World.Modules.UniqueEntityModule
 {
     public partial class UniqueEntityModuleService : ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UniqueEntityModuleDeployment uniqueEntityModuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UniqueEntityModuleDeployment uniqueEntityModuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<UniqueEntityModuleDeployment>().SendRequestAndWaitForReceiptAsync(uniqueEntityModuleDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<UniqueEntityModuleDeployment>().SendRequestAndWaitForReceiptAsync(uniqueEntityModuleDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, UniqueEntityModuleDeployment uniqueEntityModuleDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.Contracts.World.Modules.UniqueEntityModule
             return web3.Eth.GetContractDeploymentHandler<UniqueEntityModuleDeployment>().SendRequestAsync(uniqueEntityModuleDeployment);
         }
 
-        public static async Task<UniqueEntityModuleService> DeployContractAndGetServiceAsync(IWeb3 web3, UniqueEntityModuleDeployment uniqueEntityModuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<UniqueEntityModuleService> DeployContractAndGetServiceAsync(IWeb3 web3, UniqueEntityModuleDeployment uniqueEntityModuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, uniqueEntityModuleDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, uniqueEntityModuleDeployment, cancellationToken);
             return new UniqueEntityModuleService(web3, receipt.ContractAddress);
         }
 
@@ -74,7 +74,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.UniqueEntityModule
             return ContractHandler.SendRequestAsync(installFunction);
         }
 
-        public Task<TransactionReceipt> InstallRequestAndWaitForReceiptAsync(InstallFunction installFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRequestAndWaitForReceiptAsync(InstallFunction installFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(installFunction, cancellationToken);
         }
@@ -87,7 +87,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.UniqueEntityModule
             return ContractHandler.SendRequestAsync(installFunction);
         }
 
-        public Task<TransactionReceipt> InstallRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationToken cancellationToken = default(CancellationToken))
         {
             var installFunction = new InstallFunction();
             installFunction.EncodedArgs = encodedArgs;
@@ -100,7 +100,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.UniqueEntityModule
             return ContractHandler.SendRequestAsync(installRootFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(InstallRootFunction installRootFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(InstallRootFunction installRootFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(installRootFunction, cancellationToken);
         }
@@ -113,7 +113,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.UniqueEntityModule
             return ContractHandler.SendRequestAsync(installRootFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationToken cancellationToken = default(CancellationToken))
         {
             var installRootFunction = new InstallRootFunction();
             installRootFunction.EncodedArgs = encodedArgs;

@@ -16,9 +16,9 @@ namespace ProtocolContracts.Contracts.OrderValidatorTest
 {
     public partial class OrderValidatorTestService
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.Web3 web3, OrderValidatorTestDeployment orderValidatorTestDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.Web3 web3, OrderValidatorTestDeployment orderValidatorTestDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<OrderValidatorTestDeployment>().SendRequestAndWaitForReceiptAsync(orderValidatorTestDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<OrderValidatorTestDeployment>().SendRequestAndWaitForReceiptAsync(orderValidatorTestDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.Web3 web3, OrderValidatorTestDeployment orderValidatorTestDeployment)
@@ -26,9 +26,9 @@ namespace ProtocolContracts.Contracts.OrderValidatorTest
             return web3.Eth.GetContractDeploymentHandler<OrderValidatorTestDeployment>().SendRequestAsync(orderValidatorTestDeployment);
         }
 
-        public static async Task<OrderValidatorTestService> DeployContractAndGetServiceAsync(Nethereum.Web3.Web3 web3, OrderValidatorTestDeployment orderValidatorTestDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<OrderValidatorTestService> DeployContractAndGetServiceAsync(Nethereum.Web3.Web3 web3, OrderValidatorTestDeployment orderValidatorTestDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, orderValidatorTestDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, orderValidatorTestDeployment, cancellationToken);
             return new OrderValidatorTestService(web3, receipt.ContractAddress);
         }
 
@@ -80,12 +80,12 @@ namespace ProtocolContracts.Contracts.OrderValidatorTest
             return ContractHandler.SendRequestAsync<OrdervalidatortestInitFunction>();
         }
 
-        public Task<TransactionReceipt> OrdervalidatortestInitRequestAndWaitForReceiptAsync(OrdervalidatortestInitFunction ordervalidatortestInitFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> OrdervalidatortestInitRequestAndWaitForReceiptAsync(OrdervalidatortestInitFunction ordervalidatortestInitFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(ordervalidatortestInitFunction, cancellationToken);
         }
 
-        public Task<TransactionReceipt> OrdervalidatortestInitRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> OrdervalidatortestInitRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync<OrdervalidatortestInitFunction>(null, cancellationToken);
         }

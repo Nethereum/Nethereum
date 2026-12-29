@@ -16,9 +16,9 @@ namespace Nethereum.Signer.IntegrationTests.BatchCallAndSponsor
 {
     public partial class BatchCallAndSponsorService: BatchCallAndSponsorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BatchCallAndSponsorDeployment batchCallAndSponsorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BatchCallAndSponsorDeployment batchCallAndSponsorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<BatchCallAndSponsorDeployment>().SendRequestAndWaitForReceiptAsync(batchCallAndSponsorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<BatchCallAndSponsorDeployment>().SendRequestAndWaitForReceiptAsync(batchCallAndSponsorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, BatchCallAndSponsorDeployment batchCallAndSponsorDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Signer.IntegrationTests.BatchCallAndSponsor
             return web3.Eth.GetContractDeploymentHandler<BatchCallAndSponsorDeployment>().SendRequestAsync(batchCallAndSponsorDeployment);
         }
 
-        public static async Task<BatchCallAndSponsorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BatchCallAndSponsorDeployment batchCallAndSponsorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<BatchCallAndSponsorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BatchCallAndSponsorDeployment batchCallAndSponsorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, batchCallAndSponsorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, batchCallAndSponsorDeployment, cancellationToken);
             return new BatchCallAndSponsorService(web3, receipt.ContractAddress);
         }
 
@@ -51,7 +51,7 @@ namespace Nethereum.Signer.IntegrationTests.BatchCallAndSponsor
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFunction, cancellationToken);
         }
@@ -64,7 +64,7 @@ namespace Nethereum.Signer.IntegrationTests.BatchCallAndSponsor
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(List<Call> calls, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(List<Call> calls, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFunction = new ExecuteFunction();
                 executeFunction.Calls = calls;
@@ -77,7 +77,7 @@ namespace Nethereum.Signer.IntegrationTests.BatchCallAndSponsor
              return ContractHandler.SendRequestAsync(execute1Function);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(Execute1Function execute1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(Execute1Function execute1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(execute1Function, cancellationToken);
         }
@@ -91,7 +91,7 @@ namespace Nethereum.Signer.IntegrationTests.BatchCallAndSponsor
              return ContractHandler.SendRequestAsync(execute1Function);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(List<Call> calls, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(List<Call> calls, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var execute1Function = new Execute1Function();
                 execute1Function.Calls = calls;

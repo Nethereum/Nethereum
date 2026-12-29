@@ -16,9 +16,9 @@ namespace Nethereum.Mud.Contracts.WorldFactory
 {
     public partial class WorldFactoryService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, WorldFactoryDeployment worldFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, WorldFactoryDeployment worldFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<WorldFactoryDeployment>().SendRequestAndWaitForReceiptAsync(worldFactoryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<WorldFactoryDeployment>().SendRequestAndWaitForReceiptAsync(worldFactoryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, WorldFactoryDeployment worldFactoryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.Contracts.WorldFactory
             return web3.Eth.GetContractDeploymentHandler<WorldFactoryDeployment>().SendRequestAsync(worldFactoryDeployment);
         }
 
-        public static async Task<WorldFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, WorldFactoryDeployment worldFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<WorldFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, WorldFactoryDeployment worldFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, worldFactoryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, worldFactoryDeployment, cancellationToken);
             return new WorldFactoryService(web3, receipt.ContractAddress);
         }
 
@@ -41,7 +41,7 @@ namespace Nethereum.Mud.Contracts.WorldFactory
              return ContractHandler.SendRequestAsync(deployWorldFunction);
         }
 
-        public Task<TransactionReceipt> DeployWorldRequestAndWaitForReceiptAsync(DeployWorldFunction deployWorldFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> DeployWorldRequestAndWaitForReceiptAsync(DeployWorldFunction deployWorldFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(deployWorldFunction, cancellationToken);
         }
@@ -54,7 +54,7 @@ namespace Nethereum.Mud.Contracts.WorldFactory
              return ContractHandler.SendRequestAsync(deployWorldFunction);
         }
 
-        public Task<TransactionReceipt> DeployWorldRequestAndWaitForReceiptAsync(byte[] salt, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> DeployWorldRequestAndWaitForReceiptAsync(byte[] salt, CancellationToken cancellationToken = default(CancellationToken))
         {
             var deployWorldFunction = new DeployWorldFunction();
                 deployWorldFunction.Salt = salt;

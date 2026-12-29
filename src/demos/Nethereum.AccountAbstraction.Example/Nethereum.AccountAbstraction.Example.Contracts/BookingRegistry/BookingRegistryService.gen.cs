@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.BookingRegistry
 {
     public partial class BookingRegistryService: BookingRegistryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BookingRegistryDeployment bookingRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BookingRegistryDeployment bookingRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<BookingRegistryDeployment>().SendRequestAndWaitForReceiptAsync(bookingRegistryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<BookingRegistryDeployment>().SendRequestAndWaitForReceiptAsync(bookingRegistryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, BookingRegistryDeployment bookingRegistryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.BookingRegistry
             return web3.Eth.GetContractDeploymentHandler<BookingRegistryDeployment>().SendRequestAsync(bookingRegistryDeployment);
         }
 
-        public static async Task<BookingRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BookingRegistryDeployment bookingRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<BookingRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BookingRegistryDeployment bookingRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, bookingRegistryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, bookingRegistryDeployment, cancellationToken);
             return new BookingRegistryService(web3, receipt.ContractAddress);
         }
 
@@ -51,7 +51,7 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.BookingRegistry
              return ContractHandler.SendRequestAsync(bookFunction);
         }
 
-        public virtual Task<TransactionReceipt> BookRequestAndWaitForReceiptAsync(BookFunction bookFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> BookRequestAndWaitForReceiptAsync(BookFunction bookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(bookFunction, cancellationToken);
         }
@@ -64,7 +64,7 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.BookingRegistry
              return ContractHandler.SendRequestAsync(bookFunction);
         }
 
-        public virtual Task<TransactionReceipt> BookRequestAndWaitForReceiptAsync(BigInteger slot, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> BookRequestAndWaitForReceiptAsync(BigInteger slot, CancellationToken cancellationToken = default(CancellationToken))
         {
             var bookFunction = new BookFunction();
                 bookFunction.Slot = slot;
@@ -102,7 +102,7 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.BookingRegistry
              return ContractHandler.SendRequestAsync(releaseFunction);
         }
 
-        public virtual Task<TransactionReceipt> ReleaseRequestAndWaitForReceiptAsync(ReleaseFunction releaseFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ReleaseRequestAndWaitForReceiptAsync(ReleaseFunction releaseFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(releaseFunction, cancellationToken);
         }
@@ -115,7 +115,7 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.BookingRegistry
              return ContractHandler.SendRequestAsync(releaseFunction);
         }
 
-        public virtual Task<TransactionReceipt> ReleaseRequestAndWaitForReceiptAsync(BigInteger slot, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ReleaseRequestAndWaitForReceiptAsync(BigInteger slot, CancellationToken cancellationToken = default(CancellationToken))
         {
             var releaseFunction = new ReleaseFunction();
                 releaseFunction.Slot = slot;

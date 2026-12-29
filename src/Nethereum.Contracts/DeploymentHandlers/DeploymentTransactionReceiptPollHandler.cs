@@ -28,8 +28,7 @@ namespace Nethereum.Contracts.DeploymentHandlers
 
         }
 
-        public async Task<TransactionReceipt> SendTransactionAsync(TContractDeploymentMessage deploymentMessage,
-           CancellationToken cancellationToken)
+        public async Task<TransactionReceipt> SendTransactionAsync(TContractDeploymentMessage deploymentMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             if (deploymentMessage == null) deploymentMessage = new TContractDeploymentMessage();
             var transactionHash = await _deploymentTransactionHandler.SendTransactionAsync(deploymentMessage)
@@ -40,16 +39,6 @@ namespace Nethereum.Contracts.DeploymentHandlers
                 .ValidateDeploymentTransactionReceipt(receipt).ConfigureAwait(false);
             return receipt;
         }
-
-        public Task<TransactionReceipt> SendTransactionAsync(TContractDeploymentMessage deploymentMessage = null,
-          CancellationTokenSource cancellationTokenSource = null)
-        {
-            return cancellationTokenSource == null
-                ? SendTransactionAsync(deploymentMessage, CancellationToken.None)
-                : SendTransactionAsync(deploymentMessage, cancellationTokenSource.Token);
-        }
-
-      
     }
 #endif
 }

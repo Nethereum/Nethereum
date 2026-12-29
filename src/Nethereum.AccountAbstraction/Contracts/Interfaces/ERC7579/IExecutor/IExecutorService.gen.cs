@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IExecutor
 {
     public partial class IExecutorService: IExecutorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IExecutorDeployment iExecutorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IExecutorDeployment iExecutorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IExecutorDeployment>().SendRequestAndWaitForReceiptAsync(iExecutorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IExecutorDeployment>().SendRequestAndWaitForReceiptAsync(iExecutorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IExecutorDeployment iExecutorDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IExecutor
             return web3.Eth.GetContractDeploymentHandler<IExecutorDeployment>().SendRequestAsync(iExecutorDeployment);
         }
 
-        public static async Task<IExecutorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IExecutorDeployment iExecutorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IExecutorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IExecutorDeployment iExecutorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iExecutorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iExecutorDeployment, cancellationToken);
             return new IExecutorService(web3, receipt.ContractAddress);
         }
 
@@ -80,7 +80,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IExecutor
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -93,7 +93,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IExecutor
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -106,7 +106,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IExecutor
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -119,7 +119,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IExecutor
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.Data = data;

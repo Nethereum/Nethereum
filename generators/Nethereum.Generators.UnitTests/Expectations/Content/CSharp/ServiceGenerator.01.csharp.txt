@@ -15,45 +15,49 @@ using Functions;
 
 namespace DefaultNamespace
 {
-    public partial class StandardContractService
+    public partial class StandardContractService: StandardContractServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.Web3 web3, StandardContractDeployment standardContractDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, StandardContractDeployment standardContractDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<StandardContractDeployment>().SendRequestAndWaitForReceiptAsync(standardContractDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<StandardContractDeployment>().SendRequestAndWaitForReceiptAsync(standardContractDeployment, cancellationToken);
         }
 
-        public static Task<string> DeployContractAsync(Nethereum.Web3.Web3 web3, StandardContractDeployment standardContractDeployment)
+        public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, StandardContractDeployment standardContractDeployment)
         {
             return web3.Eth.GetContractDeploymentHandler<StandardContractDeployment>().SendRequestAsync(standardContractDeployment);
         }
 
-        public static async Task<StandardContractService> DeployContractAndGetServiceAsync(Nethereum.Web3.Web3 web3, StandardContractDeployment standardContractDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<StandardContractService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, StandardContractDeployment standardContractDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, standardContractDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, standardContractDeployment, cancellationToken);
             return new StandardContractService(web3, receipt.ContractAddress);
         }
 
-        protected Nethereum.Web3.Web3 Web3{ get; }
-
-        public ContractHandler ContractHandler { get; }
-
-        public StandardContractService(Nethereum.Web3.Web3 web3, string contractAddress)
+        public StandardContractService(Nethereum.Web3.IWeb3 web3, string contractAddress) : base(web3, contractAddress)
         {
-            Web3 = web3;
-            ContractHandler = web3.Eth.GetContractHandler(contractAddress);
         }
 
-        public Task<string> AddAdministratorRequestAsync(AddAdministratorFunction addAdministratorFunction)
+    }
+
+
+    public partial class StandardContractServiceBase: ContractWeb3ServiceBase
+    {
+
+        public StandardContractServiceBase(Nethereum.Web3.IWeb3 web3, string contractAddress) : base(web3, contractAddress)
+        {
+        }
+
+        public virtual Task<string> AddAdministratorRequestAsync(AddAdministratorFunction addAdministratorFunction)
         {
              return ContractHandler.SendRequestAsync(addAdministratorFunction);
         }
 
-        public Task<TransactionReceipt> AddAdministratorRequestAndWaitForReceiptAsync(AddAdministratorFunction addAdministratorFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddAdministratorRequestAndWaitForReceiptAsync(AddAdministratorFunction addAdministratorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addAdministratorFunction, cancellationToken);
         }
 
-        public Task<string> AddAdministratorRequestAsync(byte[] administratorId)
+        public virtual Task<string> AddAdministratorRequestAsync(byte[] administratorId)
         {
             var addAdministratorFunction = new AddAdministratorFunction();
                 addAdministratorFunction.AdministratorId = administratorId;
@@ -61,12 +65,36 @@ namespace DefaultNamespace
              return ContractHandler.SendRequestAsync(addAdministratorFunction);
         }
 
-        public Task<TransactionReceipt> AddAdministratorRequestAndWaitForReceiptAsync(byte[] administratorId, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddAdministratorRequestAndWaitForReceiptAsync(byte[] administratorId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addAdministratorFunction = new AddAdministratorFunction();
                 addAdministratorFunction.AdministratorId = administratorId;
             
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addAdministratorFunction, cancellationToken);
+        }
+
+        public override List<Type> GetAllFunctionTypes()
+        {
+            return new List<Type>
+            {
+                typeof(AddAdministratorFunction)
+            };
+        }
+
+        public override List<Type> GetAllEventTypes()
+        {
+            return new List<Type>
+            {
+                typeof(AdministratorAddedEventDTO)
+            };
+        }
+
+        public override List<Type> GetAllErrorTypes()
+        {
+            return new List<Type>
+            {
+
+            };
         }
     }
 }

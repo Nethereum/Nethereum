@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestExecAccountFactory
 {
     public partial class TestExecAccountFactoryService: TestExecAccountFactoryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestExecAccountFactoryDeployment testExecAccountFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestExecAccountFactoryDeployment testExecAccountFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<TestExecAccountFactoryDeployment>().SendRequestAndWaitForReceiptAsync(testExecAccountFactoryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<TestExecAccountFactoryDeployment>().SendRequestAndWaitForReceiptAsync(testExecAccountFactoryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, TestExecAccountFactoryDeployment testExecAccountFactoryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestExecAccountFactory
             return web3.Eth.GetContractDeploymentHandler<TestExecAccountFactoryDeployment>().SendRequestAsync(testExecAccountFactoryDeployment);
         }
 
-        public static async Task<TestExecAccountFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestExecAccountFactoryDeployment testExecAccountFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<TestExecAccountFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestExecAccountFactoryDeployment testExecAccountFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testExecAccountFactoryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testExecAccountFactoryDeployment, cancellationToken);
             return new TestExecAccountFactoryService(web3, receipt.ContractAddress);
         }
 
@@ -62,7 +62,7 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestExecAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(createAccountFunction, cancellationToken);
         }
@@ -76,7 +76,7 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestExecAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(string owner, BigInteger salt, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(string owner, BigInteger salt, CancellationToken cancellationToken = default(CancellationToken))
         {
             var createAccountFunction = new CreateAccountFunction();
                 createAccountFunction.Owner = owner;

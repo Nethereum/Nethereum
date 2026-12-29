@@ -197,7 +197,7 @@ public class X402Permit2ProcessorForkTests
         var approveData = ownerWeb3.Eth.GetContract(ApproveAbi, token)
             .GetFunction("approve").GetData(X402Permit2Addresses.Permit2, BigInteger.Pow(2, 96));
         var executeReceipt = await ownerWeb3.Eth.GetContract(WalletAbi, wallet).GetFunction("execute")
-            .SendTransactionAndWaitForReceiptAsync(owner.Address, new HexBigInteger(1000000), null, null,
+            .SendTransactionAndWaitForReceiptAsync(owner.Address, new HexBigInteger(1000000), null, default(CancellationToken),
                 token, approveData.HexToByteArray());
         Assert.Equal(1, (int)executeReceipt.Status.Value);
 

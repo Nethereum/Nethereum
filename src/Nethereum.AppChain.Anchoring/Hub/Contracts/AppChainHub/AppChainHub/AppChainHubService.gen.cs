@@ -16,9 +16,9 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
 {
     public partial class AppChainHubService: AppChainHubServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AppChainHubDeployment appChainHubDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AppChainHubDeployment appChainHubDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<AppChainHubDeployment>().SendRequestAndWaitForReceiptAsync(appChainHubDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<AppChainHubDeployment>().SendRequestAndWaitForReceiptAsync(appChainHubDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, AppChainHubDeployment appChainHubDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
             return web3.Eth.GetContractDeploymentHandler<AppChainHubDeployment>().SendRequestAsync(appChainHubDeployment);
         }
 
-        public static async Task<AppChainHubService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AppChainHubDeployment appChainHubDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<AppChainHubService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AppChainHubDeployment appChainHubDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, appChainHubDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, appChainHubDeployment, cancellationToken);
             return new AppChainHubService(web3, receipt.ContractAddress);
         }
 
@@ -73,7 +73,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(acknowledgeMessagesFunction);
         }
 
-        public virtual Task<TransactionReceipt> AcknowledgeMessagesRequestAndWaitForReceiptAsync(AcknowledgeMessagesFunction acknowledgeMessagesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AcknowledgeMessagesRequestAndWaitForReceiptAsync(AcknowledgeMessagesFunction acknowledgeMessagesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(acknowledgeMessagesFunction, cancellationToken);
         }
@@ -88,7 +88,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(acknowledgeMessagesFunction);
         }
 
-        public virtual Task<TransactionReceipt> AcknowledgeMessagesRequestAndWaitForReceiptAsync(ulong chainId, ulong processedUpToMessageId, byte[] messagesRoot, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AcknowledgeMessagesRequestAndWaitForReceiptAsync(ulong chainId, ulong processedUpToMessageId, byte[] messagesRoot, CancellationToken cancellationToken = default(CancellationToken))
         {
             var acknowledgeMessagesFunction = new AcknowledgeMessagesFunction();
                 acknowledgeMessagesFunction.ChainId = chainId;
@@ -103,7 +103,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(anchorFunction);
         }
 
-        public virtual Task<TransactionReceipt> AnchorRequestAndWaitForReceiptAsync(AnchorFunction anchorFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AnchorRequestAndWaitForReceiptAsync(AnchorFunction anchorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(anchorFunction, cancellationToken);
         }
@@ -122,7 +122,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(anchorFunction);
         }
 
-        public virtual Task<TransactionReceipt> AnchorRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, byte[] stateRoot, byte[] txRoot, byte[] receiptRoot, ulong processedUpToMessageId, byte[] extraData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AnchorRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, byte[] stateRoot, byte[] txRoot, byte[] receiptRoot, ulong processedUpToMessageId, byte[] extraData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var anchorFunction = new AnchorFunction();
                 anchorFunction.ChainId = chainId;
@@ -351,7 +351,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(registerAppChainFunction);
         }
 
-        public virtual Task<TransactionReceipt> RegisterAppChainRequestAndWaitForReceiptAsync(RegisterAppChainFunction registerAppChainFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RegisterAppChainRequestAndWaitForReceiptAsync(RegisterAppChainFunction registerAppChainFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerAppChainFunction, cancellationToken);
         }
@@ -366,7 +366,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(registerAppChainFunction);
         }
 
-        public virtual Task<TransactionReceipt> RegisterAppChainRequestAndWaitForReceiptAsync(ulong chainId, string sequencer, byte[] sequencerSignature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RegisterAppChainRequestAndWaitForReceiptAsync(ulong chainId, string sequencer, byte[] sequencerSignature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerAppChainFunction = new RegisterAppChainFunction();
                 registerAppChainFunction.ChainId = chainId;
@@ -392,7 +392,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(sendMessageFunction);
         }
 
-        public virtual Task<TransactionReceipt> SendMessageRequestAndWaitForReceiptAsync(SendMessageFunction sendMessageFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SendMessageRequestAndWaitForReceiptAsync(SendMessageFunction sendMessageFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(sendMessageFunction, cancellationToken);
         }
@@ -408,7 +408,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(sendMessageFunction);
         }
 
-        public virtual Task<TransactionReceipt> SendMessageRequestAndWaitForReceiptAsync(ulong sourceChainId, ulong targetChainId, string target, byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SendMessageRequestAndWaitForReceiptAsync(ulong sourceChainId, ulong targetChainId, string target, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var sendMessageFunction = new SendMessageFunction();
                 sendMessageFunction.SourceChainId = sourceChainId;
@@ -424,7 +424,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setAuthorizedSenderFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetAuthorizedSenderRequestAndWaitForReceiptAsync(SetAuthorizedSenderFunction setAuthorizedSenderFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAuthorizedSenderRequestAndWaitForReceiptAsync(SetAuthorizedSenderFunction setAuthorizedSenderFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setAuthorizedSenderFunction, cancellationToken);
         }
@@ -439,7 +439,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setAuthorizedSenderFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetAuthorizedSenderRequestAndWaitForReceiptAsync(ulong chainId, string sender, bool authorized, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAuthorizedSenderRequestAndWaitForReceiptAsync(ulong chainId, string sender, bool authorized, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setAuthorizedSenderFunction = new SetAuthorizedSenderFunction();
                 setAuthorizedSenderFunction.ChainId = chainId;
@@ -454,7 +454,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setHubFeeBpsFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetHubFeeBpsRequestAndWaitForReceiptAsync(SetHubFeeBpsFunction setHubFeeBpsFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetHubFeeBpsRequestAndWaitForReceiptAsync(SetHubFeeBpsFunction setHubFeeBpsFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setHubFeeBpsFunction, cancellationToken);
         }
@@ -467,7 +467,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setHubFeeBpsFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetHubFeeBpsRequestAndWaitForReceiptAsync(BigInteger newBps, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetHubFeeBpsRequestAndWaitForReceiptAsync(BigInteger newBps, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setHubFeeBpsFunction = new SetHubFeeBpsFunction();
                 setHubFeeBpsFunction.NewBps = newBps;
@@ -480,7 +480,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setMessageFeeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetMessageFeeRequestAndWaitForReceiptAsync(SetMessageFeeFunction setMessageFeeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetMessageFeeRequestAndWaitForReceiptAsync(SetMessageFeeFunction setMessageFeeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setMessageFeeFunction, cancellationToken);
         }
@@ -493,7 +493,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setMessageFeeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetMessageFeeRequestAndWaitForReceiptAsync(BigInteger newFee, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetMessageFeeRequestAndWaitForReceiptAsync(BigInteger newFee, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setMessageFeeFunction = new SetMessageFeeFunction();
                 setMessageFeeFunction.NewFee = newFee;
@@ -506,7 +506,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setRegistrationFeeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetRegistrationFeeRequestAndWaitForReceiptAsync(SetRegistrationFeeFunction setRegistrationFeeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetRegistrationFeeRequestAndWaitForReceiptAsync(SetRegistrationFeeFunction setRegistrationFeeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setRegistrationFeeFunction, cancellationToken);
         }
@@ -519,7 +519,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setRegistrationFeeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetRegistrationFeeRequestAndWaitForReceiptAsync(BigInteger newFee, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetRegistrationFeeRequestAndWaitForReceiptAsync(BigInteger newFee, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setRegistrationFeeFunction = new SetRegistrationFeeFunction();
                 setRegistrationFeeFunction.NewFee = newFee;
@@ -532,7 +532,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setSequencerFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetSequencerRequestAndWaitForReceiptAsync(SetSequencerFunction setSequencerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetSequencerRequestAndWaitForReceiptAsync(SetSequencerFunction setSequencerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setSequencerFunction, cancellationToken);
         }
@@ -546,7 +546,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setSequencerFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetSequencerRequestAndWaitForReceiptAsync(ulong chainId, string newSequencer, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetSequencerRequestAndWaitForReceiptAsync(ulong chainId, string newSequencer, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setSequencerFunction = new SetSequencerFunction();
                 setSequencerFunction.ChainId = chainId;
@@ -560,7 +560,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setVerifierFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetVerifierRequestAndWaitForReceiptAsync(SetVerifierFunction setVerifierFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetVerifierRequestAndWaitForReceiptAsync(SetVerifierFunction setVerifierFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setVerifierFunction, cancellationToken);
         }
@@ -574,7 +574,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(setVerifierFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetVerifierRequestAndWaitForReceiptAsync(ulong chainId, string verifier, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetVerifierRequestAndWaitForReceiptAsync(ulong chainId, string verifier, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setVerifierFunction = new SetVerifierFunction();
                 setVerifierFunction.ChainId = chainId;
@@ -588,7 +588,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(transferAppChainOwnershipFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferAppChainOwnershipRequestAndWaitForReceiptAsync(TransferAppChainOwnershipFunction transferAppChainOwnershipFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferAppChainOwnershipRequestAndWaitForReceiptAsync(TransferAppChainOwnershipFunction transferAppChainOwnershipFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferAppChainOwnershipFunction, cancellationToken);
         }
@@ -602,7 +602,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(transferAppChainOwnershipFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferAppChainOwnershipRequestAndWaitForReceiptAsync(ulong chainId, string newOwner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferAppChainOwnershipRequestAndWaitForReceiptAsync(ulong chainId, string newOwner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferAppChainOwnershipFunction = new TransferAppChainOwnershipFunction();
                 transferAppChainOwnershipFunction.ChainId = chainId;
@@ -616,7 +616,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(transferHubOwnershipFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferHubOwnershipRequestAndWaitForReceiptAsync(TransferHubOwnershipFunction transferHubOwnershipFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferHubOwnershipRequestAndWaitForReceiptAsync(TransferHubOwnershipFunction transferHubOwnershipFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferHubOwnershipFunction, cancellationToken);
         }
@@ -629,7 +629,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(transferHubOwnershipFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferHubOwnershipRequestAndWaitForReceiptAsync(string newOwner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferHubOwnershipRequestAndWaitForReceiptAsync(string newOwner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferHubOwnershipFunction = new TransferHubOwnershipFunction();
                 transferHubOwnershipFunction.NewOwner = newOwner;
@@ -642,7 +642,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(updateMetadataFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpdateMetadataRequestAndWaitForReceiptAsync(UpdateMetadataFunction updateMetadataFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpdateMetadataRequestAndWaitForReceiptAsync(UpdateMetadataFunction updateMetadataFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(updateMetadataFunction, cancellationToken);
         }
@@ -658,7 +658,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(updateMetadataFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpdateMetadataRequestAndWaitForReceiptAsync(ulong chainId, string name, string description, string url, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpdateMetadataRequestAndWaitForReceiptAsync(ulong chainId, string name, string description, string url, CancellationToken cancellationToken = default(CancellationToken))
         {
             var updateMetadataFunction = new UpdateMetadataFunction();
                 updateMetadataFunction.ChainId = chainId;
@@ -742,7 +742,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(withdrawFeesFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawFeesRequestAndWaitForReceiptAsync(WithdrawFeesFunction withdrawFeesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawFeesRequestAndWaitForReceiptAsync(WithdrawFeesFunction withdrawFeesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(withdrawFeesFunction, cancellationToken);
         }
@@ -755,7 +755,7 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync(withdrawFeesFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawFeesRequestAndWaitForReceiptAsync(ulong chainId, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawFeesRequestAndWaitForReceiptAsync(ulong chainId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var withdrawFeesFunction = new WithdrawFeesFunction();
                 withdrawFeesFunction.ChainId = chainId;
@@ -773,12 +773,12 @@ namespace Nethereum.AppChain.Anchoring.Hub.Contracts.AppChainHub.AppChainHub
              return ContractHandler.SendRequestAsync<WithdrawHubFeesFunction>();
         }
 
-        public virtual Task<TransactionReceipt> WithdrawHubFeesRequestAndWaitForReceiptAsync(WithdrawHubFeesFunction withdrawHubFeesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawHubFeesRequestAndWaitForReceiptAsync(WithdrawHubFeesFunction withdrawHubFeesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(withdrawHubFeesFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawHubFeesRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawHubFeesRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<WithdrawHubFeesFunction>(null, cancellationToken);
         }

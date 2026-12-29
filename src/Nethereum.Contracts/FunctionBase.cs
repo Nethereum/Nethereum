@@ -52,15 +52,7 @@ namespace Nethereum.Contracts
    
 
         protected Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TransactionInput transactionInput,
-            CancellationTokenSource cancellationTokenSource = null)
-        {
-            return cancellationTokenSource == null
-                ? SendTransactionAndWaitForReceiptAsync(transactionInput, CancellationToken.None)
-                : SendTransactionAndWaitForReceiptAsync(transactionInput, cancellationTokenSource.Token);
-        }
-
-        protected Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TransactionInput transactionInput,
-            CancellationToken receiptRequestCancellationToken)
+            CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             return TransactionManager.TransactionReceiptService.SendRequestAndWaitForReceiptAsync(transactionInput,
                 receiptRequestCancellationToken);

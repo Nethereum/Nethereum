@@ -12,9 +12,9 @@ namespace Nethereum.Uniswap.UniversalRouter
 {
     public partial class UniversalRouterService: UniversalRouterServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UniversalRouterDeployment universalRouterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UniversalRouterDeployment universalRouterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<UniversalRouterDeployment>().SendRequestAndWaitForReceiptAsync(universalRouterDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<UniversalRouterDeployment>().SendRequestAndWaitForReceiptAsync(universalRouterDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, UniversalRouterDeployment universalRouterDeployment)
@@ -22,9 +22,9 @@ namespace Nethereum.Uniswap.UniversalRouter
             return web3.Eth.GetContractDeploymentHandler<UniversalRouterDeployment>().SendRequestAsync(universalRouterDeployment);
         }
 
-        public static async Task<UniversalRouterService> DeployContractAndGetServiceAsync(IWeb3 web3, UniversalRouterDeployment universalRouterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<UniversalRouterService> DeployContractAndGetServiceAsync(IWeb3 web3, UniversalRouterDeployment universalRouterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, universalRouterDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, universalRouterDeployment, cancellationToken);
             return new UniversalRouterService(web3, receipt.ContractAddress);
         }
 
@@ -69,7 +69,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFunction, cancellationToken);
         }
@@ -83,7 +83,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] commands, List<byte[]> inputs, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] commands, List<byte[]> inputs, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFunction = new ExecuteFunction();
                 executeFunction.Commands = commands;
@@ -97,7 +97,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(execute1Function);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(Execute1Function execute1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(Execute1Function execute1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(execute1Function, cancellationToken);
         }
@@ -112,7 +112,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(execute1Function);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] commands, List<byte[]> inputs, BigInteger deadline, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] commands, List<byte[]> inputs, BigInteger deadline, CancellationToken cancellationToken = default(CancellationToken))
         {
             var execute1Function = new Execute1Function();
                 execute1Function.Commands = commands;
@@ -149,7 +149,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(uniswapV3SwapCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UniswapV3SwapCallbackRequestAndWaitForReceiptAsync(UniswapV3SwapCallbackFunction uniswapV3SwapCallbackFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UniswapV3SwapCallbackRequestAndWaitForReceiptAsync(UniswapV3SwapCallbackFunction uniswapV3SwapCallbackFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(uniswapV3SwapCallbackFunction, cancellationToken);
         }
@@ -164,7 +164,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(uniswapV3SwapCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UniswapV3SwapCallbackRequestAndWaitForReceiptAsync(BigInteger amount0Delta, BigInteger amount1Delta, byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UniswapV3SwapCallbackRequestAndWaitForReceiptAsync(BigInteger amount0Delta, BigInteger amount1Delta, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var uniswapV3SwapCallbackFunction = new UniswapV3SwapCallbackFunction();
                 uniswapV3SwapCallbackFunction.Amount0Delta = amount0Delta;
@@ -179,7 +179,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(unlockCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(UnlockCallbackFunction unlockCallbackFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(UnlockCallbackFunction unlockCallbackFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unlockCallbackFunction, cancellationToken);
         }
@@ -192,7 +192,7 @@ namespace Nethereum.Uniswap.UniversalRouter
              return ContractHandler.SendRequestAsync(unlockCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unlockCallbackFunction = new UnlockCallbackFunction();
                 unlockCallbackFunction.Data = data;

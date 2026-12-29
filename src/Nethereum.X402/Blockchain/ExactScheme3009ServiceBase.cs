@@ -61,11 +61,14 @@ public abstract class ExactScheme3009ServiceBase : IX402PaymentProcessor
 
     protected abstract byte[] ComputeSignedDigest(Authorization authorization, ResolvedRequirement resolved);
 
+    // The receipt timeout starts only once the separately bounded send lock is acquired.
     protected abstract Task<TransactionReceipt> SubmitSettlementAsync(
-        Eip3009Service eip3009Service, Authorization authorization, EthECDSASignature signature, CancellationTokenSource cancellationTokenSource);
+        Eip3009Service eip3009Service, Authorization authorization, EthECDSASignature signature,
+        TimeSpan lockTimeout, Action onLockAcquired, CancellationToken cancellationToken);
 
     protected virtual Task<TransactionReceipt> SubmitContractSignatureSettlementAsync(
-        Eip3009Service eip3009Service, Authorization authorization, byte[] signature, CancellationTokenSource cancellationTokenSource) =>
+        Eip3009Service eip3009Service, Authorization authorization, byte[] signature,
+        TimeSpan lockTimeout, Action onLockAcquired, CancellationToken cancellationToken) =>
         throw new NotSupportedException("This service does not settle with a signature that is not 65 bytes.");
 
     protected virtual Task<BigInteger> EstimateContractSignatureSettlementGasAsync(
@@ -260,10 +263,12 @@ public abstract class ExactScheme3009ServiceBase : IX402PaymentProcessor
     }
 
     private Task<TransactionReceipt> SubmitAsync(
-        Eip3009Service eip3009Service, Authorization authorization, PayloadSignature signature, CancellationTokenSource cancellationTokenSource) =>
+        Eip3009Service eip3009Service, Authorization authorization, PayloadSignature signature, SettlementBound receiptBound) =>
         signature.Ecdsa != null
-            ? SubmitSettlementAsync(eip3009Service, authorization, signature.Ecdsa, cancellationTokenSource)
-            : SubmitContractSignatureSettlementAsync(eip3009Service, authorization, signature.Bytes, cancellationTokenSource);
+            ? SubmitSettlementAsync(eip3009Service, authorization, signature.Ecdsa,
+                receiptBound.Duration, receiptBound.Start, receiptBound.Token)
+            : SubmitContractSignatureSettlementAsync(eip3009Service, authorization, signature.Bytes,
+                receiptBound.Duration, receiptBound.Start, receiptBound.Token);
 
     private Task<BigInteger> EstimateAsync(
         Eip3009Service eip3009Service, Authorization authorization, PayloadSignature signature) =>

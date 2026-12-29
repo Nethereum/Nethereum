@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
 {
     public partial class SocialRecoveryService: SocialRecoveryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SocialRecoveryDeployment socialRecoveryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SocialRecoveryDeployment socialRecoveryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<SocialRecoveryDeployment>().SendRequestAndWaitForReceiptAsync(socialRecoveryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<SocialRecoveryDeployment>().SendRequestAndWaitForReceiptAsync(socialRecoveryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, SocialRecoveryDeployment socialRecoveryDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
             return web3.Eth.GetContractDeploymentHandler<SocialRecoveryDeployment>().SendRequestAsync(socialRecoveryDeployment);
         }
 
-        public static async Task<SocialRecoveryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SocialRecoveryDeployment socialRecoveryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<SocialRecoveryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SocialRecoveryDeployment socialRecoveryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, socialRecoveryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, socialRecoveryDeployment, cancellationToken);
             return new SocialRecoveryService(web3, receipt.ContractAddress);
         }
 
@@ -52,7 +52,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(addGuardianFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddGuardianRequestAndWaitForReceiptAsync(AddGuardianFunction addGuardianFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddGuardianRequestAndWaitForReceiptAsync(AddGuardianFunction addGuardianFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addGuardianFunction, cancellationToken);
         }
@@ -65,7 +65,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(addGuardianFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddGuardianRequestAndWaitForReceiptAsync(string guardian, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddGuardianRequestAndWaitForReceiptAsync(string guardian, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addGuardianFunction = new AddGuardianFunction();
                 addGuardianFunction.Guardian = guardian;
@@ -161,7 +161,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -174,7 +174,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -187,7 +187,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -200,7 +200,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -213,7 +213,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(removeGuardianFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveGuardianRequestAndWaitForReceiptAsync(RemoveGuardianFunction removeGuardianFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveGuardianRequestAndWaitForReceiptAsync(RemoveGuardianFunction removeGuardianFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(removeGuardianFunction, cancellationToken);
         }
@@ -227,7 +227,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(removeGuardianFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveGuardianRequestAndWaitForReceiptAsync(string prevGuardian, string guardian, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveGuardianRequestAndWaitForReceiptAsync(string prevGuardian, string guardian, CancellationToken cancellationToken = default(CancellationToken))
         {
             var removeGuardianFunction = new RemoveGuardianFunction();
                 removeGuardianFunction.PrevGuardian = prevGuardian;
@@ -241,7 +241,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(setThresholdFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(SetThresholdFunction setThresholdFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(SetThresholdFunction setThresholdFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setThresholdFunction, cancellationToken);
         }
@@ -254,7 +254,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.SocialRecove
              return ContractHandler.SendRequestAsync(setThresholdFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(BigInteger threshold, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(BigInteger threshold, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setThresholdFunction = new SetThresholdFunction();
                 setThresholdFunction.Threshold = threshold;

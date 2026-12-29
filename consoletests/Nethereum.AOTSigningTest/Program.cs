@@ -136,10 +136,10 @@ namespace Nethereum.AOTSigningTest
             var storeDocumentFunction = contract.GetFunction("storeDocument");
 
             var receipt1 = await storeDocumentFunction.SendTransactionAndWaitForReceiptAsync(web3.TransactionManager.Account.Address,
-                new HexBigInteger(900000), null, null, "k1", "doc1", "Document 1").ConfigureAwait(false);
+                new HexBigInteger(900000), null, default(CancellationToken), "k1", "doc1", "Document 1").ConfigureAwait(false);
             
             var receipt2 = await storeDocumentFunction.SendTransactionAndWaitForReceiptAsync(web3.TransactionManager.Account.Address,
-                new HexBigInteger(900000), null, null, "k2", "doc2", "Document 2").ConfigureAwait(false);
+                new HexBigInteger(900000), null, default(CancellationToken), "k2", "doc2", "Document 2").ConfigureAwait(false);
             
 
             var documentsFunction = contract.GetFunction("documents");

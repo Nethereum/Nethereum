@@ -101,13 +101,13 @@ namespace Nethereum.Blazor
                     var parameters = m.GetParameters();
                     return parameters.Length == 2 &&
                            parameters[0].ParameterType.IsAssignableFrom(typeof(TFunctionMessage)) &&
-                           parameters[1].ParameterType == typeof(CancellationTokenSource);
+                           parameters[1].ParameterType == typeof(CancellationToken);
                 });
 
                 if (method == null)
                     throw new InvalidOperationException($"No suitable method '{ServiceRequestAndWaitForReceiptMethodName}' found on '{ServiceType?.Name}'");
 
-                var resultTask = method.Invoke(svc, new object[] { input, null }) as Task<TransactionReceipt>;
+                var resultTask = method.Invoke(svc, new object[] { input, CancellationToken.None }) as Task<TransactionReceipt>;
                 Receipt = await resultTask;
                 return Receipt.TransactionHash;
             });

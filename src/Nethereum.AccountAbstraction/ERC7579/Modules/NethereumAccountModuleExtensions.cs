@@ -21,7 +21,7 @@ namespace Nethereum.AccountAbstraction.ERC7579.Modules
         public static Task<TransactionReceipt> InstallModuleAndWaitForReceiptAsync(
             this NethereumAccountService account,
             IModuleConfig config,
-            CancellationTokenSource cancellationToken = null)
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             return account.InstallModuleRequestAndWaitForReceiptAsync(
                 config.ModuleTypeId,
@@ -43,7 +43,7 @@ namespace Nethereum.AccountAbstraction.ERC7579.Modules
         public static Task<TransactionReceipt> UninstallModuleAndWaitForReceiptAsync(
             this NethereumAccountService account,
             IModuleConfig config,
-            CancellationTokenSource cancellationToken = null)
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             return account.UninstallModuleRequestAndWaitForReceiptAsync(
                 config.ModuleTypeId,
@@ -76,7 +76,7 @@ namespace Nethereum.AccountAbstraction.ERC7579.Modules
             this NethereumAccountService account,
             string validatorAddress,
             string ownerAddress,
-            CancellationTokenSource cancellationToken = null)
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             var config = ECDSAValidatorConfig.Create(validatorAddress, ownerAddress);
             return account.InstallModuleAndWaitForReceiptAsync(config, cancellationToken);
@@ -97,7 +97,7 @@ namespace Nethereum.AccountAbstraction.ERC7579.Modules
             string validatorAddress,
             int threshold,
             string[] owners,
-            CancellationTokenSource cancellationToken = null)
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             var config = OwnableValidatorConfig.Create(validatorAddress, threshold, owners);
             return account.InstallModuleAndWaitForReceiptAsync(config, cancellationToken);
@@ -118,7 +118,7 @@ namespace Nethereum.AccountAbstraction.ERC7579.Modules
             string moduleAddress,
             int threshold,
             string[] guardians,
-            CancellationTokenSource cancellationToken = null)
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             var config = SocialRecoveryConfig.Create(moduleAddress, threshold, guardians);
             return account.InstallModuleAndWaitForReceiptAsync(config, cancellationToken);
@@ -137,7 +137,7 @@ namespace Nethereum.AccountAbstraction.ERC7579.Modules
             this NethereumAccountService account,
             string executorAddress,
             string ownerAddress,
-            CancellationTokenSource cancellationToken = null)
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             var config = OwnableExecutorConfig.Create(executorAddress, ownerAddress);
             return account.InstallModuleAndWaitForReceiptAsync(config, cancellationToken);

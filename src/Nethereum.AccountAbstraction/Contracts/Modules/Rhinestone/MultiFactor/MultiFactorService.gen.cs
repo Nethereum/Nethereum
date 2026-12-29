@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
 {
     public partial class MultiFactorService: MultiFactorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MultiFactorDeployment multiFactorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MultiFactorDeployment multiFactorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<MultiFactorDeployment>().SendRequestAndWaitForReceiptAsync(multiFactorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<MultiFactorDeployment>().SendRequestAndWaitForReceiptAsync(multiFactorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, MultiFactorDeployment multiFactorDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
             return web3.Eth.GetContractDeploymentHandler<MultiFactorDeployment>().SendRequestAsync(multiFactorDeployment);
         }
 
-        public static async Task<MultiFactorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MultiFactorDeployment multiFactorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<MultiFactorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MultiFactorDeployment multiFactorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, multiFactorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, multiFactorDeployment, cancellationToken);
             return new MultiFactorService(web3, receipt.ContractAddress);
         }
 
@@ -147,7 +147,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -160,7 +160,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -173,7 +173,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -186,7 +186,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -199,7 +199,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(removeValidatorFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveValidatorRequestAndWaitForReceiptAsync(RemoveValidatorFunction removeValidatorFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveValidatorRequestAndWaitForReceiptAsync(RemoveValidatorFunction removeValidatorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(removeValidatorFunction, cancellationToken);
         }
@@ -213,7 +213,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(removeValidatorFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveValidatorRequestAndWaitForReceiptAsync(string validatorAddress, byte[] id, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveValidatorRequestAndWaitForReceiptAsync(string validatorAddress, byte[] id, CancellationToken cancellationToken = default(CancellationToken))
         {
             var removeValidatorFunction = new RemoveValidatorFunction();
                 removeValidatorFunction.ValidatorAddress = validatorAddress;
@@ -227,7 +227,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(setThresholdFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(SetThresholdFunction setThresholdFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(SetThresholdFunction setThresholdFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setThresholdFunction, cancellationToken);
         }
@@ -240,7 +240,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(setThresholdFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(byte threshold, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(byte threshold, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setThresholdFunction = new SetThresholdFunction();
                 setThresholdFunction.Threshold = threshold;
@@ -253,7 +253,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(setValidatorFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetValidatorRequestAndWaitForReceiptAsync(SetValidatorFunction setValidatorFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetValidatorRequestAndWaitForReceiptAsync(SetValidatorFunction setValidatorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setValidatorFunction, cancellationToken);
         }
@@ -268,7 +268,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(setValidatorFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetValidatorRequestAndWaitForReceiptAsync(string validatorAddress, byte[] id, byte[] newValidatorData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetValidatorRequestAndWaitForReceiptAsync(string validatorAddress, byte[] id, byte[] newValidatorData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setValidatorFunction = new SetValidatorFunction();
                 setValidatorFunction.ValidatorAddress = validatorAddress;
@@ -283,7 +283,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(validateUserOpFunction, cancellationToken);
         }
@@ -297,7 +297,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.MultiFactor
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationToken cancellationToken = default(CancellationToken))
         {
             var validateUserOpFunction = new ValidateUserOpFunction();
                 validateUserOpFunction.UserOp = userOp;

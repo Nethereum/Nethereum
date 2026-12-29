@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Threading;
+using System.Collections.Generic;
 using System.Numerics;
 using Nethereum.ABI.FunctionEncoding.Attributes;
 using Nethereum.ABI.Model;
@@ -256,7 +257,7 @@ contract StructsSample2
             var receiptSending = await functionPurchaseOrder.
                                            SendTransactionAndWaitForReceiptAsync(
                                                EthereumClientIntegrationFixture.AccountAddress,
-                                               new HexBigInteger(900000), null, null,
+                                               new HexBigInteger(900000), null, default(CancellationToken),
                                                 values.ToArray()).ConfigureAwait(false);
 
 
@@ -343,7 +344,7 @@ contract StructsSample2
             var receiptSending = await functionPurchaseOrder.
                                             SendTransactionAndWaitForReceiptAsync(
                                                 EthereumClientIntegrationFixture.AccountAddress, 
-                                                new HexBigInteger(900000), null, null,
+                                                new HexBigInteger(900000), null, default(CancellationToken),
                                                 new object[] { purchaseOrder.ToArray() }).ConfigureAwait(false);
 
 
@@ -383,7 +384,7 @@ contract StructsSample2
             purchaseOrder.LineItem.Add(new LineItem() { Id = 2, ProductId = 200, Quantity = 3, Description = "hello2" });
 
             var functionPurchaseOrder = contract.GetFunction("SetPurchaseOrder");
-            var receiptSending = await functionPurchaseOrder.SendTransactionAndWaitForReceiptAsync(EthereumClientIntegrationFixture.AccountAddress, new HexBigInteger(900000), null, null,
+            var receiptSending = await functionPurchaseOrder.SendTransactionAndWaitForReceiptAsync(EthereumClientIntegrationFixture.AccountAddress, new HexBigInteger(900000), null, default(CancellationToken),
                 purchaseOrder).ConfigureAwait(false);
             
             
@@ -410,7 +411,7 @@ contract StructsSample2
             var addLineItemsUntypedFunction = contract.GetFunction("AddLineItems");
             
             receiptSending = await addLineItemsUntypedFunction.SendTransactionAndWaitForReceiptAsync(EthereumClientIntegrationFixture.AccountAddress, new HexBigInteger(900000), null,
-                null, 1, lineItems);
+                default(CancellationToken), 1, lineItems);
 
             var eventLineItemsAdded = contract.GetEvent("LineItemsAdded");
 
@@ -487,7 +488,7 @@ contract StructsSample2
             var setPurchaseOrdersFunction = contract.GetFunction("SetPurchaseOrders");
 
             receiptSending = await setPurchaseOrdersFunction.SendTransactionAndWaitForReceiptAsync(EthereumClientIntegrationFixture.AccountAddress, new HexBigInteger(900000), null,
-                null, listPurchaseOrder);
+                default(CancellationToken), listPurchaseOrder);
             
 
             var eventPurchaseOrders = contract.GetEvent("PurchaseOrdersChanged");

@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
 {
     public partial class IERC7579AccountService: IERC7579AccountServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountDeployment iERC7579AccountDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountDeployment iERC7579AccountDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IERC7579AccountDeployment>().SendRequestAndWaitForReceiptAsync(iERC7579AccountDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IERC7579AccountDeployment>().SendRequestAndWaitForReceiptAsync(iERC7579AccountDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountDeployment iERC7579AccountDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
             return web3.Eth.GetContractDeploymentHandler<IERC7579AccountDeployment>().SendRequestAsync(iERC7579AccountDeployment);
         }
 
-        public static async Task<IERC7579AccountService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountDeployment iERC7579AccountDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IERC7579AccountService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountDeployment iERC7579AccountDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iERC7579AccountDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iERC7579AccountDeployment, cancellationToken);
             return new IERC7579AccountService(web3, receipt.ContractAddress);
         }
 
@@ -63,7 +63,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFunction, cancellationToken);
         }
@@ -77,7 +77,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFunction = new ExecuteFunction();
                 executeFunction.Mode = mode;
@@ -91,7 +91,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(executeFromExecutorFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(ExecuteFromExecutorFunction executeFromExecutorFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(ExecuteFromExecutorFunction executeFromExecutorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFromExecutorFunction, cancellationToken);
         }
@@ -105,7 +105,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(executeFromExecutorFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteFromExecutorRequestAndWaitForReceiptAsync(byte[] mode, byte[] executionCalldata, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFromExecutorFunction = new ExecuteFromExecutorFunction();
                 executeFromExecutorFunction.Mode = mode;
@@ -119,7 +119,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(installModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(InstallModuleFunction installModuleFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(InstallModuleFunction installModuleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(installModuleFunction, cancellationToken);
         }
@@ -134,7 +134,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(installModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(BigInteger moduleTypeId, string module, byte[] initData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(BigInteger moduleTypeId, string module, byte[] initData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var installModuleFunction = new InstallModuleFunction();
                 installModuleFunction.ModuleTypeId = moduleTypeId;
@@ -208,7 +208,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(uninstallModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> UninstallModuleRequestAndWaitForReceiptAsync(UninstallModuleFunction uninstallModuleFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UninstallModuleRequestAndWaitForReceiptAsync(UninstallModuleFunction uninstallModuleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(uninstallModuleFunction, cancellationToken);
         }
@@ -223,7 +223,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
              return ContractHandler.SendRequestAsync(uninstallModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> UninstallModuleRequestAndWaitForReceiptAsync(BigInteger moduleTypeId, string module, byte[] deInitData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UninstallModuleRequestAndWaitForReceiptAsync(BigInteger moduleTypeId, string module, byte[] deInitData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var uninstallModuleFunction = new UninstallModuleFunction();
                 uninstallModuleFunction.ModuleTypeId = moduleTypeId;

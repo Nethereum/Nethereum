@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
 {
     public partial class ISmartSessionService: ISmartSessionServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ISmartSessionDeployment iSmartSessionDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ISmartSessionDeployment iSmartSessionDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ISmartSessionDeployment>().SendRequestAndWaitForReceiptAsync(iSmartSessionDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ISmartSessionDeployment>().SendRequestAndWaitForReceiptAsync(iSmartSessionDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ISmartSessionDeployment iSmartSessionDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
             return web3.Eth.GetContractDeploymentHandler<ISmartSessionDeployment>().SendRequestAsync(iSmartSessionDeployment);
         }
 
-        public static async Task<ISmartSessionService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ISmartSessionDeployment iSmartSessionDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ISmartSessionService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ISmartSessionDeployment iSmartSessionDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iSmartSessionDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iSmartSessionDeployment, cancellationToken);
             return new ISmartSessionService(web3, receipt.ContractAddress);
         }
 
@@ -52,7 +52,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableActionIdFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableActionIdRequestAndWaitForReceiptAsync(DisableActionIdFunction disableActionIdFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableActionIdRequestAndWaitForReceiptAsync(DisableActionIdFunction disableActionIdFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(disableActionIdFunction, cancellationToken);
         }
@@ -66,7 +66,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableActionIdFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableActionIdRequestAndWaitForReceiptAsync(byte[] permissionId, byte[] actionId, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableActionIdRequestAndWaitForReceiptAsync(byte[] permissionId, byte[] actionId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var disableActionIdFunction = new DisableActionIdFunction();
                 disableActionIdFunction.PermissionId = permissionId;
@@ -80,7 +80,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableActionPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableActionPoliciesRequestAndWaitForReceiptAsync(DisableActionPoliciesFunction disableActionPoliciesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableActionPoliciesRequestAndWaitForReceiptAsync(DisableActionPoliciesFunction disableActionPoliciesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(disableActionPoliciesFunction, cancellationToken);
         }
@@ -95,7 +95,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableActionPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableActionPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, byte[] actionId, List<string> policies, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableActionPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, byte[] actionId, List<string> policies, CancellationToken cancellationToken = default(CancellationToken))
         {
             var disableActionPoliciesFunction = new DisableActionPoliciesFunction();
                 disableActionPoliciesFunction.PermissionId = permissionId;
@@ -110,7 +110,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableERC1271PoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableERC1271PoliciesRequestAndWaitForReceiptAsync(DisableERC1271PoliciesFunction disableERC1271PoliciesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableERC1271PoliciesRequestAndWaitForReceiptAsync(DisableERC1271PoliciesFunction disableERC1271PoliciesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(disableERC1271PoliciesFunction, cancellationToken);
         }
@@ -125,7 +125,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableERC1271PoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableERC1271PoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<string> policies, List<ERC7739Context> contexts, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableERC1271PoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<string> policies, List<ERC7739Context> contexts, CancellationToken cancellationToken = default(CancellationToken))
         {
             var disableERC1271PoliciesFunction = new DisableERC1271PoliciesFunction();
                 disableERC1271PoliciesFunction.PermissionId = permissionId;
@@ -140,7 +140,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableUserOpPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableUserOpPoliciesRequestAndWaitForReceiptAsync(DisableUserOpPoliciesFunction disableUserOpPoliciesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableUserOpPoliciesRequestAndWaitForReceiptAsync(DisableUserOpPoliciesFunction disableUserOpPoliciesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(disableUserOpPoliciesFunction, cancellationToken);
         }
@@ -154,7 +154,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(disableUserOpPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> DisableUserOpPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<string> policies, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DisableUserOpPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<string> policies, CancellationToken cancellationToken = default(CancellationToken))
         {
             var disableUserOpPoliciesFunction = new DisableUserOpPoliciesFunction();
                 disableUserOpPoliciesFunction.PermissionId = permissionId;
@@ -168,7 +168,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableActionPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableActionPoliciesRequestAndWaitForReceiptAsync(EnableActionPoliciesFunction enableActionPoliciesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableActionPoliciesRequestAndWaitForReceiptAsync(EnableActionPoliciesFunction enableActionPoliciesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(enableActionPoliciesFunction, cancellationToken);
         }
@@ -182,7 +182,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableActionPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableActionPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<ActionData> actionPolicies, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableActionPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<ActionData> actionPolicies, CancellationToken cancellationToken = default(CancellationToken))
         {
             var enableActionPoliciesFunction = new EnableActionPoliciesFunction();
                 enableActionPoliciesFunction.PermissionId = permissionId;
@@ -196,7 +196,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableERC1271PoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableERC1271PoliciesRequestAndWaitForReceiptAsync(EnableERC1271PoliciesFunction enableERC1271PoliciesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableERC1271PoliciesRequestAndWaitForReceiptAsync(EnableERC1271PoliciesFunction enableERC1271PoliciesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(enableERC1271PoliciesFunction, cancellationToken);
         }
@@ -210,7 +210,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableERC1271PoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableERC1271PoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, ERC7739Data erc1271Policies, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableERC1271PoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, ERC7739Data erc1271Policies, CancellationToken cancellationToken = default(CancellationToken))
         {
             var enableERC1271PoliciesFunction = new EnableERC1271PoliciesFunction();
                 enableERC1271PoliciesFunction.PermissionId = permissionId;
@@ -224,7 +224,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableSessionsFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableSessionsRequestAndWaitForReceiptAsync(EnableSessionsFunction enableSessionsFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableSessionsRequestAndWaitForReceiptAsync(EnableSessionsFunction enableSessionsFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(enableSessionsFunction, cancellationToken);
         }
@@ -237,7 +237,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableSessionsFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableSessionsRequestAndWaitForReceiptAsync(List<Session> sessions, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableSessionsRequestAndWaitForReceiptAsync(List<Session> sessions, CancellationToken cancellationToken = default(CancellationToken))
         {
             var enableSessionsFunction = new EnableSessionsFunction();
                 enableSessionsFunction.Sessions = sessions;
@@ -250,7 +250,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableUserOpPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableUserOpPoliciesRequestAndWaitForReceiptAsync(EnableUserOpPoliciesFunction enableUserOpPoliciesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableUserOpPoliciesRequestAndWaitForReceiptAsync(EnableUserOpPoliciesFunction enableUserOpPoliciesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(enableUserOpPoliciesFunction, cancellationToken);
         }
@@ -264,7 +264,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(enableUserOpPoliciesFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableUserOpPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<PolicyData> userOpPolicies, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableUserOpPoliciesRequestAndWaitForReceiptAsync(byte[] permissionId, List<PolicyData> userOpPolicies, CancellationToken cancellationToken = default(CancellationToken))
         {
             var enableUserOpPoliciesFunction = new EnableUserOpPoliciesFunction();
                 enableUserOpPoliciesFunction.PermissionId = permissionId;
@@ -397,7 +397,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -410,7 +410,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -423,7 +423,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -436,7 +436,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -449,7 +449,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(removeSessionFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveSessionRequestAndWaitForReceiptAsync(RemoveSessionFunction removeSessionFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveSessionRequestAndWaitForReceiptAsync(RemoveSessionFunction removeSessionFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(removeSessionFunction, cancellationToken);
         }
@@ -462,7 +462,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(removeSessionFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveSessionRequestAndWaitForReceiptAsync(byte[] permissionId, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveSessionRequestAndWaitForReceiptAsync(byte[] permissionId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var removeSessionFunction = new RemoveSessionFunction();
                 removeSessionFunction.PermissionId = permissionId;
@@ -475,7 +475,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(revokeEnableSignatureFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeEnableSignatureRequestAndWaitForReceiptAsync(RevokeEnableSignatureFunction revokeEnableSignatureFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeEnableSignatureRequestAndWaitForReceiptAsync(RevokeEnableSignatureFunction revokeEnableSignatureFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeEnableSignatureFunction, cancellationToken);
         }
@@ -488,7 +488,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(revokeEnableSignatureFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeEnableSignatureRequestAndWaitForReceiptAsync(byte[] permissionId, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeEnableSignatureRequestAndWaitForReceiptAsync(byte[] permissionId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeEnableSignatureFunction = new RevokeEnableSignatureFunction();
                 revokeEnableSignatureFunction.PermissionId = permissionId;
@@ -501,7 +501,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(validateUserOpFunction, cancellationToken);
         }
@@ -515,7 +515,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.SmartSessions.ISmart
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationToken cancellationToken = default(CancellationToken))
         {
             var validateUserOpFunction = new ValidateUserOpFunction();
                 validateUserOpFunction.UserOp = userOp;

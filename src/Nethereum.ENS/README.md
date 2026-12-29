@@ -40,12 +40,12 @@ Every service has the same shape, shown here for `ENSRegistryService`:
 ```csharp
 public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(
     Nethereum.Web3.Web3 web3, ENSRegistryDeployment eNSRegistryDeployment,
-    CancellationTokenSource cancellationTokenSource = null)
+    CancellationToken cancellationToken = default(CancellationToken))
 public static Task<string> DeployContractAsync(
     Nethereum.Web3.Web3 web3, ENSRegistryDeployment eNSRegistryDeployment)
 public static async Task<ENSRegistryService> DeployContractAndGetServiceAsync(
     Nethereum.Web3.Web3 web3, ENSRegistryDeployment eNSRegistryDeployment,
-    CancellationTokenSource cancellationTokenSource = null)
+    CancellationToken cancellationToken = default(CancellationToken))
 
 public ContractHandler ContractHandler { get; }
 public ENSRegistryService(Nethereum.Web3.Web3 web3, string contractAddress)
@@ -54,7 +54,7 @@ public Task<string> ResolverQueryAsync(byte[] node, BlockParameter blockParamete
 public Task<string> OwnerQueryAsync(byte[] node, BlockParameter blockParameter = null)
 public Task<string> SetSubnodeOwnerRequestAsync(SetSubnodeOwnerFunction setSubnodeOwnerFunction)
 public Task<TransactionReceipt> SetSubnodeOwnerRequestAndWaitForReceiptAsync(
-    SetSubnodeOwnerFunction setSubnodeOwnerFunction, CancellationTokenSource cancellationToken = null)
+    SetSubnodeOwnerFunction setSubnodeOwnerFunction, CancellationToken cancellationToken = default(CancellationToken))
 ```
 
 Each contract function appears as `<Name>QueryAsync` (reads) or `<Name>RequestAsync` / `<Name>RequestAndWaitForReceiptAsync` (transactions), each with an overload taking the function message and one taking the parameters directly. The static `Deploy...` methods are on services whose contract has a deployment message (here `ENSRegistryDeployment`). `PublicResolverService` carries the resolver records, for example:
@@ -62,10 +62,10 @@ Each contract function appears as `<Name>QueryAsync` (reads) or `<Name>RequestAs
 ```csharp
 public Task<string> AddrQueryAsync(byte[] node, BlockParameter blockParameter = null)
 public Task<TransactionReceipt> SetAddrRequestAndWaitForReceiptAsync(
-    byte[] node, string a, CancellationTokenSource cancellationToken = null)
+    byte[] node, string a, CancellationToken cancellationToken = default(CancellationToken))
 public Task<string> TextQueryAsync(byte[] node, string key, BlockParameter blockParameter = null)
 public Task<TransactionReceipt> SetTextRequestAndWaitForReceiptAsync(
-    byte[] node, string key, string value, CancellationTokenSource cancellationToken = null)
+    byte[] node, string key, string value, CancellationToken cancellationToken = default(CancellationToken))
 public Task<byte[]> ContenthashQueryAsync(byte[] node, BlockParameter blockParameter = null)
 public Task<string> InterfaceImplementerQueryAsync(byte[] node, byte[] interfaceID, BlockParameter blockParameter = null)
 ```

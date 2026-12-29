@@ -153,14 +153,14 @@ namespace Nethereum.Generators.Service
 {SpaceUtils.Two___Tabs}End Function";
 
                 var transactionRequestAndReceiptWithInput =
-                    $@"{SpaceUtils.Two___Tabs}Public Function {functionNameUpper}RequestAndWaitForReceiptAsync(ByVal {messageVariableName} As {messageType}, ByVal Optional cancellationToken As CancellationTokenSource = Nothing) As Task(Of TransactionReceipt)
+                    $@"{SpaceUtils.Two___Tabs}Public Function {functionNameUpper}RequestAndWaitForReceiptAsync(ByVal {messageVariableName} As {messageType}, ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of TransactionReceipt)
 {SpaceUtils.Two___Tabs}
 {SpaceUtils.Three____Tabs}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {messageType})({messageVariableName}, cancellationToken)
 {SpaceUtils.Two___Tabs}
 {SpaceUtils.Two___Tabs}End Function";
 
                 var transactionRequestAndReceiptWithoutInput =
-                    $@"{SpaceUtils.Two___Tabs}Public Function {functionNameUpper}RequestAndWaitForReceiptAsync(ByVal Optional cancellationToken As CancellationTokenSource = Nothing) As Task(Of TransactionReceipt)
+                    $@"{SpaceUtils.Two___Tabs}Public Function {functionNameUpper}RequestAndWaitForReceiptAsync(ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of TransactionReceipt)
 {SpaceUtils.Two___Tabs}
 {SpaceUtils.Three____Tabs}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {messageType})(Nothing, cancellationToken)
 {SpaceUtils.Two___Tabs}
@@ -169,7 +169,7 @@ namespace Nethereum.Generators.Service
 
                 var transactionRequestAndReceiptWithSimpleParams =
                     $@"{SpaceUtils.Two___Tabs}
-{SpaceUtils.Two___Tabs}Public Function {functionNameUpper}RequestAndWaitForReceiptAsync({_parameterAbiFunctionDtoVbTemplate.GenerateAllFunctionParameters(functionABIModel.FunctionABI.InputParameters)}, ByVal Optional cancellationToken As CancellationTokenSource = Nothing) As Task(Of TransactionReceipt)
+{SpaceUtils.Two___Tabs}Public Function {functionNameUpper}RequestAndWaitForReceiptAsync({_parameterAbiFunctionDtoVbTemplate.GenerateAllFunctionParameters(functionABIModel.FunctionABI.InputParameters)}, ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of TransactionReceipt)
 {SpaceUtils.Two___Tabs}
 {SpaceUtils.Three____Tabs}Dim {messageVariableName} = New {messageType}()
 {_parameterAbiFunctionDtoVbTemplate.GenerateAssigmentFunctionParametersToProperties(functionABIModel.FunctionABI.InputParameters, messageVariableName, SpaceUtils.Four_____Tabs)}

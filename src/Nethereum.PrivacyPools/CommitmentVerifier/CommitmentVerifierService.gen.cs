@@ -16,9 +16,9 @@ namespace Nethereum.PrivacyPools.CommitmentVerifier
 {
     public partial class CommitmentVerifierService: CommitmentVerifierServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, CommitmentVerifierDeployment commitmentVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, CommitmentVerifierDeployment commitmentVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<CommitmentVerifierDeployment>().SendRequestAndWaitForReceiptAsync(commitmentVerifierDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<CommitmentVerifierDeployment>().SendRequestAndWaitForReceiptAsync(commitmentVerifierDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, CommitmentVerifierDeployment commitmentVerifierDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.PrivacyPools.CommitmentVerifier
             return web3.Eth.GetContractDeploymentHandler<CommitmentVerifierDeployment>().SendRequestAsync(commitmentVerifierDeployment);
         }
 
-        public static async Task<CommitmentVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, CommitmentVerifierDeployment commitmentVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<CommitmentVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, CommitmentVerifierDeployment commitmentVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, commitmentVerifierDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, commitmentVerifierDeployment, cancellationToken);
             return new CommitmentVerifierService(web3, receipt.ContractAddress);
         }
 

@@ -9,7 +9,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainAnchor
     public partial class AppChainAnchorService
     {
         public async Task<TransactionReceipt> SubmitAnchorRequestAndWaitForReceiptAsync(
-            AnchorBuildResult buildResult, CancellationTokenSource cancellationToken = null)
+            AnchorBuildResult buildResult, CancellationToken cancellationToken = default(CancellationToken))
         {
             return await SubmitAnchorRequestAndWaitForReceiptAsync(
                 new SubmitAnchorFunction

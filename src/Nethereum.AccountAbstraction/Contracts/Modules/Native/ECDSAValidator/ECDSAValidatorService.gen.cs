@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
 {
     public partial class ECDSAValidatorService: ECDSAValidatorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ECDSAValidatorDeployment eCDSAValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ECDSAValidatorDeployment eCDSAValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ECDSAValidatorDeployment>().SendRequestAndWaitForReceiptAsync(eCDSAValidatorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ECDSAValidatorDeployment>().SendRequestAndWaitForReceiptAsync(eCDSAValidatorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ECDSAValidatorDeployment eCDSAValidatorDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
             return web3.Eth.GetContractDeploymentHandler<ECDSAValidatorDeployment>().SendRequestAsync(eCDSAValidatorDeployment);
         }
 
-        public static async Task<ECDSAValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ECDSAValidatorDeployment eCDSAValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ECDSAValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ECDSAValidatorDeployment eCDSAValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eCDSAValidatorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eCDSAValidatorDeployment, cancellationToken);
             return new ECDSAValidatorService(web3, receipt.ContractAddress);
         }
 
@@ -110,7 +110,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -123,7 +123,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -136,7 +136,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -149,7 +149,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -176,7 +176,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
              return ContractHandler.SendRequestAsync(transferOwnershipFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(TransferOwnershipFunction transferOwnershipFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(TransferOwnershipFunction transferOwnershipFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferOwnershipFunction, cancellationToken);
         }
@@ -189,7 +189,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Native.ECDSAValidator
              return ContractHandler.SendRequestAsync(transferOwnershipFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(string newOwner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(string newOwner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferOwnershipFunction = new TransferOwnershipFunction();
                 transferOwnershipFunction.NewOwner = newOwner;

@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.PayableTarget
 {
     public partial class PayableTargetService: PayableTargetServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, PayableTargetDeployment payableTargetDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, PayableTargetDeployment payableTargetDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<PayableTargetDeployment>().SendRequestAndWaitForReceiptAsync(payableTargetDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<PayableTargetDeployment>().SendRequestAndWaitForReceiptAsync(payableTargetDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, PayableTargetDeployment payableTargetDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.PayableTarget
             return web3.Eth.GetContractDeploymentHandler<PayableTargetDeployment>().SendRequestAsync(payableTargetDeployment);
         }
 
-        public static async Task<PayableTargetService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, PayableTargetDeployment payableTargetDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<PayableTargetService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, PayableTargetDeployment payableTargetDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, payableTargetDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, payableTargetDeployment, cancellationToken);
             return new PayableTargetService(web3, receipt.ContractAddress);
         }
 
@@ -56,12 +56,12 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.PayableTarget
              return ContractHandler.SendRequestAsync<DepositFunction>();
         }
 
-        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(DepositFunction depositFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(DepositFunction depositFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(depositFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<DepositFunction>(null, cancellationToken);
         }

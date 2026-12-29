@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
 {
     public partial class SimpleAccountService: SimpleAccountServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountDeployment simpleAccountDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountDeployment simpleAccountDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<SimpleAccountDeployment>().SendRequestAndWaitForReceiptAsync(simpleAccountDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<SimpleAccountDeployment>().SendRequestAndWaitForReceiptAsync(simpleAccountDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountDeployment simpleAccountDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
             return web3.Eth.GetContractDeploymentHandler<SimpleAccountDeployment>().SendRequestAsync(simpleAccountDeployment);
         }
 
-        public static async Task<SimpleAccountService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountDeployment simpleAccountDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<SimpleAccountService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountDeployment simpleAccountDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, simpleAccountDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, simpleAccountDeployment, cancellationToken);
             return new SimpleAccountService(web3, receipt.ContractAddress);
         }
 
@@ -67,12 +67,12 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync<AddDepositFunction>();
         }
 
-        public virtual Task<TransactionReceipt> AddDepositRequestAndWaitForReceiptAsync(AddDepositFunction addDepositFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDepositRequestAndWaitForReceiptAsync(AddDepositFunction addDepositFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addDepositFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> AddDepositRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDepositRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<AddDepositFunction>(null, cancellationToken);
         }
@@ -93,7 +93,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFunction, cancellationToken);
         }
@@ -108,7 +108,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(string target, BigInteger value, byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(string target, BigInteger value, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFunction = new ExecuteFunction();
                 executeFunction.Target = target;
@@ -123,7 +123,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(executeBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(ExecuteBatchFunction executeBatchFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(ExecuteBatchFunction executeBatchFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeBatchFunction, cancellationToken);
         }
@@ -136,7 +136,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(executeBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(List<Call> calls, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(List<Call> calls, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeBatchFunction = new ExecuteBatchFunction();
                 executeBatchFunction.Calls = calls;
@@ -171,7 +171,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(initializeFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(InitializeFunction initializeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(InitializeFunction initializeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(initializeFunction, cancellationToken);
         }
@@ -184,7 +184,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(initializeFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(string anOwner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(string anOwner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var initializeFunction = new InitializeFunction();
                 initializeFunction.AnOwner = anOwner;
@@ -286,7 +286,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(upgradeToAndCallFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpgradeToAndCallRequestAndWaitForReceiptAsync(UpgradeToAndCallFunction upgradeToAndCallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpgradeToAndCallRequestAndWaitForReceiptAsync(UpgradeToAndCallFunction upgradeToAndCallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(upgradeToAndCallFunction, cancellationToken);
         }
@@ -300,7 +300,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(upgradeToAndCallFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpgradeToAndCallRequestAndWaitForReceiptAsync(string newImplementation, byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpgradeToAndCallRequestAndWaitForReceiptAsync(string newImplementation, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var upgradeToAndCallFunction = new UpgradeToAndCallFunction();
                 upgradeToAndCallFunction.NewImplementation = newImplementation;
@@ -314,7 +314,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(validateUserOpFunction, cancellationToken);
         }
@@ -329,7 +329,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, BigInteger missingAccountFunds, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, BigInteger missingAccountFunds, CancellationToken cancellationToken = default(CancellationToken))
         {
             var validateUserOpFunction = new ValidateUserOpFunction();
                 validateUserOpFunction.UserOp = userOp;
@@ -344,7 +344,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(withdrawDepositToFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawDepositToRequestAndWaitForReceiptAsync(WithdrawDepositToFunction withdrawDepositToFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawDepositToRequestAndWaitForReceiptAsync(WithdrawDepositToFunction withdrawDepositToFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(withdrawDepositToFunction, cancellationToken);
         }
@@ -358,7 +358,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccount
              return ContractHandler.SendRequestAsync(withdrawDepositToFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawDepositToRequestAndWaitForReceiptAsync(string withdrawAddress, BigInteger amount, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawDepositToRequestAndWaitForReceiptAsync(string withdrawAddress, BigInteger amount, CancellationToken cancellationToken = default(CancellationToken))
         {
             var withdrawDepositToFunction = new WithdrawDepositToFunction();
                 withdrawDepositToFunction.WithdrawAddress = withdrawAddress;

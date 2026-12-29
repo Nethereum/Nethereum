@@ -18,9 +18,9 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
 {
     public partial class PrivacyPoolSimpleService: PrivacyPoolSimpleServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, PrivacyPoolSimpleDeployment privacyPoolSimpleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, PrivacyPoolSimpleDeployment privacyPoolSimpleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<PrivacyPoolSimpleDeployment>().SendRequestAndWaitForReceiptAsync(privacyPoolSimpleDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<PrivacyPoolSimpleDeployment>().SendRequestAndWaitForReceiptAsync(privacyPoolSimpleDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, PrivacyPoolSimpleDeployment privacyPoolSimpleDeployment)
@@ -28,9 +28,9 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
             return web3.Eth.GetContractDeploymentHandler<PrivacyPoolSimpleDeployment>().SendRequestAsync(privacyPoolSimpleDeployment);
         }
 
-        public static async Task<PrivacyPoolSimpleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, PrivacyPoolSimpleDeployment privacyPoolSimpleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<PrivacyPoolSimpleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, PrivacyPoolSimpleDeployment privacyPoolSimpleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, privacyPoolSimpleDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, privacyPoolSimpleDeployment, cancellationToken);
             return new PrivacyPoolSimpleService(web3, receipt.ContractAddress);
         }
 
@@ -185,7 +185,7 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
              return ContractHandler.SendRequestAsync(depositFunction);
         }
 
-        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(DepositFunction depositFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(DepositFunction depositFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(depositFunction, cancellationToken);
         }
@@ -200,7 +200,7 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
              return ContractHandler.SendRequestAsync(depositFunction);
         }
 
-        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(string depositor, BigInteger value, BigInteger precommitmentHash, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(string depositor, BigInteger value, BigInteger precommitmentHash, CancellationToken cancellationToken = default(CancellationToken))
         {
             var depositFunction = new DepositFunction();
                 depositFunction.Depositor = depositor;
@@ -254,7 +254,7 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
              return ContractHandler.SendRequestAsync(ragequitFunction);
         }
 
-        public virtual Task<TransactionReceipt> RagequitRequestAndWaitForReceiptAsync(RagequitFunction ragequitFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RagequitRequestAndWaitForReceiptAsync(RagequitFunction ragequitFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(ragequitFunction, cancellationToken);
         }
@@ -267,7 +267,7 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
              return ContractHandler.SendRequestAsync(ragequitFunction);
         }
 
-        public virtual Task<TransactionReceipt> RagequitRequestAndWaitForReceiptAsync(RagequitProof proof, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RagequitRequestAndWaitForReceiptAsync(RagequitProof proof, CancellationToken cancellationToken = default(CancellationToken))
         {
             var ragequitFunction = new RagequitFunction();
                 ragequitFunction.Proof = proof;
@@ -299,12 +299,12 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
              return ContractHandler.SendRequestAsync<WindDownFunction>();
         }
 
-        public virtual Task<TransactionReceipt> WindDownRequestAndWaitForReceiptAsync(WindDownFunction windDownFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WindDownRequestAndWaitForReceiptAsync(WindDownFunction windDownFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(windDownFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> WindDownRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WindDownRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<WindDownFunction>(null, cancellationToken);
         }
@@ -314,7 +314,7 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
              return ContractHandler.SendRequestAsync(withdrawFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(WithdrawFunction withdrawFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(WithdrawFunction withdrawFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(withdrawFunction, cancellationToken);
         }
@@ -328,7 +328,7 @@ namespace Nethereum.PrivacyPools.PrivacyPoolSimple
              return ContractHandler.SendRequestAsync(withdrawFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(Withdrawal withdrawal, WithdrawProof proof, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(Withdrawal withdrawal, WithdrawProof proof, CancellationToken cancellationToken = default(CancellationToken))
         {
             var withdrawFunction = new WithdrawFunction();
                 withdrawFunction.Withdrawal = withdrawal;

@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.SmartSessionRegistryStu
 {
     public partial class SmartSessionRegistryStubService: SmartSessionRegistryStubServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SmartSessionRegistryStubDeployment smartSessionRegistryStubDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SmartSessionRegistryStubDeployment smartSessionRegistryStubDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<SmartSessionRegistryStubDeployment>().SendRequestAndWaitForReceiptAsync(smartSessionRegistryStubDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<SmartSessionRegistryStubDeployment>().SendRequestAndWaitForReceiptAsync(smartSessionRegistryStubDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, SmartSessionRegistryStubDeployment smartSessionRegistryStubDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.Example.Contracts.SmartSessionRegistryStu
             return web3.Eth.GetContractDeploymentHandler<SmartSessionRegistryStubDeployment>().SendRequestAsync(smartSessionRegistryStubDeployment);
         }
 
-        public static async Task<SmartSessionRegistryStubService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SmartSessionRegistryStubDeployment smartSessionRegistryStubDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<SmartSessionRegistryStubService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SmartSessionRegistryStubDeployment smartSessionRegistryStubDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, smartSessionRegistryStubDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, smartSessionRegistryStubDeployment, cancellationToken);
             return new SmartSessionRegistryStubService(web3, receipt.ContractAddress);
         }
 

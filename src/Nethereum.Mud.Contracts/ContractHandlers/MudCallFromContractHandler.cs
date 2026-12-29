@@ -42,15 +42,6 @@ namespace Nethereum.Mud.Contracts.ContractHandlers
 
 #if !DOTNET35
 
-        public override Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage = null, CancellationTokenSource tokenSource = null)
-        {
-            if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
-            var command = EthApiContractService.GetContractTransactionHandler<CallFromFunction>();
-           
-            return command.SendRequestAndWaitForReceiptAsync(ContractAddress, CreateCallFromFunction(transactionMessage), tokenSource);
-        }
-
         private CallFromFunction CreateCallFromFunction<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage functionMessage) where TEthereumContractFunctionMessage : FunctionMessage, new ()
         {
             var callFromFunction = new CallFromFunction();
@@ -70,8 +61,7 @@ namespace Nethereum.Mud.Contracts.ContractHandlers
         }
 
         public override Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage, CancellationToken cancellationToken)
-    
+            TEthereumContractFunctionMessage transactionMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
             var command = EthApiContractService.GetContractTransactionHandler<CallFromFunction>();

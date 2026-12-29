@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
 {
     public partial class IValidatorService: IValidatorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IValidatorDeployment iValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IValidatorDeployment iValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IValidatorDeployment>().SendRequestAndWaitForReceiptAsync(iValidatorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IValidatorDeployment>().SendRequestAndWaitForReceiptAsync(iValidatorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IValidatorDeployment iValidatorDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
             return web3.Eth.GetContractDeploymentHandler<IValidatorDeployment>().SendRequestAsync(iValidatorDeployment);
         }
 
-        public static async Task<IValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IValidatorDeployment iValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IValidatorDeployment iValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iValidatorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iValidatorDeployment, cancellationToken);
             return new IValidatorService(web3, receipt.ContractAddress);
         }
 
@@ -96,7 +96,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -109,7 +109,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -122,7 +122,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -135,7 +135,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.Data = data;
@@ -148,7 +148,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(validateUserOpFunction, cancellationToken);
         }
@@ -162,7 +162,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IValidator
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationToken cancellationToken = default(CancellationToken))
         {
             var validateUserOpFunction = new ValidateUserOpFunction();
                 validateUserOpFunction.UserOp = userOp;

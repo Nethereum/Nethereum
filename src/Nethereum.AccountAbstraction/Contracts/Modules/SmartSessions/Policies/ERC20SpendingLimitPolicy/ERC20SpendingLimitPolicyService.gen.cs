@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
 {
     public partial class ERC20SpendingLimitPolicyService: ERC20SpendingLimitPolicyServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ERC20SpendingLimitPolicyDeployment eRC20SpendingLimitPolicyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ERC20SpendingLimitPolicyDeployment eRC20SpendingLimitPolicyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ERC20SpendingLimitPolicyDeployment>().SendRequestAndWaitForReceiptAsync(eRC20SpendingLimitPolicyDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ERC20SpendingLimitPolicyDeployment>().SendRequestAndWaitForReceiptAsync(eRC20SpendingLimitPolicyDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ERC20SpendingLimitPolicyDeployment eRC20SpendingLimitPolicyDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
             return web3.Eth.GetContractDeploymentHandler<ERC20SpendingLimitPolicyDeployment>().SendRequestAsync(eRC20SpendingLimitPolicyDeployment);
         }
 
-        public static async Task<ERC20SpendingLimitPolicyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ERC20SpendingLimitPolicyDeployment eRC20SpendingLimitPolicyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ERC20SpendingLimitPolicyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ERC20SpendingLimitPolicyDeployment eRC20SpendingLimitPolicyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eRC20SpendingLimitPolicyDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eRC20SpendingLimitPolicyDeployment, cancellationToken);
             return new ERC20SpendingLimitPolicyService(web3, receipt.ContractAddress);
         }
 
@@ -52,7 +52,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
              return ContractHandler.SendRequestAsync(checkActionFunction);
         }
 
-        public virtual Task<TransactionReceipt> CheckActionRequestAndWaitForReceiptAsync(CheckActionFunction checkActionFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CheckActionRequestAndWaitForReceiptAsync(CheckActionFunction checkActionFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(checkActionFunction, cancellationToken);
         }
@@ -69,7 +69,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
              return ContractHandler.SendRequestAsync(checkActionFunction);
         }
 
-        public virtual Task<TransactionReceipt> CheckActionRequestAndWaitForReceiptAsync(byte[] id, string account, string target, BigInteger value, byte[] callData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CheckActionRequestAndWaitForReceiptAsync(byte[] id, string account, string target, BigInteger value, byte[] callData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var checkActionFunction = new CheckActionFunction();
                 checkActionFunction.Id = id;
@@ -86,7 +86,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
              return ContractHandler.SendRequestAsync(initializeWithMultiplexerFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(InitializeWithMultiplexerFunction initializeWithMultiplexerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(InitializeWithMultiplexerFunction initializeWithMultiplexerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(initializeWithMultiplexerFunction, cancellationToken);
         }
@@ -101,7 +101,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.SmartSessions.Policies.
              return ContractHandler.SendRequestAsync(initializeWithMultiplexerFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(string account, byte[] configId, byte[] initData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(string account, byte[] configId, byte[] initData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var initializeWithMultiplexerFunction = new InitializeWithMultiplexerFunction();
                 initializeWithMultiplexerFunction.Account = account;

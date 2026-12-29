@@ -16,9 +16,9 @@ namespace Nethereum.Circles.Contracts.INameRegistry
 {
     public partial class INameRegistryService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, INameRegistryDeployment iNameRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, INameRegistryDeployment iNameRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<INameRegistryDeployment>().SendRequestAndWaitForReceiptAsync(iNameRegistryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<INameRegistryDeployment>().SendRequestAndWaitForReceiptAsync(iNameRegistryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, INameRegistryDeployment iNameRegistryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Circles.Contracts.INameRegistry
             return web3.Eth.GetContractDeploymentHandler<INameRegistryDeployment>().SendRequestAsync(iNameRegistryDeployment);
         }
 
-        public static async Task<INameRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, INameRegistryDeployment iNameRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<INameRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, INameRegistryDeployment iNameRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iNameRegistryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iNameRegistryDeployment, cancellationToken);
             return new INameRegistryService(web3, receipt.ContractAddress);
         }
 
@@ -97,7 +97,7 @@ namespace Nethereum.Circles.Contracts.INameRegistry
              return ContractHandler.SendRequestAsync(registerCustomNameFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(RegisterCustomNameFunction registerCustomNameFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(RegisterCustomNameFunction registerCustomNameFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerCustomNameFunction, cancellationToken);
         }
@@ -111,7 +111,7 @@ namespace Nethereum.Circles.Contracts.INameRegistry
              return ContractHandler.SendRequestAsync(registerCustomNameFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(string avatar, string name, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(string avatar, string name, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerCustomNameFunction = new RegisterCustomNameFunction();
                 registerCustomNameFunction.Avatar = avatar;
@@ -125,7 +125,7 @@ namespace Nethereum.Circles.Contracts.INameRegistry
              return ContractHandler.SendRequestAsync(registerCustomSymbolFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(RegisterCustomSymbolFunction registerCustomSymbolFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(RegisterCustomSymbolFunction registerCustomSymbolFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerCustomSymbolFunction, cancellationToken);
         }
@@ -139,7 +139,7 @@ namespace Nethereum.Circles.Contracts.INameRegistry
              return ContractHandler.SendRequestAsync(registerCustomSymbolFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(string avatar, string symbol, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(string avatar, string symbol, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerCustomSymbolFunction = new RegisterCustomSymbolFunction();
                 registerCustomSymbolFunction.Avatar = avatar;
@@ -153,7 +153,7 @@ namespace Nethereum.Circles.Contracts.INameRegistry
              return ContractHandler.SendRequestAsync(setMetadataDigestFunction);
         }
 
-        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(SetMetadataDigestFunction setMetadataDigestFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(SetMetadataDigestFunction setMetadataDigestFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setMetadataDigestFunction, cancellationToken);
         }
@@ -167,7 +167,7 @@ namespace Nethereum.Circles.Contracts.INameRegistry
              return ContractHandler.SendRequestAsync(setMetadataDigestFunction);
         }
 
-        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(string avatar, byte[] metadataDigest, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(string avatar, byte[] metadataDigest, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setMetadataDigestFunction = new SetMetadataDigestFunction();
                 setMetadataDigestFunction.Avatar = avatar;

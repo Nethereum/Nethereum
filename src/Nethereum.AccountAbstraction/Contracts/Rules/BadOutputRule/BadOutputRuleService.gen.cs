@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.BadOutputRule
 {
     public partial class BadOutputRuleService: BadOutputRuleServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BadOutputRuleDeployment badOutputRuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BadOutputRuleDeployment badOutputRuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<BadOutputRuleDeployment>().SendRequestAndWaitForReceiptAsync(badOutputRuleDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<BadOutputRuleDeployment>().SendRequestAndWaitForReceiptAsync(badOutputRuleDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, BadOutputRuleDeployment badOutputRuleDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.BadOutputRule
             return web3.Eth.GetContractDeploymentHandler<BadOutputRuleDeployment>().SendRequestAsync(badOutputRuleDeployment);
         }
 
-        public static async Task<BadOutputRuleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BadOutputRuleDeployment badOutputRuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<BadOutputRuleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BadOutputRuleDeployment badOutputRuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, badOutputRuleDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, badOutputRuleDeployment, cancellationToken);
             return new BadOutputRuleService(web3, receipt.ContractAddress);
         }
 

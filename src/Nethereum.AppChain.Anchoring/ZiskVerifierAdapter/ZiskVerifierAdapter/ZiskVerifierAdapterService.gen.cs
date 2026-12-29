@@ -16,9 +16,9 @@ namespace Nethereum.AppChain.Anchoring.ZiskVerifierAdapter
 {
     public partial class ZiskVerifierAdapterService: ZiskVerifierAdapterServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierAdapterDeployment ziskVerifierAdapterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierAdapterDeployment ziskVerifierAdapterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ZiskVerifierAdapterDeployment>().SendRequestAndWaitForReceiptAsync(ziskVerifierAdapterDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ZiskVerifierAdapterDeployment>().SendRequestAndWaitForReceiptAsync(ziskVerifierAdapterDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierAdapterDeployment ziskVerifierAdapterDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AppChain.Anchoring.ZiskVerifierAdapter
             return web3.Eth.GetContractDeploymentHandler<ZiskVerifierAdapterDeployment>().SendRequestAsync(ziskVerifierAdapterDeployment);
         }
 
-        public static async Task<ZiskVerifierAdapterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierAdapterDeployment ziskVerifierAdapterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ZiskVerifierAdapterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierAdapterDeployment ziskVerifierAdapterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ziskVerifierAdapterDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ziskVerifierAdapterDeployment, cancellationToken);
             return new ZiskVerifierAdapterService(web3, receipt.ContractAddress);
         }
 

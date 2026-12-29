@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccountFactory
 {
     public partial class SimpleAccountFactoryService: SimpleAccountFactoryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountFactoryDeployment simpleAccountFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountFactoryDeployment simpleAccountFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<SimpleAccountFactoryDeployment>().SendRequestAndWaitForReceiptAsync(simpleAccountFactoryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<SimpleAccountFactoryDeployment>().SendRequestAndWaitForReceiptAsync(simpleAccountFactoryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountFactoryDeployment simpleAccountFactoryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccountFactory
             return web3.Eth.GetContractDeploymentHandler<SimpleAccountFactoryDeployment>().SendRequestAsync(simpleAccountFactoryDeployment);
         }
 
-        public static async Task<SimpleAccountFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountFactoryDeployment simpleAccountFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<SimpleAccountFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, SimpleAccountFactoryDeployment simpleAccountFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, simpleAccountFactoryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, simpleAccountFactoryDeployment, cancellationToken);
             return new SimpleAccountFactoryService(web3, receipt.ContractAddress);
         }
 
@@ -62,7 +62,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(createAccountFunction, cancellationToken);
         }
@@ -76,7 +76,7 @@ namespace Nethereum.AccountAbstraction.SimpleAccount.SimpleAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(string owner, BigInteger salt, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(string owner, BigInteger salt, CancellationToken cancellationToken = default(CancellationToken))
         {
             var createAccountFunction = new CreateAccountFunction();
                 createAccountFunction.Owner = owner;

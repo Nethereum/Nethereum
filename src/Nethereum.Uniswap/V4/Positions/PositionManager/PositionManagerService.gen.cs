@@ -12,9 +12,9 @@ namespace Nethereum.Uniswap.V4.PositionManager
 {
     public partial class PositionManagerService: PositionManagerServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, PositionManagerDeployment positionManagerDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, PositionManagerDeployment positionManagerDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<PositionManagerDeployment>().SendRequestAndWaitForReceiptAsync(positionManagerDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<PositionManagerDeployment>().SendRequestAndWaitForReceiptAsync(positionManagerDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, PositionManagerDeployment positionManagerDeployment)
@@ -22,9 +22,9 @@ namespace Nethereum.Uniswap.V4.PositionManager
             return web3.Eth.GetContractDeploymentHandler<PositionManagerDeployment>().SendRequestAsync(positionManagerDeployment);
         }
 
-        public static async Task<PositionManagerService> DeployContractAndGetServiceAsync(IWeb3 web3, PositionManagerDeployment positionManagerDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<PositionManagerService> DeployContractAndGetServiceAsync(IWeb3 web3, PositionManagerDeployment positionManagerDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, positionManagerDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, positionManagerDeployment, cancellationToken);
             return new PositionManagerService(web3, receipt.ContractAddress);
         }
 
@@ -69,7 +69,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(approveFunction);
         }
 
-        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(approveFunction, cancellationToken);
         }
@@ -83,7 +83,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(approveFunction);
         }
 
-        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string spender, BigInteger id, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string spender, BigInteger id, CancellationToken cancellationToken = default(CancellationToken))
         {
             var approveFunction = new ApproveFunction();
                 approveFunction.Spender = spender;
@@ -152,7 +152,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(initializePoolFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializePoolRequestAndWaitForReceiptAsync(InitializePoolFunction initializePoolFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializePoolRequestAndWaitForReceiptAsync(InitializePoolFunction initializePoolFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(initializePoolFunction, cancellationToken);
         }
@@ -166,7 +166,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(initializePoolFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializePoolRequestAndWaitForReceiptAsync(PoolKey key, BigInteger sqrtPriceX96, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializePoolRequestAndWaitForReceiptAsync(PoolKey key, BigInteger sqrtPriceX96, CancellationToken cancellationToken = default(CancellationToken))
         {
             var initializePoolFunction = new InitializePoolFunction();
                 initializePoolFunction.Key = key;
@@ -195,7 +195,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(modifyLiquiditiesFunction);
         }
 
-        public virtual Task<TransactionReceipt> ModifyLiquiditiesRequestAndWaitForReceiptAsync(ModifyLiquiditiesFunction modifyLiquiditiesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ModifyLiquiditiesRequestAndWaitForReceiptAsync(ModifyLiquiditiesFunction modifyLiquiditiesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(modifyLiquiditiesFunction, cancellationToken);
         }
@@ -209,7 +209,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(modifyLiquiditiesFunction);
         }
 
-        public virtual Task<TransactionReceipt> ModifyLiquiditiesRequestAndWaitForReceiptAsync(byte[] unlockData, BigInteger deadline, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ModifyLiquiditiesRequestAndWaitForReceiptAsync(byte[] unlockData, BigInteger deadline, CancellationToken cancellationToken = default(CancellationToken))
         {
             var modifyLiquiditiesFunction = new ModifyLiquiditiesFunction();
                 modifyLiquiditiesFunction.UnlockData = unlockData;
@@ -223,7 +223,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(modifyLiquiditiesWithoutUnlockFunction);
         }
 
-        public virtual Task<TransactionReceipt> ModifyLiquiditiesWithoutUnlockRequestAndWaitForReceiptAsync(ModifyLiquiditiesWithoutUnlockFunction modifyLiquiditiesWithoutUnlockFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ModifyLiquiditiesWithoutUnlockRequestAndWaitForReceiptAsync(ModifyLiquiditiesWithoutUnlockFunction modifyLiquiditiesWithoutUnlockFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(modifyLiquiditiesWithoutUnlockFunction, cancellationToken);
         }
@@ -237,7 +237,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(modifyLiquiditiesWithoutUnlockFunction);
         }
 
-        public virtual Task<TransactionReceipt> ModifyLiquiditiesWithoutUnlockRequestAndWaitForReceiptAsync(byte[] actions, List<byte[]> @params, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ModifyLiquiditiesWithoutUnlockRequestAndWaitForReceiptAsync(byte[] actions, List<byte[]> @params, CancellationToken cancellationToken = default(CancellationToken))
         {
             var modifyLiquiditiesWithoutUnlockFunction = new ModifyLiquiditiesWithoutUnlockFunction();
                 modifyLiquiditiesWithoutUnlockFunction.Actions = actions;
@@ -262,7 +262,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(multicallFunction);
         }
 
-        public virtual Task<TransactionReceipt> MulticallRequestAndWaitForReceiptAsync(MulticallFunction multicallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> MulticallRequestAndWaitForReceiptAsync(MulticallFunction multicallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(multicallFunction, cancellationToken);
         }
@@ -275,7 +275,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(multicallFunction);
         }
 
-        public virtual Task<TransactionReceipt> MulticallRequestAndWaitForReceiptAsync(List<byte[]> data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> MulticallRequestAndWaitForReceiptAsync(List<byte[]> data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var multicallFunction = new MulticallFunction();
                 multicallFunction.Data = data;
@@ -339,7 +339,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permit1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(Permit1Function permit1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(Permit1Function permit1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permit1Function, cancellationToken);
         }
@@ -356,7 +356,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permit1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string spender, BigInteger tokenId, BigInteger deadline, BigInteger nonce, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string spender, BigInteger tokenId, BigInteger deadline, BigInteger nonce, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permit1Function = new Permit1Function();
                 permit1Function.Spender = spender;
@@ -373,7 +373,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permitFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(PermitFunction permitFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(PermitFunction permitFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitFunction, cancellationToken);
         }
@@ -388,7 +388,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permitFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string owner, PermitSingle permitSingle, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string owner, PermitSingle permitSingle, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitFunction = new PermitFunction();
                 permitFunction.Owner = owner;
@@ -414,7 +414,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permitBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitBatchRequestAndWaitForReceiptAsync(PermitBatchFunction permitBatchFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitBatchRequestAndWaitForReceiptAsync(PermitBatchFunction permitBatchFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitBatchFunction, cancellationToken);
         }
@@ -429,7 +429,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permitBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitBatchRequestAndWaitForReceiptAsync(string owner, PermitBatch permitBatch, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitBatchRequestAndWaitForReceiptAsync(string owner, PermitBatch permitBatch, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitBatchFunction = new PermitBatchFunction();
                 permitBatchFunction.Owner = owner;
@@ -444,7 +444,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permitForAllFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitForAllRequestAndWaitForReceiptAsync(PermitForAllFunction permitForAllFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitForAllRequestAndWaitForReceiptAsync(PermitForAllFunction permitForAllFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitForAllFunction, cancellationToken);
         }
@@ -462,7 +462,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(permitForAllFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitForAllRequestAndWaitForReceiptAsync(string owner, string @operator, bool approved, BigInteger deadline, BigInteger nonce, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitForAllRequestAndWaitForReceiptAsync(string owner, string @operator, bool approved, BigInteger deadline, BigInteger nonce, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitForAllFunction = new PermitForAllFunction();
                 permitForAllFunction.Owner = owner;
@@ -518,7 +518,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(revokeNonceFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeNonceRequestAndWaitForReceiptAsync(RevokeNonceFunction revokeNonceFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeNonceRequestAndWaitForReceiptAsync(RevokeNonceFunction revokeNonceFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeNonceFunction, cancellationToken);
         }
@@ -531,7 +531,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(revokeNonceFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeNonceRequestAndWaitForReceiptAsync(BigInteger nonce, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeNonceRequestAndWaitForReceiptAsync(BigInteger nonce, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeNonceFunction = new RevokeNonceFunction();
                 revokeNonceFunction.RevokeNonce = nonce;
@@ -544,7 +544,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(safeTransferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(SafeTransferFromFunction safeTransferFromFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(SafeTransferFromFunction safeTransferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(safeTransferFromFunction, cancellationToken);
         }
@@ -559,7 +559,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(safeTransferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, CancellationToken cancellationToken = default(CancellationToken))
         {
             var safeTransferFromFunction = new SafeTransferFromFunction();
                 safeTransferFromFunction.From = from;
@@ -574,7 +574,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(safeTransferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(SafeTransferFrom1Function safeTransferFrom1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(SafeTransferFrom1Function safeTransferFrom1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(safeTransferFrom1Function, cancellationToken);
         }
@@ -590,7 +590,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(safeTransferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var safeTransferFrom1Function = new SafeTransferFrom1Function();
                 safeTransferFrom1Function.From = from;
@@ -606,7 +606,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(setApprovalForAllFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(SetApprovalForAllFunction setApprovalForAllFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(SetApprovalForAllFunction setApprovalForAllFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setApprovalForAllFunction, cancellationToken);
         }
@@ -620,7 +620,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(setApprovalForAllFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(string @operator, bool approved, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(string @operator, bool approved, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setApprovalForAllFunction = new SetApprovalForAllFunction();
                 setApprovalForAllFunction.Operator = @operator;
@@ -634,7 +634,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(subscribeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SubscribeRequestAndWaitForReceiptAsync(SubscribeFunction subscribeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SubscribeRequestAndWaitForReceiptAsync(SubscribeFunction subscribeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(subscribeFunction, cancellationToken);
         }
@@ -649,7 +649,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(subscribeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SubscribeRequestAndWaitForReceiptAsync(BigInteger tokenId, string newSubscriber, byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SubscribeRequestAndWaitForReceiptAsync(BigInteger tokenId, string newSubscriber, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var subscribeFunction = new SubscribeFunction();
                 subscribeFunction.TokenId = tokenId;
@@ -728,7 +728,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(transferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferFromFunction, cancellationToken);
         }
@@ -743,7 +743,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(transferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferFromFunction = new TransferFromFunction();
                 transferFromFunction.From = from;
@@ -758,7 +758,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(unlockCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(UnlockCallbackFunction unlockCallbackFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(UnlockCallbackFunction unlockCallbackFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unlockCallbackFunction, cancellationToken);
         }
@@ -771,7 +771,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(unlockCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unlockCallbackFunction = new UnlockCallbackFunction();
                 unlockCallbackFunction.Data = data;
@@ -784,7 +784,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(unsubscribeFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnsubscribeRequestAndWaitForReceiptAsync(UnsubscribeFunction unsubscribeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnsubscribeRequestAndWaitForReceiptAsync(UnsubscribeFunction unsubscribeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unsubscribeFunction, cancellationToken);
         }
@@ -797,7 +797,7 @@ namespace Nethereum.Uniswap.V4.PositionManager
              return ContractHandler.SendRequestAsync(unsubscribeFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnsubscribeRequestAndWaitForReceiptAsync(BigInteger tokenId, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnsubscribeRequestAndWaitForReceiptAsync(BigInteger tokenId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unsubscribeFunction = new UnsubscribeFunction();
                 unsubscribeFunction.TokenId = tokenId;

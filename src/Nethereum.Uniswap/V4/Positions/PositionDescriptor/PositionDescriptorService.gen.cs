@@ -12,9 +12,9 @@ namespace Nethereum.Uniswap.V4.Positions.PositionDescriptor
 {
     public partial class PositionDescriptorService: PositionDescriptorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, PositionDescriptorDeployment positionDescriptorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, PositionDescriptorDeployment positionDescriptorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<PositionDescriptorDeployment>().SendRequestAndWaitForReceiptAsync(positionDescriptorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<PositionDescriptorDeployment>().SendRequestAndWaitForReceiptAsync(positionDescriptorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, PositionDescriptorDeployment positionDescriptorDeployment)
@@ -22,9 +22,9 @@ namespace Nethereum.Uniswap.V4.Positions.PositionDescriptor
             return web3.Eth.GetContractDeploymentHandler<PositionDescriptorDeployment>().SendRequestAsync(positionDescriptorDeployment);
         }
 
-        public static async Task<PositionDescriptorService> DeployContractAndGetServiceAsync(IWeb3 web3, PositionDescriptorDeployment positionDescriptorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<PositionDescriptorService> DeployContractAndGetServiceAsync(IWeb3 web3, PositionDescriptorDeployment positionDescriptorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, positionDescriptorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, positionDescriptorDeployment, cancellationToken);
             return new PositionDescriptorService(web3, receipt.ContractAddress);
         }
 

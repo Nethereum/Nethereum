@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
 {
     public partial class IDepositPaymasterService: IDepositPaymasterServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IDepositPaymasterDeployment iDepositPaymasterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IDepositPaymasterDeployment iDepositPaymasterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IDepositPaymasterDeployment>().SendRequestAndWaitForReceiptAsync(iDepositPaymasterDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IDepositPaymasterDeployment>().SendRequestAndWaitForReceiptAsync(iDepositPaymasterDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IDepositPaymasterDeployment iDepositPaymasterDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
             return web3.Eth.GetContractDeploymentHandler<IDepositPaymasterDeployment>().SendRequestAsync(iDepositPaymasterDeployment);
         }
 
-        public static async Task<IDepositPaymasterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IDepositPaymasterDeployment iDepositPaymasterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IDepositPaymasterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IDepositPaymasterDeployment iDepositPaymasterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iDepositPaymasterDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iDepositPaymasterDeployment, cancellationToken);
             return new IDepositPaymasterService(web3, receipt.ContractAddress);
         }
 
@@ -57,12 +57,12 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync<DepositFunction>();
         }
 
-        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(DepositFunction depositFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(DepositFunction depositFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(depositFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<DepositFunction>(null, cancellationToken);
         }
@@ -72,7 +72,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(depositForFunction);
         }
 
-        public virtual Task<TransactionReceipt> DepositForRequestAndWaitForReceiptAsync(DepositForFunction depositForFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositForRequestAndWaitForReceiptAsync(DepositForFunction depositForFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(depositForFunction, cancellationToken);
         }
@@ -85,7 +85,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(depositForFunction);
         }
 
-        public virtual Task<TransactionReceipt> DepositForRequestAndWaitForReceiptAsync(string account, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> DepositForRequestAndWaitForReceiptAsync(string account, CancellationToken cancellationToken = default(CancellationToken))
         {
             var depositForFunction = new DepositForFunction();
                 depositForFunction.Account = account;
@@ -112,7 +112,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(postOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(PostOpFunction postOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(PostOpFunction postOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(postOpFunction, cancellationToken);
         }
@@ -128,7 +128,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(postOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(byte mode, byte[] context, BigInteger actualGasCost, BigInteger actualUserOpFeePerGas, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(byte mode, byte[] context, BigInteger actualGasCost, BigInteger actualUserOpFeePerGas, CancellationToken cancellationToken = default(CancellationToken))
         {
             var postOpFunction = new PostOpFunction();
                 postOpFunction.Mode = mode;
@@ -144,7 +144,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(validatePaymasterUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(ValidatePaymasterUserOpFunction validatePaymasterUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(ValidatePaymasterUserOpFunction validatePaymasterUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(validatePaymasterUserOpFunction, cancellationToken);
         }
@@ -159,7 +159,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(validatePaymasterUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, BigInteger maxCost, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, BigInteger maxCost, CancellationToken cancellationToken = default(CancellationToken))
         {
             var validatePaymasterUserOpFunction = new ValidatePaymasterUserOpFunction();
                 validatePaymasterUserOpFunction.UserOp = userOp;
@@ -174,7 +174,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(withdrawFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(WithdrawFunction withdrawFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(WithdrawFunction withdrawFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(withdrawFunction, cancellationToken);
         }
@@ -187,7 +187,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(withdrawFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(BigInteger amount, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawRequestAndWaitForReceiptAsync(BigInteger amount, CancellationToken cancellationToken = default(CancellationToken))
         {
             var withdrawFunction = new WithdrawFunction();
                 withdrawFunction.Amount = amount;
@@ -200,7 +200,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(withdrawToFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawToRequestAndWaitForReceiptAsync(WithdrawToFunction withdrawToFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawToRequestAndWaitForReceiptAsync(WithdrawToFunction withdrawToFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(withdrawToFunction, cancellationToken);
         }
@@ -214,7 +214,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IDepositPaymaster
              return ContractHandler.SendRequestAsync(withdrawToFunction);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawToRequestAndWaitForReceiptAsync(string to, BigInteger amount, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawToRequestAndWaitForReceiptAsync(string to, BigInteger amount, CancellationToken cancellationToken = default(CancellationToken))
         {
             var withdrawToFunction = new WithdrawToFunction();
                 withdrawToFunction.To = to;

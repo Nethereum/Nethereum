@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.ValueCapCombinator
 {
     public partial class ValueCapCombinatorService: ValueCapCombinatorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ValueCapCombinatorDeployment valueCapCombinatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ValueCapCombinatorDeployment valueCapCombinatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ValueCapCombinatorDeployment>().SendRequestAndWaitForReceiptAsync(valueCapCombinatorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ValueCapCombinatorDeployment>().SendRequestAndWaitForReceiptAsync(valueCapCombinatorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ValueCapCombinatorDeployment valueCapCombinatorDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.ValueCapCombinator
             return web3.Eth.GetContractDeploymentHandler<ValueCapCombinatorDeployment>().SendRequestAsync(valueCapCombinatorDeployment);
         }
 
-        public static async Task<ValueCapCombinatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ValueCapCombinatorDeployment valueCapCombinatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ValueCapCombinatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ValueCapCombinatorDeployment valueCapCombinatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, valueCapCombinatorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, valueCapCombinatorDeployment, cancellationToken);
             return new ValueCapCombinatorService(web3, receipt.ContractAddress);
         }
 
@@ -69,7 +69,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.ValueCapCombinator
              return ContractHandler.SendRequestAsync(initializeWithMultiplexerFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(InitializeWithMultiplexerFunction initializeWithMultiplexerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(InitializeWithMultiplexerFunction initializeWithMultiplexerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(initializeWithMultiplexerFunction, cancellationToken);
         }
@@ -84,7 +84,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.ValueCapCombinator
              return ContractHandler.SendRequestAsync(initializeWithMultiplexerFunction);
         }
 
-        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(string account, byte[] configId, byte[] initData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InitializeWithMultiplexerRequestAndWaitForReceiptAsync(string account, byte[] configId, byte[] initData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var initializeWithMultiplexerFunction = new InitializeWithMultiplexerFunction();
                 initializeWithMultiplexerFunction.Account = account;

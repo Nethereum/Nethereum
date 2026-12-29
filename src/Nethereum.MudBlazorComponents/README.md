@@ -673,7 +673,7 @@ Components use MudBlazor's default theme. Customize via MudThemeProvider:
 Task<string> MethodNameAsync(TFunctionMessage input)
 
 // Transaction with wait
-Task<TransactionReceipt> MethodNameAsync(TFunctionMessage input, CancellationTokenSource cts)
+Task<TransactionReceipt> MethodNameAsync(TFunctionMessage input, CancellationToken cancellationToken = default(CancellationToken))
 
 // Query
 Task<TOutput> MethodNameAsync(TFunctionMessage input)

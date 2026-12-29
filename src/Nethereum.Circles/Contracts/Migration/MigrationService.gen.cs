@@ -16,9 +16,9 @@ namespace Nethereum.Circles.Contracts.Migration
 {
     public partial class MigrationService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MigrationDeployment migrationDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MigrationDeployment migrationDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<MigrationDeployment>().SendRequestAndWaitForReceiptAsync(migrationDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<MigrationDeployment>().SendRequestAndWaitForReceiptAsync(migrationDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, MigrationDeployment migrationDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Circles.Contracts.Migration
             return web3.Eth.GetContractDeploymentHandler<MigrationDeployment>().SendRequestAsync(migrationDeployment);
         }
 
-        public static async Task<MigrationService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MigrationDeployment migrationDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<MigrationService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MigrationDeployment migrationDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, migrationDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, migrationDeployment, cancellationToken);
             return new MigrationService(web3, receipt.ContractAddress);
         }
 
@@ -88,7 +88,7 @@ namespace Nethereum.Circles.Contracts.Migration
              return ContractHandler.SendRequestAsync(migrateFunction);
         }
 
-        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(MigrateFunction migrateFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(MigrateFunction migrateFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(migrateFunction, cancellationToken);
         }
@@ -102,7 +102,7 @@ namespace Nethereum.Circles.Contracts.Migration
              return ContractHandler.SendRequestAsync(migrateFunction);
         }
 
-        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(List<string> avatars, List<BigInteger> amounts, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(List<string> avatars, List<BigInteger> amounts, CancellationToken cancellationToken = default(CancellationToken))
         {
             var migrateFunction = new MigrateFunction();
                 migrateFunction.Avatars = avatars;

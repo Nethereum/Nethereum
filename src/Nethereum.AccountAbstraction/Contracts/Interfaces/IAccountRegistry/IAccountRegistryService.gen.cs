@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountRegistry
 {
     public partial class IAccountRegistryService: IAccountRegistryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IAccountRegistryDeployment iAccountRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IAccountRegistryDeployment iAccountRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IAccountRegistryDeployment>().SendRequestAndWaitForReceiptAsync(iAccountRegistryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IAccountRegistryDeployment>().SendRequestAndWaitForReceiptAsync(iAccountRegistryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IAccountRegistryDeployment iAccountRegistryDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountRegistry
             return web3.Eth.GetContractDeploymentHandler<IAccountRegistryDeployment>().SendRequestAsync(iAccountRegistryDeployment);
         }
 
-        public static async Task<IAccountRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IAccountRegistryDeployment iAccountRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IAccountRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IAccountRegistryDeployment iAccountRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iAccountRegistryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iAccountRegistryDeployment, cancellationToken);
             return new IAccountRegistryService(web3, receipt.ContractAddress);
         }
 

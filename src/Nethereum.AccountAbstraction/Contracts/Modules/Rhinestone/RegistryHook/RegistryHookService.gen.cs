@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
 {
     public partial class RegistryHookService: RegistryHookServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, RegistryHookDeployment registryHookDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, RegistryHookDeployment registryHookDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<RegistryHookDeployment>().SendRequestAndWaitForReceiptAsync(registryHookDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<RegistryHookDeployment>().SendRequestAndWaitForReceiptAsync(registryHookDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, RegistryHookDeployment registryHookDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
             return web3.Eth.GetContractDeploymentHandler<RegistryHookDeployment>().SendRequestAsync(registryHookDeployment);
         }
 
-        public static async Task<RegistryHookService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, RegistryHookDeployment registryHookDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<RegistryHookService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, RegistryHookDeployment registryHookDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, registryHookDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, registryHookDeployment, cancellationToken);
             return new RegistryHookService(web3, receipt.ContractAddress);
         }
 
@@ -57,12 +57,12 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync<ClearTrustedForwarderFunction>();
         }
 
-        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(ClearTrustedForwarderFunction clearTrustedForwarderFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(ClearTrustedForwarderFunction clearTrustedForwarderFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(clearTrustedForwarderFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<ClearTrustedForwarderFunction>(null, cancellationToken);
         }
@@ -126,7 +126,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -139,7 +139,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -152,7 +152,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -165,7 +165,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -178,7 +178,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(postCheckFunction, cancellationToken);
         }
@@ -191,7 +191,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var postCheckFunction = new PostCheckFunction();
                 postCheckFunction.HookData = hookData;
@@ -204,7 +204,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(preCheckFunction, cancellationToken);
         }
@@ -219,7 +219,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var preCheckFunction = new PreCheckFunction();
                 preCheckFunction.MsgSender = msgSender;
@@ -248,7 +248,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(setRegistryFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetRegistryRequestAndWaitForReceiptAsync(SetRegistryFunction setRegistryFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetRegistryRequestAndWaitForReceiptAsync(SetRegistryFunction setRegistryFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setRegistryFunction, cancellationToken);
         }
@@ -261,7 +261,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(setRegistryFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetRegistryRequestAndWaitForReceiptAsync(string registry, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetRegistryRequestAndWaitForReceiptAsync(string registry, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setRegistryFunction = new SetRegistryFunction();
                 setRegistryFunction.Registry = registry;
@@ -274,7 +274,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(setTrustedForwarderFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(SetTrustedForwarderFunction setTrustedForwarderFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(SetTrustedForwarderFunction setTrustedForwarderFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setTrustedForwarderFunction, cancellationToken);
         }
@@ -287,7 +287,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.RegistryHook
              return ContractHandler.SendRequestAsync(setTrustedForwarderFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(string forwarder, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(string forwarder, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setTrustedForwarderFunction = new SetTrustedForwarderFunction();
                 setTrustedForwarderFunction.Forwarder = forwarder;

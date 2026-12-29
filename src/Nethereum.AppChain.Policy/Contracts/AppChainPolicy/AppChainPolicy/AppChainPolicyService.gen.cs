@@ -16,9 +16,9 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
 {
     public partial class AppChainPolicyService: AppChainPolicyServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AppChainPolicyDeployment appChainPolicyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AppChainPolicyDeployment appChainPolicyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<AppChainPolicyDeployment>().SendRequestAndWaitForReceiptAsync(appChainPolicyDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<AppChainPolicyDeployment>().SendRequestAndWaitForReceiptAsync(appChainPolicyDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, AppChainPolicyDeployment appChainPolicyDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
             return web3.Eth.GetContractDeploymentHandler<AppChainPolicyDeployment>().SendRequestAsync(appChainPolicyDeployment);
         }
 
-        public static async Task<AppChainPolicyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AppChainPolicyDeployment appChainPolicyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<AppChainPolicyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AppChainPolicyDeployment appChainPolicyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, appChainPolicyDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, appChainPolicyDeployment, cancellationToken);
             return new AppChainPolicyService(web3, receipt.ContractAddress);
         }
 
@@ -73,7 +73,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(banFunction);
         }
 
-        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(BanFunction banFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(BanFunction banFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(banFunction, cancellationToken);
         }
@@ -88,7 +88,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(banFunction);
         }
 
-        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(string toBan, byte[] newBlacklistRoot, List<byte[]> proofCallerIsAdmin, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> BanRequestAndWaitForReceiptAsync(string toBan, byte[] newBlacklistRoot, List<byte[]> proofCallerIsAdmin, CancellationToken cancellationToken = default(CancellationToken))
         {
             var banFunction = new BanFunction();
                 banFunction.ToBan = toBan;
@@ -135,7 +135,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(inviteFunction);
         }
 
-        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(InviteFunction inviteFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(InviteFunction inviteFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(inviteFunction, cancellationToken);
         }
@@ -151,7 +151,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(inviteFunction);
         }
 
-        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(string invitee, byte[] newWritersRoot, List<byte[]> proofCallerIsWriter, List<byte[]> proofInviteeNotBlacklisted, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InviteRequestAndWaitForReceiptAsync(string invitee, byte[] newWritersRoot, List<byte[]> proofCallerIsWriter, List<byte[]> proofInviteeNotBlacklisted, CancellationToken cancellationToken = default(CancellationToken))
         {
             var inviteFunction = new InviteFunction();
                 inviteFunction.Invitee = invitee;
@@ -183,7 +183,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(rebuildTreesFunction);
         }
 
-        public virtual Task<TransactionReceipt> RebuildTreesRequestAndWaitForReceiptAsync(RebuildTreesFunction rebuildTreesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RebuildTreesRequestAndWaitForReceiptAsync(RebuildTreesFunction rebuildTreesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(rebuildTreesFunction, cancellationToken);
         }
@@ -198,7 +198,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(rebuildTreesFunction);
         }
 
-        public virtual Task<TransactionReceipt> RebuildTreesRequestAndWaitForReceiptAsync(byte[] newWritersRoot, byte[] newAdminsRoot, List<byte[]> proofCallerIsAdmin, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RebuildTreesRequestAndWaitForReceiptAsync(byte[] newWritersRoot, byte[] newAdminsRoot, List<byte[]> proofCallerIsAdmin, CancellationToken cancellationToken = default(CancellationToken))
         {
             var rebuildTreesFunction = new RebuildTreesFunction();
                 rebuildTreesFunction.NewWritersRoot = newWritersRoot;
@@ -213,7 +213,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(updatePolicyFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpdatePolicyRequestAndWaitForReceiptAsync(UpdatePolicyFunction updatePolicyFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpdatePolicyRequestAndWaitForReceiptAsync(UpdatePolicyFunction updatePolicyFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(updatePolicyFunction, cancellationToken);
         }
@@ -230,7 +230,7 @@ namespace Nethereum.AppChain.Policy.Contracts.AppChainPolicy.AppChainPolicy
              return ContractHandler.SendRequestAsync(updatePolicyFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpdatePolicyRequestAndWaitForReceiptAsync(BigInteger maxCalldataBytes, BigInteger maxLogBytes, BigInteger blockGasLimit, string sequencer, List<byte[]> proofCallerIsAdmin, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpdatePolicyRequestAndWaitForReceiptAsync(BigInteger maxCalldataBytes, BigInteger maxLogBytes, BigInteger blockGasLimit, string sequencer, List<byte[]> proofCallerIsAdmin, CancellationToken cancellationToken = default(CancellationToken))
         {
             var updatePolicyFunction = new UpdatePolicyFunction();
                 updatePolicyFunction.MaxCalldataBytes = maxCalldataBytes;

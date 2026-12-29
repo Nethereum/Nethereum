@@ -65,12 +65,13 @@ public class X402ReceiveWithAuthorisation3009Service : ExactScheme3009ServiceBas
             authorization, resolved.TokenName, resolved.TokenVersion, resolved.ChainId, resolved.TokenAddress);
 
     protected override Task<TransactionReceipt> SubmitSettlementAsync(
-        Eip3009Service eip3009Service, Authorization authorization, EthECDSASignature signature, CancellationTokenSource cancellationTokenSource)
+        Eip3009Service eip3009Service, Authorization authorization, EthECDSASignature signature,
+        TimeSpan lockTimeout, Action onLockAcquired, CancellationToken cancellationToken)
         => Sender.SendAndWaitForReceiptAsync(
             eip3009Service.Web3,
             eip3009Service.ContractHandler,
             BuildFunction(authorization, signature),
-            cancellationTokenSource);
+            lockTimeout, onLockAcquired, cancellationToken);
 
     protected override Task SimulateSettlementAsync(
         Eip3009Service eip3009Service, Authorization authorization, EthECDSASignature signature)
@@ -95,12 +96,13 @@ public class X402ReceiveWithAuthorisation3009Service : ExactScheme3009ServiceBas
         };
 
     protected override Task<TransactionReceipt> SubmitContractSignatureSettlementAsync(
-        Eip3009Service eip3009Service, Authorization authorization, byte[] signature, CancellationTokenSource cancellationTokenSource)
+        Eip3009Service eip3009Service, Authorization authorization, byte[] signature,
+        TimeSpan lockTimeout, Action onLockAcquired, CancellationToken cancellationToken)
         => Sender.SendAndWaitForReceiptAsync(
             eip3009Service.Web3,
             eip3009Service.ContractHandler,
             BuildBytesFunction(authorization, signature),
-            cancellationTokenSource);
+            lockTimeout, onLockAcquired, cancellationToken);
 
     protected override async Task<BigInteger> EstimateContractSignatureSettlementGasAsync(
         Eip3009Service eip3009Service, Authorization authorization, byte[] signature)

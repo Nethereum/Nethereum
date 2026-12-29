@@ -16,9 +16,9 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
 {
     public partial class Eip3009Service: Eip3009ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, Eip3009Deployment eip3009Deployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, Eip3009Deployment eip3009Deployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<Eip3009Deployment>().SendRequestAndWaitForReceiptAsync(eip3009Deployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<Eip3009Deployment>().SendRequestAndWaitForReceiptAsync(eip3009Deployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, Eip3009Deployment eip3009Deployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
             return web3.Eth.GetContractDeploymentHandler<Eip3009Deployment>().SendRequestAsync(eip3009Deployment);
         }
 
-        public static async Task<Eip3009Service> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, Eip3009Deployment eip3009Deployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<Eip3009Service> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, Eip3009Deployment eip3009Deployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eip3009Deployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eip3009Deployment, cancellationToken);
             return new Eip3009Service(web3, receipt.ContractAddress);
         }
 
@@ -51,7 +51,7 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
              return ContractHandler.SendRequestAsync(transferWithAuthorization1Function);
         }
 
-        public virtual Task<TransactionReceipt> TransferWithAuthorizationRequestAndWaitForReceiptAsync(TransferWithAuthorization1Function transferWithAuthorization1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferWithAuthorizationRequestAndWaitForReceiptAsync(TransferWithAuthorization1Function transferWithAuthorization1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferWithAuthorization1Function, cancellationToken);
         }
@@ -72,7 +72,7 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
              return ContractHandler.SendRequestAsync(transferWithAuthorization1Function);
         }
 
-        public virtual Task<TransactionReceipt> TransferWithAuthorizationRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, BigInteger validAfter, BigInteger validBefore, byte[] nonce, byte v, byte[] r, byte[] s, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferWithAuthorizationRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, BigInteger validAfter, BigInteger validBefore, byte[] nonce, byte v, byte[] r, byte[] s, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferWithAuthorization1Function = new TransferWithAuthorization1Function();
                 transferWithAuthorization1Function.AuthorisationFrom = from;
@@ -93,7 +93,7 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
              return ContractHandler.SendRequestAsync(receiveWithAuthorization1Function);
         }
 
-        public virtual Task<TransactionReceipt> ReceiveWithAuthorizationRequestAndWaitForReceiptAsync(ReceiveWithAuthorization1Function receiveWithAuthorization1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ReceiveWithAuthorizationRequestAndWaitForReceiptAsync(ReceiveWithAuthorization1Function receiveWithAuthorization1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(receiveWithAuthorization1Function, cancellationToken);
         }
@@ -114,7 +114,7 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
              return ContractHandler.SendRequestAsync(receiveWithAuthorization1Function);
         }
 
-        public virtual Task<TransactionReceipt> ReceiveWithAuthorizationRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, BigInteger validAfter, BigInteger validBefore, byte[] nonce, byte v, byte[] r, byte[] s, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ReceiveWithAuthorizationRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, BigInteger validAfter, BigInteger validBefore, byte[] nonce, byte v, byte[] r, byte[] s, CancellationToken cancellationToken = default(CancellationToken))
         {
             var receiveWithAuthorization1Function = new ReceiveWithAuthorization1Function();
                 receiveWithAuthorization1Function.From = from;
@@ -135,7 +135,7 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
              return ContractHandler.SendRequestAsync(cancelAuthorization1Function);
         }
 
-        public virtual Task<TransactionReceipt> CancelAuthorizationRequestAndWaitForReceiptAsync(CancelAuthorization1Function cancelAuthorization1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CancelAuthorizationRequestAndWaitForReceiptAsync(CancelAuthorization1Function cancelAuthorization1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(cancelAuthorization1Function, cancellationToken);
         }
@@ -152,7 +152,7 @@ namespace Nethereum.Contracts.EIP3009.EIP3009
              return ContractHandler.SendRequestAsync(cancelAuthorization1Function);
         }
 
-        public virtual Task<TransactionReceipt> CancelAuthorizationRequestAndWaitForReceiptAsync(string authorizer, byte[] nonce, byte v, byte[] r, byte[] s, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CancelAuthorizationRequestAndWaitForReceiptAsync(string authorizer, byte[] nonce, byte v, byte[] r, byte[] s, CancellationToken cancellationToken = default(CancellationToken))
         {
             var cancelAuthorization1Function = new CancelAuthorization1Function();
                 cancelAuthorization1Function.Authorizer = authorizer;

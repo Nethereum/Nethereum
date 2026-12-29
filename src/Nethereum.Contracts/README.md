@@ -810,7 +810,7 @@ var receipt = await transferFunction.SendTransactionAndWaitForReceiptAsync(
     account.Address,
     new Nethereum.Hex.HexTypes.HexBigInteger(100000), // gas
     null, // value
-    null, // cancellation token source
+    CancellationToken.None,
     "0xRECIPIENT",
     1000000
 );
@@ -965,7 +965,7 @@ try
         account.Address,
         new Nethereum.Hex.HexTypes.HexBigInteger(100000), // gas
         null, // value
-        null, // cancellation token source
+        CancellationToken.None,
         "0xRECIPIENT",
         BigInteger.Parse("1000000000000000000000") // More than balance
     );
@@ -1184,7 +1184,7 @@ var receipt = await transferFunction.SendTransactionAndWaitForReceiptAsync(
     account.Address,
     new Nethereum.Hex.HexTypes.HexBigInteger(gasLimit),
     null,
-    null,
+    CancellationToken.None,
     "0xRECIPIENT",
     1000000
 );

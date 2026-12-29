@@ -48,7 +48,7 @@ namespace Nethereum.Mud.Contracts.Core.Namespaces
             return resource.Values.Exists;
         }
 
-        public async Task<TransactionReceipt> RegisterNamespaceRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public async Task<TransactionReceipt> RegisterNamespaceRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
             if (!await IsNamespaceRegistered())
             {

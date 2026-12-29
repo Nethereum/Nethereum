@@ -16,9 +16,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.BalanceTransferSystem
 {
     public partial class BalanceTransferSystemService : ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, BalanceTransferSystemDeployment balanceTransferSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, BalanceTransferSystemDeployment balanceTransferSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<BalanceTransferSystemDeployment>().SendRequestAndWaitForReceiptAsync(balanceTransferSystemDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<BalanceTransferSystemDeployment>().SendRequestAndWaitForReceiptAsync(balanceTransferSystemDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, BalanceTransferSystemDeployment balanceTransferSystemDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.BalanceTransferSystem
             return web3.Eth.GetContractDeploymentHandler<BalanceTransferSystemDeployment>().SendRequestAsync(balanceTransferSystemDeployment);
         }
 
-        public static async Task<BalanceTransferSystemService> DeployContractAndGetServiceAsync(IWeb3 web3, BalanceTransferSystemDeployment balanceTransferSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<BalanceTransferSystemService> DeployContractAndGetServiceAsync(IWeb3 web3, BalanceTransferSystemDeployment balanceTransferSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, balanceTransferSystemDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, balanceTransferSystemDeployment, cancellationToken);
             return new BalanceTransferSystemService(web3, receipt.ContractAddress);
         }
 
@@ -88,7 +88,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BalanceTransferSystem
             return ContractHandler.SendRequestAsync(transferBalanceToAddressFunction);
         }
 
-        public Task<TransactionReceipt> TransferBalanceToAddressRequestAndWaitForReceiptAsync(TransferBalanceToAddressFunction transferBalanceToAddressFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TransferBalanceToAddressRequestAndWaitForReceiptAsync(TransferBalanceToAddressFunction transferBalanceToAddressFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(transferBalanceToAddressFunction, cancellationToken);
         }
@@ -103,7 +103,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BalanceTransferSystem
             return ContractHandler.SendRequestAsync(transferBalanceToAddressFunction);
         }
 
-        public Task<TransactionReceipt> TransferBalanceToAddressRequestAndWaitForReceiptAsync(byte[] fromNamespaceId, string toAddress, BigInteger amount, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TransferBalanceToAddressRequestAndWaitForReceiptAsync(byte[] fromNamespaceId, string toAddress, BigInteger amount, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferBalanceToAddressFunction = new TransferBalanceToAddressFunction();
             transferBalanceToAddressFunction.FromNamespaceId = fromNamespaceId;
@@ -118,7 +118,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BalanceTransferSystem
             return ContractHandler.SendRequestAsync(transferBalanceToNamespaceFunction);
         }
 
-        public Task<TransactionReceipt> TransferBalanceToNamespaceRequestAndWaitForReceiptAsync(TransferBalanceToNamespaceFunction transferBalanceToNamespaceFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TransferBalanceToNamespaceRequestAndWaitForReceiptAsync(TransferBalanceToNamespaceFunction transferBalanceToNamespaceFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(transferBalanceToNamespaceFunction, cancellationToken);
         }
@@ -133,7 +133,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BalanceTransferSystem
             return ContractHandler.SendRequestAsync(transferBalanceToNamespaceFunction);
         }
 
-        public Task<TransactionReceipt> TransferBalanceToNamespaceRequestAndWaitForReceiptAsync(byte[] fromNamespaceId, byte[] toNamespaceId, BigInteger amount, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TransferBalanceToNamespaceRequestAndWaitForReceiptAsync(byte[] fromNamespaceId, byte[] toNamespaceId, BigInteger amount, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferBalanceToNamespaceFunction = new TransferBalanceToNamespaceFunction();
             transferBalanceToNamespaceFunction.FromNamespaceId = fromNamespaceId;

@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
 {
     public partial class IERC7579AccountConfigService: IERC7579AccountConfigServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountConfigDeployment iERC7579AccountConfigDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountConfigDeployment iERC7579AccountConfigDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IERC7579AccountConfigDeployment>().SendRequestAndWaitForReceiptAsync(iERC7579AccountConfigDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IERC7579AccountConfigDeployment>().SendRequestAndWaitForReceiptAsync(iERC7579AccountConfigDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountConfigDeployment iERC7579AccountConfigDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IERC7579Acco
             return web3.Eth.GetContractDeploymentHandler<IERC7579AccountConfigDeployment>().SendRequestAsync(iERC7579AccountConfigDeployment);
         }
 
-        public static async Task<IERC7579AccountConfigService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountConfigDeployment iERC7579AccountConfigDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IERC7579AccountConfigService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IERC7579AccountConfigDeployment iERC7579AccountConfigDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iERC7579AccountConfigDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iERC7579AccountConfigDeployment, cancellationToken);
             return new IERC7579AccountConfigService(web3, receipt.ContractAddress);
         }
 

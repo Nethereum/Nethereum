@@ -197,7 +197,7 @@ var transferFunction = contract.GetFunction("transfer");
 var balance = await balanceFunction.CallAsync<BigInteger>(ownerAddress);
 var gas = await transferFunction.EstimateGasAsync(senderAddress, null, null, toAddress, amount);
 var txReceipt = await transferFunction.SendTransactionAndWaitForReceiptAsync(
-    senderAddress, gas, null, null, toAddress, amount);
+    senderAddress, gas, null, CancellationToken.None, toAddress, amount);
 ```
 
 ## When to Use Which Handler

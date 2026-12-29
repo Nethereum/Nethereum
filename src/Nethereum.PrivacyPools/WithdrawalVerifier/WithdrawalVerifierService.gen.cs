@@ -16,9 +16,9 @@ namespace Nethereum.PrivacyPools.WithdrawalVerifier
 {
     public partial class WithdrawalVerifierService: WithdrawalVerifierServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, WithdrawalVerifierDeployment withdrawalVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, WithdrawalVerifierDeployment withdrawalVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<WithdrawalVerifierDeployment>().SendRequestAndWaitForReceiptAsync(withdrawalVerifierDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<WithdrawalVerifierDeployment>().SendRequestAndWaitForReceiptAsync(withdrawalVerifierDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, WithdrawalVerifierDeployment withdrawalVerifierDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.PrivacyPools.WithdrawalVerifier
             return web3.Eth.GetContractDeploymentHandler<WithdrawalVerifierDeployment>().SendRequestAsync(withdrawalVerifierDeployment);
         }
 
-        public static async Task<WithdrawalVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, WithdrawalVerifierDeployment withdrawalVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<WithdrawalVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, WithdrawalVerifierDeployment withdrawalVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, withdrawalVerifierDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, withdrawalVerifierDeployment, cancellationToken);
             return new WithdrawalVerifierService(web3, receipt.ContractAddress);
         }
 

@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
 {
     public partial class IAccountExecuteService: IAccountExecuteServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IAccountExecuteDeployment iAccountExecuteDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IAccountExecuteDeployment iAccountExecuteDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IAccountExecuteDeployment>().SendRequestAndWaitForReceiptAsync(iAccountExecuteDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IAccountExecuteDeployment>().SendRequestAndWaitForReceiptAsync(iAccountExecuteDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IAccountExecuteDeployment iAccountExecuteDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
             return web3.Eth.GetContractDeploymentHandler<IAccountExecuteDeployment>().SendRequestAsync(iAccountExecuteDeployment);
         }
 
-        public static async Task<IAccountExecuteService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IAccountExecuteDeployment iAccountExecuteDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IAccountExecuteService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IAccountExecuteDeployment iAccountExecuteDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iAccountExecuteDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iAccountExecuteDeployment, cancellationToken);
             return new IAccountExecuteService(web3, receipt.ContractAddress);
         }
 
@@ -52,7 +52,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(ExecuteFunction executeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeFunction, cancellationToken);
         }
@@ -67,7 +67,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
              return ContractHandler.SendRequestAsync(executeFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(string dest, BigInteger value, byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteRequestAndWaitForReceiptAsync(string dest, BigInteger value, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeFunction = new ExecuteFunction();
                 executeFunction.Dest = dest;
@@ -82,7 +82,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
              return ContractHandler.SendRequestAsync(executeBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(ExecuteBatchFunction executeBatchFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(ExecuteBatchFunction executeBatchFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeBatchFunction, cancellationToken);
         }
@@ -97,7 +97,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
              return ContractHandler.SendRequestAsync(executeBatchFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(List<string> dest, List<BigInteger> value, List<byte[]> data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteBatchRequestAndWaitForReceiptAsync(List<string> dest, List<BigInteger> value, List<byte[]> data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeBatchFunction = new ExecuteBatchFunction();
                 executeBatchFunction.Dest = dest;
@@ -112,7 +112,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
              return ContractHandler.SendRequestAsync(executeUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteUserOpRequestAndWaitForReceiptAsync(ExecuteUserOpFunction executeUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteUserOpRequestAndWaitForReceiptAsync(ExecuteUserOpFunction executeUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(executeUserOpFunction, cancellationToken);
         }
@@ -126,7 +126,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.IAccountExecute
              return ContractHandler.SendRequestAsync(executeUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ExecuteUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ExecuteUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationToken cancellationToken = default(CancellationToken))
         {
             var executeUserOpFunction = new ExecuteUserOpFunction();
                 executeUserOpFunction.UserOp = userOp;

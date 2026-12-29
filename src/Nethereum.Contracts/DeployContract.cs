@@ -216,7 +216,7 @@ namespace Nethereum.Contracts
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
-            string from, HexBigInteger gas,CancellationToken receiptRequestCancellationToken,
+            string from, HexBigInteger gas, CancellationToken receiptRequestCancellationToken = default(CancellationToken),
             params object[] values)
         {
             var transaction =
@@ -227,7 +227,7 @@ namespace Nethereum.Contracts
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
             string from, HexBigInteger gas,
-            HexBigInteger value,CancellationToken receiptRequestCancellationToken,
+            HexBigInteger value, CancellationToken receiptRequestCancellationToken = default(CancellationToken),
             params object[] values)
         {
             var transaction =
@@ -238,7 +238,7 @@ namespace Nethereum.Contracts
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
             string from, HexBigInteger gas, HexBigInteger gasPrice,
-            HexBigInteger value,CancellationToken receiptRequestCancellationToken,
+            HexBigInteger value, CancellationToken receiptRequestCancellationToken = default(CancellationToken),
             params object[] values)
         {
             var transaction =
@@ -249,7 +249,7 @@ namespace Nethereum.Contracts
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
-            string from,CancellationToken receiptRequestCancellationToken,
+            string from, CancellationToken receiptRequestCancellationToken = default(CancellationToken),
             params object[] values)
         {
             var transaction = _deployContractTransactionBuilder.BuildTransaction(abi, contractByteCode, from, values);
@@ -258,7 +258,7 @@ namespace Nethereum.Contracts
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
-            HexBigInteger gas,CancellationToken receiptRequestCancellationToken)
+            HexBigInteger gas, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
             return DeployContractAndWaitForReceiptAsync(
@@ -267,7 +267,7 @@ namespace Nethereum.Contracts
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
             HexBigInteger gas, HexBigInteger gasPrice, HexBigInteger value,
-           CancellationToken receiptRequestCancellationToken)
+           CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
             return DeployContractAndWaitForReceiptAsync(
@@ -276,7 +276,7 @@ namespace Nethereum.Contracts
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
-            HexBigInteger gas, HexBigInteger value, CancellationToken receiptRequestCancellationToken)
+            HexBigInteger gas, HexBigInteger value, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
             return DeployContractAndWaitForReceiptAsync(
@@ -284,7 +284,7 @@ namespace Nethereum.Contracts
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
-           CancellationToken receiptRequestCancellationToken)
+           CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
             return DeployContractAndWaitForReceiptAsync(
@@ -293,7 +293,7 @@ namespace Nethereum.Contracts
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
             string from,
-            TConstructorParams inputParams,CancellationToken receiptRequestCancellationToken)
+            TConstructorParams inputParams, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             var transaction = _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, inputParams);
             return DeployContractAndWaitForReceiptAsync(transaction,
@@ -303,7 +303,7 @@ namespace Nethereum.Contracts
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
             string from,
             HexBigInteger gas, TConstructorParams inputParams,
-           CancellationToken receiptRequestCancellationToken)
+           CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             var transaction =
                 _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, inputParams);
@@ -314,7 +314,7 @@ namespace Nethereum.Contracts
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
             string from,
             HexBigInteger gas, HexBigInteger gasPrice, HexBigInteger value, TConstructorParams inputParams,
-           CancellationToken receiptRequestCancellationToken)
+           CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             var transaction =
                 _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, gasPrice, value,
@@ -326,7 +326,7 @@ namespace Nethereum.Contracts
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
             string from,
             HexBigInteger gas, HexBigInteger gasPrice, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams,
-           CancellationToken receiptRequestCancellationToken)
+           CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             var transaction =
                 _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, gasPrice, value, nonce,
@@ -336,7 +336,7 @@ namespace Nethereum.Contracts
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode, string from,
-            HexBigInteger gas, HexBigInteger maxFeePerGas, HexBigInteger maxPriorityFeePerGas, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams,CancellationToken receiptRequestCancellationToken)
+            HexBigInteger gas, HexBigInteger maxFeePerGas, HexBigInteger maxPriorityFeePerGas, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             var transaction =
                 _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, maxFeePerGas, maxPriorityFeePerGas, value, nonce,
@@ -346,7 +346,7 @@ namespace Nethereum.Contracts
         }
 
         public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(HexBigInteger type, string contractByteCode, string from,
-            HexBigInteger gas, HexBigInteger maxFeePerGas, HexBigInteger maxPriorityFeePerGas, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams,CancellationToken receiptRequestCancellationToken)
+            HexBigInteger gas, HexBigInteger maxFeePerGas, HexBigInteger maxPriorityFeePerGas, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             var transaction =
                 _deployContractTransactionBuilder.BuildTransaction(type, contractByteCode, from, gas, maxFeePerGas, maxPriorityFeePerGas, value, nonce,
@@ -355,158 +355,8 @@ namespace Nethereum.Contracts
                 receiptRequestCancellationToken);
         }
 
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
-        string from, HexBigInteger gas, CancellationTokenSource receiptRequestCancellationToken = null,
-        params object[] values)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(abi, contractByteCode, from, gas, values);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
-            string from, HexBigInteger gas,
-            HexBigInteger value, CancellationTokenSource receiptRequestCancellationToken = null,
-            params object[] values)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(abi, contractByteCode, from, gas, value, values);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
-            string from, HexBigInteger gas, HexBigInteger gasPrice,
-            HexBigInteger value, CancellationTokenSource receiptRequestCancellationToken = null,
-            params object[] values)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(abi, contractByteCode, from, gas, gasPrice, value,
-                    values);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string abi, string contractByteCode,
-            string from, CancellationTokenSource receiptRequestCancellationToken = null,
-            params object[] values)
-        {
-            var transaction = _deployContractTransactionBuilder.BuildTransaction(abi, contractByteCode, from, values);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
-            HexBigInteger gas, CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
-            return DeployContractAndWaitForReceiptAsync(
-                new TransactionInput(contractByteCode, gas, from), receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
-            HexBigInteger gas, HexBigInteger gasPrice, HexBigInteger value,
-            CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
-            return DeployContractAndWaitForReceiptAsync(
-                new TransactionInput(contractByteCode, null, from, gas, gasPrice, value),
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
-            HexBigInteger gas, HexBigInteger value, CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
-            return DeployContractAndWaitForReceiptAsync(
-                new TransactionInput(contractByteCode, null, from, gas, value), receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractByteCode, string from,
-            CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            _deployContractTransactionBuilder.EnsureByteCodeDoesNotContainPlaceholders(contractByteCode);
-            return DeployContractAndWaitForReceiptAsync(
-                new TransactionInput(contractByteCode, null, from), receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
-            string from,
-            TConstructorParams inputParams, CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            var transaction = _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, inputParams);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
-            string from,
-            HexBigInteger gas, TConstructorParams inputParams,
-            CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, inputParams);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
-            string from,
-            HexBigInteger gas, HexBigInteger gasPrice, HexBigInteger value, TConstructorParams inputParams,
-           CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, gasPrice, value,
-                    inputParams);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode,
-            string from,
-            HexBigInteger gas, HexBigInteger gasPrice, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams,
-           CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, gasPrice, value, nonce,
-                    inputParams);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(string contractByteCode, string from,
-            HexBigInteger gas, HexBigInteger maxFeePerGas, HexBigInteger maxPriorityFeePerGas, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams, CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(contractByteCode, from, gas, maxFeePerGas, maxPriorityFeePerGas, value, nonce,
-                    inputParams);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TConstructorParams>(HexBigInteger type, string contractByteCode, string from,
-            HexBigInteger gas, HexBigInteger maxFeePerGas, HexBigInteger maxPriorityFeePerGas, HexBigInteger value, HexBigInteger nonce, TConstructorParams inputParams, CancellationTokenSource receiptRequestCancellationToken = null)
-        {
-            var transaction =
-                _deployContractTransactionBuilder.BuildTransaction(type, contractByteCode, from, gas, maxFeePerGas, maxPriorityFeePerGas, value, nonce,
-                    inputParams);
-            return DeployContractAndWaitForReceiptAsync(transaction,
-                receiptRequestCancellationToken);
-        }
-
-
         protected Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(TransactionInput transactionInput,
-           CancellationTokenSource cancellationTokenSource = null)
-        {
-            return cancellationTokenSource == null
-                ? DeployContractAndWaitForReceiptAsync(transactionInput, CancellationToken.None)
-                : DeployContractAndWaitForReceiptAsync(transactionInput, cancellationTokenSource.Token);
-        }
-
-        protected Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(TransactionInput transactionInput,
-            CancellationToken receiptRequestCancellationToken)
+            CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             return TransactionManager.TransactionReceiptService.DeployContractAndWaitForReceiptAsync(transactionInput,
                 receiptRequestCancellationToken);

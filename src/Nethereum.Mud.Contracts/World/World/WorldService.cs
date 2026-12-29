@@ -20,9 +20,9 @@ namespace Nethereum.Mud.Contracts.World
 
     public partial class WorldService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, WorldDeployment worldDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, WorldDeployment worldDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<WorldDeployment>().SendRequestAndWaitForReceiptAsync(worldDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<WorldDeployment>().SendRequestAndWaitForReceiptAsync(worldDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, WorldDeployment worldDeployment)
@@ -30,9 +30,9 @@ namespace Nethereum.Mud.Contracts.World
             return web3.Eth.GetContractDeploymentHandler<WorldDeployment>().SendRequestAsync(worldDeployment);
         }
 
-        public static async Task<WorldService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, WorldDeployment worldDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<WorldService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, WorldDeployment worldDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, worldDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, worldDeployment, cancellationToken);
             return new WorldService(web3, receipt.ContractAddress);
         }
 
@@ -45,7 +45,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(callFunction);
         }
 
-        public Task<TransactionReceipt> CallRequestAndWaitForReceiptAsync(CallFunction callFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> CallRequestAndWaitForReceiptAsync(CallFunction callFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(callFunction, cancellationToken);
         }
@@ -59,7 +59,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(callFunction);
         }
 
-        public Task<TransactionReceipt> CallRequestAndWaitForReceiptAsync(byte[] systemId, byte[] callData, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> CallRequestAndWaitForReceiptAsync(byte[] systemId, byte[] callData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var callFunction = new CallFunction();
                 callFunction.SystemId = systemId;
@@ -73,7 +73,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(callFromFunction);
         }
 
-        public Task<TransactionReceipt> CallFromRequestAndWaitForReceiptAsync(CallFromFunction callFromFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> CallFromRequestAndWaitForReceiptAsync(CallFromFunction callFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(callFromFunction, cancellationToken);
         }
@@ -88,7 +88,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(callFromFunction);
         }
 
-        public Task<TransactionReceipt> CallFromRequestAndWaitForReceiptAsync(string delegator, byte[] systemId, byte[] callData, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> CallFromRequestAndWaitForReceiptAsync(string delegator, byte[] systemId, byte[] callData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var callFromFunction = new CallFromFunction();
                 callFromFunction.Delegator = delegator;
@@ -114,7 +114,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(deleteRecordFunction);
         }
 
-        public Task<TransactionReceipt> DeleteRecordRequestAndWaitForReceiptAsync(DeleteRecordFunction deleteRecordFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> DeleteRecordRequestAndWaitForReceiptAsync(DeleteRecordFunction deleteRecordFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(deleteRecordFunction, cancellationToken);
         }
@@ -128,7 +128,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(deleteRecordFunction);
         }
 
-        public Task<TransactionReceipt> DeleteRecordRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> DeleteRecordRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, CancellationToken cancellationToken = default(CancellationToken))
         {
             var deleteRecordFunction = new DeleteRecordFunction();
                 deleteRecordFunction.TableId = tableId;
@@ -346,7 +346,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(initializeFunction);
         }
 
-        public Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(InitializeFunction initializeFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(InitializeFunction initializeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(initializeFunction, cancellationToken);
         }
@@ -359,7 +359,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(initializeFunction);
         }
 
-        public Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(string initModule, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InitializeRequestAndWaitForReceiptAsync(string initModule, CancellationToken cancellationToken = default(CancellationToken))
         {
             var initializeFunction = new InitializeFunction();
                 initializeFunction.InitModule = initModule;
@@ -372,7 +372,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(installRootModuleFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootModuleRequestAndWaitForReceiptAsync(InstallRootModuleFunction installRootModuleFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootModuleRequestAndWaitForReceiptAsync(InstallRootModuleFunction installRootModuleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(installRootModuleFunction, cancellationToken);
         }
@@ -386,7 +386,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(installRootModuleFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootModuleRequestAndWaitForReceiptAsync(string module, byte[] encodedArgs, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootModuleRequestAndWaitForReceiptAsync(string module, byte[] encodedArgs, CancellationToken cancellationToken = default(CancellationToken))
         {
             var installRootModuleFunction = new InstallRootModuleFunction();
                 installRootModuleFunction.Module = module;
@@ -400,7 +400,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(popFromDynamicFieldFunction);
         }
 
-        public Task<TransactionReceipt> PopFromDynamicFieldRequestAndWaitForReceiptAsync(PopFromDynamicFieldFunction popFromDynamicFieldFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> PopFromDynamicFieldRequestAndWaitForReceiptAsync(PopFromDynamicFieldFunction popFromDynamicFieldFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(popFromDynamicFieldFunction, cancellationToken);
         }
@@ -416,7 +416,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(popFromDynamicFieldFunction);
         }
 
-        public Task<TransactionReceipt> PopFromDynamicFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, BigInteger byteLengthToPop, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> PopFromDynamicFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, BigInteger byteLengthToPop, CancellationToken cancellationToken = default(CancellationToken))
         {
             var popFromDynamicFieldFunction = new PopFromDynamicFieldFunction();
                 popFromDynamicFieldFunction.TableId = tableId;
@@ -432,7 +432,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(pushToDynamicFieldFunction);
         }
 
-        public Task<TransactionReceipt> PushToDynamicFieldRequestAndWaitForReceiptAsync(PushToDynamicFieldFunction pushToDynamicFieldFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> PushToDynamicFieldRequestAndWaitForReceiptAsync(PushToDynamicFieldFunction pushToDynamicFieldFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(pushToDynamicFieldFunction, cancellationToken);
         }
@@ -448,7 +448,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(pushToDynamicFieldFunction);
         }
 
-        public Task<TransactionReceipt> PushToDynamicFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, byte[] dataToPush, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> PushToDynamicFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, byte[] dataToPush, CancellationToken cancellationToken = default(CancellationToken))
         {
             var pushToDynamicFieldFunction = new PushToDynamicFieldFunction();
                 pushToDynamicFieldFunction.TableId = tableId;
@@ -464,7 +464,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setDynamicFieldFunction);
         }
 
-        public Task<TransactionReceipt> SetDynamicFieldRequestAndWaitForReceiptAsync(SetDynamicFieldFunction setDynamicFieldFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetDynamicFieldRequestAndWaitForReceiptAsync(SetDynamicFieldFunction setDynamicFieldFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setDynamicFieldFunction, cancellationToken);
         }
@@ -480,7 +480,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setDynamicFieldFunction);
         }
 
-        public Task<TransactionReceipt> SetDynamicFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetDynamicFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setDynamicFieldFunction = new SetDynamicFieldFunction();
                 setDynamicFieldFunction.TableId = tableId;
@@ -496,7 +496,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setFieldFunction);
         }
 
-        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(SetFieldFunction setFieldFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(SetFieldFunction setFieldFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setFieldFunction, cancellationToken);
         }
@@ -512,7 +512,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setFieldFunction);
         }
 
-        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte fieldIndex, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte fieldIndex, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setFieldFunction = new SetFieldFunction();
                 setFieldFunction.TableId = tableId;
@@ -528,7 +528,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setField1Function);
         }
 
-        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(SetField1Function setField1Function, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(SetField1Function setField1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setField1Function, cancellationToken);
         }
@@ -545,7 +545,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setField1Function);
         }
 
-        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte fieldIndex, byte[] data, byte[] fieldLayout, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte fieldIndex, byte[] data, byte[] fieldLayout, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setField1Function = new SetField1Function();
                 setField1Function.TableId = tableId;
@@ -562,7 +562,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setRecordFunction);
         }
 
-        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(SetRecordFunction setRecordFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(SetRecordFunction setRecordFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationToken);
         }
@@ -579,7 +579,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setRecordFunction);
         }
 
-        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte[] staticData, byte[] encodedLengths, byte[] dynamicData, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte[] staticData, byte[] encodedLengths, byte[] dynamicData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setRecordFunction = new SetRecordFunction();
                 setRecordFunction.TableId = tableId;
@@ -596,7 +596,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setStaticFieldFunction);
         }
 
-        public Task<TransactionReceipt> SetStaticFieldRequestAndWaitForReceiptAsync(SetStaticFieldFunction setStaticFieldFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetStaticFieldRequestAndWaitForReceiptAsync(SetStaticFieldFunction setStaticFieldFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setStaticFieldFunction, cancellationToken);
         }
@@ -613,7 +613,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(setStaticFieldFunction);
         }
 
-        public Task<TransactionReceipt> SetStaticFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte fieldIndex, byte[] data, byte[] fieldLayout, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetStaticFieldRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte fieldIndex, byte[] data, byte[] fieldLayout, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setStaticFieldFunction = new SetStaticFieldFunction();
                 setStaticFieldFunction.TableId = tableId;
@@ -630,7 +630,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(spliceDynamicDataFunction);
         }
 
-        public Task<TransactionReceipt> SpliceDynamicDataRequestAndWaitForReceiptAsync(SpliceDynamicDataFunction spliceDynamicDataFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SpliceDynamicDataRequestAndWaitForReceiptAsync(SpliceDynamicDataFunction spliceDynamicDataFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(spliceDynamicDataFunction, cancellationToken);
         }
@@ -648,7 +648,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(spliceDynamicDataFunction);
         }
 
-        public Task<TransactionReceipt> SpliceDynamicDataRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, ulong startWithinField, ulong deleteCount, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SpliceDynamicDataRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, byte dynamicFieldIndex, ulong startWithinField, ulong deleteCount, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var spliceDynamicDataFunction = new SpliceDynamicDataFunction();
                 spliceDynamicDataFunction.TableId = tableId;
@@ -666,7 +666,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(spliceStaticDataFunction);
         }
 
-        public Task<TransactionReceipt> SpliceStaticDataRequestAndWaitForReceiptAsync(SpliceStaticDataFunction spliceStaticDataFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SpliceStaticDataRequestAndWaitForReceiptAsync(SpliceStaticDataFunction spliceStaticDataFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(spliceStaticDataFunction, cancellationToken);
         }
@@ -682,7 +682,7 @@ namespace Nethereum.Mud.Contracts.World
              return ContractHandler.SendRequestAsync(spliceStaticDataFunction);
         }
 
-        public Task<TransactionReceipt> SpliceStaticDataRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, ulong start, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SpliceStaticDataRequestAndWaitForReceiptAsync(byte[] tableId, List<byte[]> keyTuple, ulong start, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var spliceStaticDataFunction = new SpliceStaticDataFunction();
                 spliceStaticDataFunction.TableId = tableId;

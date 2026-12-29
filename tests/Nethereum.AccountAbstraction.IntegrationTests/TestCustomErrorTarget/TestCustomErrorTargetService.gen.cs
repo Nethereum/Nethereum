@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCustomErrorTarget
 {
     public partial class TestCustomErrorTargetService: TestCustomErrorTargetServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestCustomErrorTargetDeployment testCustomErrorTargetDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestCustomErrorTargetDeployment testCustomErrorTargetDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<TestCustomErrorTargetDeployment>().SendRequestAndWaitForReceiptAsync(testCustomErrorTargetDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<TestCustomErrorTargetDeployment>().SendRequestAndWaitForReceiptAsync(testCustomErrorTargetDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, TestCustomErrorTargetDeployment testCustomErrorTargetDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCustomErrorTarget
             return web3.Eth.GetContractDeploymentHandler<TestCustomErrorTargetDeployment>().SendRequestAsync(testCustomErrorTargetDeployment);
         }
 
-        public static async Task<TestCustomErrorTargetService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestCustomErrorTargetDeployment testCustomErrorTargetDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<TestCustomErrorTargetService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestCustomErrorTargetDeployment testCustomErrorTargetDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testCustomErrorTargetDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testCustomErrorTargetDeployment, cancellationToken);
             return new TestCustomErrorTargetService(web3, receipt.ContractAddress);
         }
 
@@ -51,7 +51,7 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCustomErrorTarget
              return ContractHandler.SendRequestAsync(bookSlotFunction);
         }
 
-        public virtual Task<TransactionReceipt> BookSlotRequestAndWaitForReceiptAsync(BookSlotFunction bookSlotFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> BookSlotRequestAndWaitForReceiptAsync(BookSlotFunction bookSlotFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(bookSlotFunction, cancellationToken);
         }
@@ -66,12 +66,12 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCustomErrorTarget
              return ContractHandler.SendRequestAsync<FailWithReasonFunction>();
         }
 
-        public virtual Task<TransactionReceipt> FailWithReasonRequestAndWaitForReceiptAsync(FailWithReasonFunction failWithReasonFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> FailWithReasonRequestAndWaitForReceiptAsync(FailWithReasonFunction failWithReasonFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(failWithReasonFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> FailWithReasonRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> FailWithReasonRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<FailWithReasonFunction>(null, cancellationToken);
         }

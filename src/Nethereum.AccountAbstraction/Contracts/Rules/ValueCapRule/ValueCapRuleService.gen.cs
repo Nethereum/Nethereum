@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.ValueCapRule
 {
     public partial class ValueCapRuleService: ValueCapRuleServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ValueCapRuleDeployment valueCapRuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ValueCapRuleDeployment valueCapRuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ValueCapRuleDeployment>().SendRequestAndWaitForReceiptAsync(valueCapRuleDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ValueCapRuleDeployment>().SendRequestAndWaitForReceiptAsync(valueCapRuleDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ValueCapRuleDeployment valueCapRuleDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.ValueCapRule
             return web3.Eth.GetContractDeploymentHandler<ValueCapRuleDeployment>().SendRequestAsync(valueCapRuleDeployment);
         }
 
-        public static async Task<ValueCapRuleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ValueCapRuleDeployment valueCapRuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ValueCapRuleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ValueCapRuleDeployment valueCapRuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, valueCapRuleDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, valueCapRuleDeployment, cancellationToken);
             return new ValueCapRuleService(web3, receipt.ContractAddress);
         }
 

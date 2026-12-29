@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Nethereum.Hex.HexConvertors.Extensions;
 using Nethereum.Hex.HexTypes;
@@ -30,7 +31,7 @@ namespace Nethereum.Parity.IntegrationTests.Tests.Trace
 
             var receipt = await
                 web3.Eth.DeployContract.SendRequestAndWaitForReceiptAsync(abi, byteCode, senderAddress,
-                    new HexBigInteger(900000), null, multiplier).ConfigureAwait(false);
+                    new HexBigInteger(900000), default(CancellationToken), multiplier).ConfigureAwait(false);
 
             var contract = web3.Eth.GetContract(abi, receipt.ContractAddress);
 

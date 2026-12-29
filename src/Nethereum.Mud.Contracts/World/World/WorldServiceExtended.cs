@@ -113,18 +113,18 @@ namespace Nethereum.Mud.Contracts.World
             return ContractHandler.SendRequestAsync(setRecordFunction);
         }
 
-        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync<TKey, TValue>(TableRecord<TKey, TValue> table, CancellationTokenSource cancellationTokenSource = null)
+        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync<TKey, TValue>(TableRecord<TKey, TValue> table, CancellationToken cancellationToken = default(CancellationToken))
             where TKey : class, new() where TValue : class, new()
         {
             var setRecordFunction = BuildSetRecordFunction(table);
-            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationTokenSource);
+            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationToken);
         }
 
-        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync<TValue>(TableRecordSingleton<TValue> table, CancellationTokenSource cancellationTokenSource = null)
+        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync<TValue>(TableRecordSingleton<TValue> table, CancellationToken cancellationToken = default(CancellationToken))
            where TValue : class, new()
         {
             var setRecordFunction = BuildSetRecordFunction(table);
-            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationTokenSource);
+            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationToken);
         }
 
         public Task<string> DeleteRecordRequestAsync<TKey, TValue>(TableRecord<TKey, TValue> table) where TKey : class, new() where TValue : class, new()
@@ -133,11 +133,11 @@ namespace Nethereum.Mud.Contracts.World
             return ContractHandler.SendRequestAsync(deleteRecordFunction);
         }
 
-        public Task<TransactionReceipt> DeleteRecordRequestAndWaitForReceiptAsync<TKey, TValue>(TableRecord<TKey, TValue> table, CancellationTokenSource cancellationTokenSource = null)
+        public Task<TransactionReceipt> DeleteRecordRequestAndWaitForReceiptAsync<TKey, TValue>(TableRecord<TKey, TValue> table, CancellationToken cancellationToken = default(CancellationToken))
             where TKey : class, new() where TValue : class, new()
         {
             var deleteRecordFunction = BuildDeleteRecordFunction(table);
-            return ContractHandler.SendRequestAndWaitForReceiptAsync(deleteRecordFunction, cancellationTokenSource);
+            return ContractHandler.SendRequestAndWaitForReceiptAsync(deleteRecordFunction, cancellationToken);
         }
 
         public static SetRecordFunction BuildSetRecordFunction<TKey, TValue>(TableRecord<TKey, TValue> table)
@@ -186,7 +186,7 @@ namespace Nethereum.Mud.Contracts.World
             return ContractHandler.SendRequestAsync(setRecordFunction);
         } 
 
-        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(string tableName, byte[] staticData, CancellationTokenSource cancellationTokenSource = null)
+        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(string tableName, byte[] staticData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setRecordFunction = new SetRecordFunction();
             setRecordFunction.TableId = ResourceEncoder.EncodeRootTable(tableName);
@@ -194,10 +194,10 @@ namespace Nethereum.Mud.Contracts.World
             setRecordFunction.KeyTuple = new List<byte[]>();
             setRecordFunction.EncodedLengths = new byte[] { };
             setRecordFunction.DynamicData = new byte[] { };
-            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationTokenSource);
+            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationToken);
         }
 
-        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(string tableName, List<byte[]> key, byte[] staticData, CancellationTokenSource cancellationTokenSource = null)
+        public Task<TransactionReceipt> SetRecordRequestAndWaitForReceiptAsync(string tableName, List<byte[]> key, byte[] staticData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setRecordFunction = new SetRecordFunction();
             setRecordFunction.TableId = ResourceEncoder.EncodeRootTable(tableName);
@@ -205,7 +205,7 @@ namespace Nethereum.Mud.Contracts.World
             setRecordFunction.KeyTuple = key;
             setRecordFunction.EncodedLengths = new byte[] { };
             setRecordFunction.DynamicData = new byte[] { };
-            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationTokenSource);
+            return ContractHandler.SendRequestAndWaitForReceiptAsync(setRecordFunction, cancellationToken);
         }
 
 

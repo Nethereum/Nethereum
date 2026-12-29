@@ -70,7 +70,7 @@ For quick prototyping when you have raw ABI and bytecode strings. Less safe — 
 var receipt = await web3.Eth.DeployContract.SendRequestAndWaitForReceiptAsync(
     abi, bytecode, account.Address,
     new Nethereum.Hex.HexTypes.HexBigInteger(3000000),
-    null, null, constructorArg1, constructorArg2);
+    null, CancellationToken.None, constructorArg1, constructorArg2);
 ```
 
 ## Multiple Constructor Parameters

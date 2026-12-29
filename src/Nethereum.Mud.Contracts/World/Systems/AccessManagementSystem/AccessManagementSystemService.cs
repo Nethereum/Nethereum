@@ -16,9 +16,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
 {
     public partial class AccessManagementSystemService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AccessManagementSystemDeployment accessManagementSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AccessManagementSystemDeployment accessManagementSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<AccessManagementSystemDeployment>().SendRequestAndWaitForReceiptAsync(accessManagementSystemDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<AccessManagementSystemDeployment>().SendRequestAndWaitForReceiptAsync(accessManagementSystemDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, AccessManagementSystemDeployment accessManagementSystemDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
             return web3.Eth.GetContractDeploymentHandler<AccessManagementSystemDeployment>().SendRequestAsync(accessManagementSystemDeployment);
         }
 
-        public static async Task<AccessManagementSystemService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AccessManagementSystemDeployment accessManagementSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<AccessManagementSystemService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AccessManagementSystemDeployment accessManagementSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, accessManagementSystemDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, accessManagementSystemDeployment, cancellationToken);
             return new AccessManagementSystemService(web3, receipt.ContractAddress);
         }
 
@@ -74,7 +74,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(grantAccessFunction);
         }
 
-        public Task<TransactionReceipt> GrantAccessRequestAndWaitForReceiptAsync(GrantAccessFunction grantAccessFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> GrantAccessRequestAndWaitForReceiptAsync(GrantAccessFunction grantAccessFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(grantAccessFunction, cancellationToken);
         }
@@ -88,7 +88,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(grantAccessFunction);
         }
 
-        public Task<TransactionReceipt> GrantAccessRequestAndWaitForReceiptAsync(byte[] resourceId, string grantee, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> GrantAccessRequestAndWaitForReceiptAsync(byte[] resourceId, string grantee, CancellationToken cancellationToken = default(CancellationToken))
         {
             var grantAccessFunction = new GrantAccessFunction();
                 grantAccessFunction.ResourceId = resourceId;
@@ -102,7 +102,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(renounceOwnershipFunction);
         }
 
-        public Task<TransactionReceipt> RenounceOwnershipRequestAndWaitForReceiptAsync(RenounceOwnershipFunction renounceOwnershipFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RenounceOwnershipRequestAndWaitForReceiptAsync(RenounceOwnershipFunction renounceOwnershipFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(renounceOwnershipFunction, cancellationToken);
         }
@@ -115,7 +115,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(renounceOwnershipFunction);
         }
 
-        public Task<TransactionReceipt> RenounceOwnershipRequestAndWaitForReceiptAsync(byte[] namespaceId, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RenounceOwnershipRequestAndWaitForReceiptAsync(byte[] namespaceId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var renounceOwnershipFunction = new RenounceOwnershipFunction();
                 renounceOwnershipFunction.NamespaceId = namespaceId;
@@ -128,7 +128,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(revokeAccessFunction);
         }
 
-        public Task<TransactionReceipt> RevokeAccessRequestAndWaitForReceiptAsync(RevokeAccessFunction revokeAccessFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RevokeAccessRequestAndWaitForReceiptAsync(RevokeAccessFunction revokeAccessFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeAccessFunction, cancellationToken);
         }
@@ -142,7 +142,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(revokeAccessFunction);
         }
 
-        public Task<TransactionReceipt> RevokeAccessRequestAndWaitForReceiptAsync(byte[] resourceId, string grantee, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RevokeAccessRequestAndWaitForReceiptAsync(byte[] resourceId, string grantee, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeAccessFunction = new RevokeAccessFunction();
                 revokeAccessFunction.ResourceId = resourceId;
@@ -170,7 +170,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(transferOwnershipFunction);
         }
 
-        public Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(TransferOwnershipFunction transferOwnershipFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(TransferOwnershipFunction transferOwnershipFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferOwnershipFunction, cancellationToken);
         }
@@ -184,7 +184,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.AccessManagementSystem
              return ContractHandler.SendRequestAsync(transferOwnershipFunction);
         }
 
-        public Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(byte[] namespaceId, string newOwner, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TransferOwnershipRequestAndWaitForReceiptAsync(byte[] namespaceId, string newOwner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferOwnershipFunction = new TransferOwnershipFunction();
                 transferOwnershipFunction.NamespaceId = namespaceId;
