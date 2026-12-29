@@ -23,9 +23,9 @@ namespace Nethereum.Generators.Service
                 _contractDeploymentCQSMessageModel.GetVariableName();
 
             var sendRequestReceipt = 
-            $@"{SpaceUtils.Two___Tabs}public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, {messageType} {messageVariableName}, CancellationTokenSource cancellationTokenSource = null)
+            $@"{SpaceUtils.Two___Tabs}public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, {messageType} {messageVariableName}, CancellationToken cancellationToken = default(CancellationToken))
 {SpaceUtils.Two___Tabs}{{
-{SpaceUtils.Three____Tabs}return web3.Eth.GetContractDeploymentHandler<{messageType}>().SendRequestAndWaitForReceiptAsync({messageVariableName}, cancellationTokenSource);
+{SpaceUtils.Three____Tabs}return web3.Eth.GetContractDeploymentHandler<{messageType}>().SendRequestAndWaitForReceiptAsync({messageVariableName}, cancellationToken);
 {SpaceUtils.Two___Tabs}}}";
 
             var sendRequest =
@@ -35,9 +35,9 @@ namespace Nethereum.Generators.Service
 {SpaceUtils.Two___Tabs}}}";
 
             var sendRequestContract =
-                $@"{SpaceUtils.Two___Tabs}public static async Task<{_serviceModel.GetTypeName()}> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, {messageType} {messageVariableName}, CancellationTokenSource cancellationTokenSource = null)
+                $@"{SpaceUtils.Two___Tabs}public static async Task<{_serviceModel.GetTypeName()}> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, {messageType} {messageVariableName}, CancellationToken cancellationToken = default(CancellationToken))
 {SpaceUtils.Two___Tabs}{{
-{SpaceUtils.Three____Tabs}var receipt = await DeployContractAndWaitForReceiptAsync(web3, {messageVariableName}, cancellationTokenSource);
+{SpaceUtils.Three____Tabs}var receipt = await DeployContractAndWaitForReceiptAsync(web3, {messageVariableName}, cancellationToken);
 {SpaceUtils.Three____Tabs}return new {_serviceModel.GetTypeName()}(web3, receipt.ContractAddress);
 {SpaceUtils.Two___Tabs}}}";
 

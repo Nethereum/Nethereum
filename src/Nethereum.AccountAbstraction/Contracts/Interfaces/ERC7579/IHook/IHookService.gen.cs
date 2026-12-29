@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
 {
     public partial class IHookService: IHookServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IHookDeployment iHookDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IHookDeployment iHookDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IHookDeployment>().SendRequestAndWaitForReceiptAsync(iHookDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IHookDeployment>().SendRequestAndWaitForReceiptAsync(iHookDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IHookDeployment iHookDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
             return web3.Eth.GetContractDeploymentHandler<IHookDeployment>().SendRequestAsync(iHookDeployment);
         }
 
-        public static async Task<IHookService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IHookDeployment iHookDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IHookService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IHookDeployment iHookDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iHookDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iHookDeployment, cancellationToken);
             return new IHookService(web3, receipt.ContractAddress);
         }
 
@@ -80,7 +80,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -93,7 +93,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -106,7 +106,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -119,7 +119,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.Data = data;
@@ -132,7 +132,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(postCheckFunction, cancellationToken);
         }
@@ -145,7 +145,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var postCheckFunction = new PostCheckFunction();
                 postCheckFunction.HookData = hookData;
@@ -158,7 +158,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(preCheckFunction, cancellationToken);
         }
@@ -173,7 +173,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ERC7579.IHook
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var preCheckFunction = new PreCheckFunction();
                 preCheckFunction.MsgSender = msgSender;

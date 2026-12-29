@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCounter
 {
     public partial class TestCounterService: TestCounterServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestCounterDeployment testCounterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestCounterDeployment testCounterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<TestCounterDeployment>().SendRequestAndWaitForReceiptAsync(testCounterDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<TestCounterDeployment>().SendRequestAndWaitForReceiptAsync(testCounterDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, TestCounterDeployment testCounterDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCounter
             return web3.Eth.GetContractDeploymentHandler<TestCounterDeployment>().SendRequestAsync(testCounterDeployment);
         }
 
-        public static async Task<TestCounterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestCounterDeployment testCounterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<TestCounterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestCounterDeployment testCounterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testCounterDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testCounterDeployment, cancellationToken);
             return new TestCounterService(web3, receipt.ContractAddress);
         }
 
@@ -56,12 +56,12 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCounter
              return ContractHandler.SendRequestAsync<CountFunction>();
         }
 
-        public virtual Task<TransactionReceipt> CountRequestAndWaitForReceiptAsync(CountFunction countFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CountRequestAndWaitForReceiptAsync(CountFunction countFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(countFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> CountRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CountRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<CountFunction>(null, cancellationToken);
         }
@@ -87,7 +87,7 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCounter
              return ContractHandler.SendRequestAsync(gasWasterFunction);
         }
 
-        public virtual Task<TransactionReceipt> GasWasterRequestAndWaitForReceiptAsync(GasWasterFunction gasWasterFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> GasWasterRequestAndWaitForReceiptAsync(GasWasterFunction gasWasterFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(gasWasterFunction, cancellationToken);
         }
@@ -101,7 +101,7 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCounter
              return ContractHandler.SendRequestAsync(gasWasterFunction);
         }
 
-        public virtual Task<TransactionReceipt> GasWasterRequestAndWaitForReceiptAsync(BigInteger repeat, string returnValue2, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> GasWasterRequestAndWaitForReceiptAsync(BigInteger repeat, string returnValue2, CancellationToken cancellationToken = default(CancellationToken))
         {
             var gasWasterFunction = new GasWasterFunction();
                 gasWasterFunction.Repeat = repeat;
@@ -120,12 +120,12 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestCounter
              return ContractHandler.SendRequestAsync<JustemitFunction>();
         }
 
-        public virtual Task<TransactionReceipt> JustemitRequestAndWaitForReceiptAsync(JustemitFunction justemitFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> JustemitRequestAndWaitForReceiptAsync(JustemitFunction justemitFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(justemitFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> JustemitRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> JustemitRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<JustemitFunction>(null, cancellationToken);
         }

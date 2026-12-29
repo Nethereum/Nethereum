@@ -12,6 +12,7 @@ namespace Nethereum.Generators.Tests.CSharp
         {
             var contractABI = new ContractABI
             {
+                Errors = System.Array.Empty<ErrorABI>(),
                 Constructor = new ConstructorABI
                 {
                     InputParameters = new[] {new ParameterABI("byte32", "owner")}

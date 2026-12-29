@@ -75,7 +75,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(approveFunction);
         }
 
-        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(approveFunction, cancellationToken);
         }
@@ -91,7 +91,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(approveFunction);
         }
 
-        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string token, string spender, BigInteger amount, ulong expiration, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string token, string spender, BigInteger amount, ulong expiration, CancellationToken cancellationToken = default(CancellationToken))
         {
             var approveFunction = new ApproveFunction();
                 approveFunction.Token = token;
@@ -120,7 +120,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(invalidateNoncesFunction);
         }
 
-        public virtual Task<TransactionReceipt> InvalidateNoncesRequestAndWaitForReceiptAsync(InvalidateNoncesFunction invalidateNoncesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InvalidateNoncesRequestAndWaitForReceiptAsync(InvalidateNoncesFunction invalidateNoncesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(invalidateNoncesFunction, cancellationToken);
         }
@@ -135,7 +135,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(invalidateNoncesFunction);
         }
 
-        public virtual Task<TransactionReceipt> InvalidateNoncesRequestAndWaitForReceiptAsync(string token, string spender, ulong newNonce, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InvalidateNoncesRequestAndWaitForReceiptAsync(string token, string spender, ulong newNonce, CancellationToken cancellationToken = default(CancellationToken))
         {
             var invalidateNoncesFunction = new InvalidateNoncesFunction();
                 invalidateNoncesFunction.Token = token;
@@ -150,7 +150,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(invalidateUnorderedNoncesFunction);
         }
 
-        public virtual Task<TransactionReceipt> InvalidateUnorderedNoncesRequestAndWaitForReceiptAsync(InvalidateUnorderedNoncesFunction invalidateUnorderedNoncesFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InvalidateUnorderedNoncesRequestAndWaitForReceiptAsync(InvalidateUnorderedNoncesFunction invalidateUnorderedNoncesFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(invalidateUnorderedNoncesFunction, cancellationToken);
         }
@@ -164,7 +164,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(invalidateUnorderedNoncesFunction);
         }
 
-        public virtual Task<TransactionReceipt> InvalidateUnorderedNoncesRequestAndWaitForReceiptAsync(BigInteger wordPos, BigInteger mask, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> InvalidateUnorderedNoncesRequestAndWaitForReceiptAsync(BigInteger wordPos, BigInteger mask, CancellationToken cancellationToken = default(CancellationToken))
         {
             var invalidateUnorderedNoncesFunction = new InvalidateUnorderedNoncesFunction();
                 invalidateUnorderedNoncesFunction.WordPos = wordPos;
@@ -178,7 +178,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(lockdownFunction);
         }
 
-        public virtual Task<TransactionReceipt> LockdownRequestAndWaitForReceiptAsync(LockdownFunction lockdownFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> LockdownRequestAndWaitForReceiptAsync(LockdownFunction lockdownFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(lockdownFunction, cancellationToken);
         }
@@ -191,7 +191,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(lockdownFunction);
         }
 
-        public virtual Task<TransactionReceipt> LockdownRequestAndWaitForReceiptAsync(List<TokenSpenderPair> approvals, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> LockdownRequestAndWaitForReceiptAsync(List<TokenSpenderPair> approvals, CancellationToken cancellationToken = default(CancellationToken))
         {
             var lockdownFunction = new LockdownFunction();
                 lockdownFunction.Approvals = approvals;
@@ -218,7 +218,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(PermitFunction permitFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(PermitFunction permitFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitFunction, cancellationToken);
         }
@@ -233,7 +233,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string owner, PermitBatch permitBatch, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string owner, PermitBatch permitBatch, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitFunction = new PermitFunction();
                 permitFunction.Owner = owner;
@@ -248,7 +248,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permit1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(Permit1Function permit1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(Permit1Function permit1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permit1Function, cancellationToken);
         }
@@ -263,7 +263,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permit1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string owner, PermitSingle permitSingle, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitRequestAndWaitForReceiptAsync(string owner, PermitSingle permitSingle, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permit1Function = new Permit1Function();
                 permit1Function.Owner = owner;
@@ -278,7 +278,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitTransferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitTransferFromFunction permitTransferFromFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitTransferFromFunction permitTransferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitTransferFromFunction, cancellationToken);
         }
@@ -294,7 +294,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitTransferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitTransferFrom permit, SignatureTransferDetails transferDetails, string owner, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitTransferFrom permit, SignatureTransferDetails transferDetails, string owner, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitTransferFromFunction = new PermitTransferFromFunction();
                 permitTransferFromFunction.Permit = permit;
@@ -310,7 +310,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitTransferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitTransferFrom1Function permitTransferFrom1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitTransferFrom1Function permitTransferFrom1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitTransferFrom1Function, cancellationToken);
         }
@@ -326,7 +326,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitTransferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitBatchTransferFrom permit, List<SignatureTransferDetails> transferDetails, string owner, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitTransferFromRequestAndWaitForReceiptAsync(PermitBatchTransferFrom permit, List<SignatureTransferDetails> transferDetails, string owner, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitTransferFrom1Function = new PermitTransferFrom1Function();
                 permitTransferFrom1Function.Permit = permit;
@@ -342,7 +342,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitWitnessTransferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitWitnessTransferFromFunction permitWitnessTransferFromFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitWitnessTransferFromFunction permitWitnessTransferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitWitnessTransferFromFunction, cancellationToken);
         }
@@ -360,7 +360,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitWitnessTransferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitTransferFrom permit, SignatureTransferDetails transferDetails, string owner, byte[] witness, string witnessTypeString, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitTransferFrom permit, SignatureTransferDetails transferDetails, string owner, byte[] witness, string witnessTypeString, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitWitnessTransferFromFunction = new PermitWitnessTransferFromFunction();
                 permitWitnessTransferFromFunction.Permit = permit;
@@ -378,7 +378,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitWitnessTransferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitWitnessTransferFrom1Function permitWitnessTransferFrom1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitWitnessTransferFrom1Function permitWitnessTransferFrom1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(permitWitnessTransferFrom1Function, cancellationToken);
         }
@@ -396,7 +396,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(permitWitnessTransferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitBatchTransferFrom permit, List<SignatureTransferDetails> transferDetails, string owner, byte[] witness, string witnessTypeString, byte[] signature, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PermitWitnessTransferFromRequestAndWaitForReceiptAsync(PermitBatchTransferFrom permit, List<SignatureTransferDetails> transferDetails, string owner, byte[] witness, string witnessTypeString, byte[] signature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var permitWitnessTransferFrom1Function = new PermitWitnessTransferFrom1Function();
                 permitWitnessTransferFrom1Function.Permit = permit;
@@ -414,7 +414,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(transferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferFromFunction, cancellationToken);
         }
@@ -427,7 +427,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(transferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(List<AllowanceTransferDetails> transferDetails, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(List<AllowanceTransferDetails> transferDetails, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferFromFunction = new TransferFromFunction();
                 transferFromFunction.TransferDetails = transferDetails;
@@ -440,7 +440,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(transferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFrom1Function transferFrom1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFrom1Function transferFrom1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferFrom1Function, cancellationToken);
         }
@@ -456,7 +456,7 @@ namespace Nethereum.Contracts.Standards.Permit2
              return ContractHandler.SendRequestAsync(transferFrom1Function);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger amount, string token, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger amount, string token, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferFrom1Function = new TransferFrom1Function();
                 transferFrom1Function.From = from;

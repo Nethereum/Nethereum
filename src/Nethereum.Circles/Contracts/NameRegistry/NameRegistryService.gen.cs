@@ -16,9 +16,9 @@ namespace Nethereum.Circles.Contracts.NameRegistry
 {
     public partial class NameRegistryService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, NameRegistryDeployment nameRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, NameRegistryDeployment nameRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<NameRegistryDeployment>().SendRequestAndWaitForReceiptAsync(nameRegistryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<NameRegistryDeployment>().SendRequestAndWaitForReceiptAsync(nameRegistryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, NameRegistryDeployment nameRegistryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Circles.Contracts.NameRegistry
             return web3.Eth.GetContractDeploymentHandler<NameRegistryDeployment>().SendRequestAsync(nameRegistryDeployment);
         }
 
-        public static async Task<NameRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, NameRegistryDeployment nameRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<NameRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, NameRegistryDeployment nameRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, nameRegistryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, nameRegistryDeployment, cancellationToken);
             return new NameRegistryService(web3, receipt.ContractAddress);
         }
 
@@ -198,7 +198,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(registerCustomNameFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(RegisterCustomNameFunction registerCustomNameFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(RegisterCustomNameFunction registerCustomNameFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerCustomNameFunction, cancellationToken);
         }
@@ -212,7 +212,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(registerCustomNameFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(string avatar, string name, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomNameRequestAndWaitForReceiptAsync(string avatar, string name, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerCustomNameFunction = new RegisterCustomNameFunction();
                 registerCustomNameFunction.Avatar = avatar;
@@ -226,7 +226,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(registerCustomSymbolFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(RegisterCustomSymbolFunction registerCustomSymbolFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(RegisterCustomSymbolFunction registerCustomSymbolFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerCustomSymbolFunction, cancellationToken);
         }
@@ -240,7 +240,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(registerCustomSymbolFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(string avatar, string symbol, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomSymbolRequestAndWaitForReceiptAsync(string avatar, string symbol, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerCustomSymbolFunction = new RegisterCustomSymbolFunction();
                 registerCustomSymbolFunction.Avatar = avatar;
@@ -259,12 +259,12 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync<RegisterShortNameFunction>();
         }
 
-        public Task<TransactionReceipt> RegisterShortNameRequestAndWaitForReceiptAsync(RegisterShortNameFunction registerShortNameFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterShortNameRequestAndWaitForReceiptAsync(RegisterShortNameFunction registerShortNameFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerShortNameFunction, cancellationToken);
         }
 
-        public Task<TransactionReceipt> RegisterShortNameRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterShortNameRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<RegisterShortNameFunction>(null, cancellationToken);
         }
@@ -274,7 +274,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(registerShortNameWithNonceFunction);
         }
 
-        public Task<TransactionReceipt> RegisterShortNameWithNonceRequestAndWaitForReceiptAsync(RegisterShortNameWithNonceFunction registerShortNameWithNonceFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterShortNameWithNonceRequestAndWaitForReceiptAsync(RegisterShortNameWithNonceFunction registerShortNameWithNonceFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerShortNameWithNonceFunction, cancellationToken);
         }
@@ -287,7 +287,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(registerShortNameWithNonceFunction);
         }
 
-        public Task<TransactionReceipt> RegisterShortNameWithNonceRequestAndWaitForReceiptAsync(BigInteger nonce, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterShortNameWithNonceRequestAndWaitForReceiptAsync(BigInteger nonce, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerShortNameWithNonceFunction = new RegisterShortNameWithNonceFunction();
                 registerShortNameWithNonceFunction.Nonce = nonce;
@@ -313,7 +313,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(setMetadataDigestFunction);
         }
 
-        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(SetMetadataDigestFunction setMetadataDigestFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(SetMetadataDigestFunction setMetadataDigestFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setMetadataDigestFunction, cancellationToken);
         }
@@ -327,7 +327,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(setMetadataDigestFunction);
         }
 
-        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(string avatar, byte[] metadataDigest, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetMetadataDigestRequestAndWaitForReceiptAsync(string avatar, byte[] metadataDigest, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setMetadataDigestFunction = new SetMetadataDigestFunction();
                 setMetadataDigestFunction.Avatar = avatar;
@@ -383,7 +383,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(updateMetadataDigestFunction);
         }
 
-        public Task<TransactionReceipt> UpdateMetadataDigestRequestAndWaitForReceiptAsync(UpdateMetadataDigestFunction updateMetadataDigestFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UpdateMetadataDigestRequestAndWaitForReceiptAsync(UpdateMetadataDigestFunction updateMetadataDigestFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(updateMetadataDigestFunction, cancellationToken);
         }
@@ -396,7 +396,7 @@ namespace Nethereum.Circles.Contracts.NameRegistry
              return ContractHandler.SendRequestAsync(updateMetadataDigestFunction);
         }
 
-        public Task<TransactionReceipt> UpdateMetadataDigestRequestAndWaitForReceiptAsync(byte[] metadataDigest, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UpdateMetadataDigestRequestAndWaitForReceiptAsync(byte[] metadataDigest, CancellationToken cancellationToken = default(CancellationToken))
         {
             var updateMetadataDigestFunction = new UpdateMetadataDigestFunction();
                 updateMetadataDigestFunction.MetadataDigest = metadataDigest;

@@ -11,9 +11,9 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
 {
     public partial class UniswapV3FactoryService: UniswapV3FactoryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UniswapV3FactoryDeployment uniswapV3FactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UniswapV3FactoryDeployment uniswapV3FactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<UniswapV3FactoryDeployment>().SendRequestAndWaitForReceiptAsync(uniswapV3FactoryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<UniswapV3FactoryDeployment>().SendRequestAndWaitForReceiptAsync(uniswapV3FactoryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, UniswapV3FactoryDeployment uniswapV3FactoryDeployment)
@@ -21,9 +21,9 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
             return web3.Eth.GetContractDeploymentHandler<UniswapV3FactoryDeployment>().SendRequestAsync(uniswapV3FactoryDeployment);
         }
 
-        public static async Task<UniswapV3FactoryService> DeployContractAndGetServiceAsync(IWeb3 web3, UniswapV3FactoryDeployment uniswapV3FactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<UniswapV3FactoryService> DeployContractAndGetServiceAsync(IWeb3 web3, UniswapV3FactoryDeployment uniswapV3FactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, uniswapV3FactoryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, uniswapV3FactoryDeployment, cancellationToken);
             return new UniswapV3FactoryService(web3, receipt.ContractAddress);
         }
 
@@ -46,7 +46,7 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
              return ContractHandler.SendRequestAsync(createPoolFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreatePoolRequestAndWaitForReceiptAsync(CreatePoolFunction createPoolFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreatePoolRequestAndWaitForReceiptAsync(CreatePoolFunction createPoolFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(createPoolFunction, cancellationToken);
         }
@@ -61,7 +61,7 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
              return ContractHandler.SendRequestAsync(createPoolFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreatePoolRequestAndWaitForReceiptAsync(string tokenA, string tokenB, uint fee, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreatePoolRequestAndWaitForReceiptAsync(string tokenA, string tokenB, uint fee, CancellationToken cancellationToken = default(CancellationToken))
         {
             var createPoolFunction = new CreatePoolFunction();
                 createPoolFunction.TokenA = tokenA;
@@ -76,7 +76,7 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
              return ContractHandler.SendRequestAsync(enableFeeAmountFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableFeeAmountRequestAndWaitForReceiptAsync(EnableFeeAmountFunction enableFeeAmountFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableFeeAmountRequestAndWaitForReceiptAsync(EnableFeeAmountFunction enableFeeAmountFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(enableFeeAmountFunction, cancellationToken);
         }
@@ -90,7 +90,7 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
              return ContractHandler.SendRequestAsync(enableFeeAmountFunction);
         }
 
-        public virtual Task<TransactionReceipt> EnableFeeAmountRequestAndWaitForReceiptAsync(uint fee, int tickSpacing, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> EnableFeeAmountRequestAndWaitForReceiptAsync(uint fee, int tickSpacing, CancellationToken cancellationToken = default(CancellationToken))
         {
             var enableFeeAmountFunction = new EnableFeeAmountFunction();
                 enableFeeAmountFunction.Fee = fee;
@@ -155,7 +155,7 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
              return ContractHandler.SendRequestAsync(setOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetOwnerRequestAndWaitForReceiptAsync(SetOwnerFunction setOwnerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetOwnerRequestAndWaitForReceiptAsync(SetOwnerFunction setOwnerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setOwnerFunction, cancellationToken);
         }
@@ -168,7 +168,7 @@ namespace Nethereum.Uniswap.V3.UniswapV3Factory
              return ContractHandler.SendRequestAsync(setOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetOwnerRequestAndWaitForReceiptAsync(string owner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetOwnerRequestAndWaitForReceiptAsync(string owner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setOwnerFunction = new SetOwnerFunction();
                 setOwnerFunction.Owner = owner;

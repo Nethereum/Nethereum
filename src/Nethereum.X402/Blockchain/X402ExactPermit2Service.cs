@@ -510,7 +510,7 @@ public class X402ExactPermit2Service : IX402PaymentProcessor
         try
         {
             receipt = await _sender.SendAndWaitForReceiptAsync(
-                web3, proxyHandler, settle, receiptBound);
+                web3, proxyHandler, settle, receiptBound.Duration, receiptBound.Start, receiptBound.Token);
         }
         catch (Exception ex) when (ex is not X402SettlementPendingException
                                    and not X402SettlementGasExceededException

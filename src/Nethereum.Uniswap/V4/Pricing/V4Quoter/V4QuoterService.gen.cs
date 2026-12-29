@@ -11,9 +11,9 @@ namespace Nethereum.Uniswap.V4.V4Quoter
 {
     public partial class V4QuoterService: V4QuoterServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, V4QuoterDeployment v4QuoterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, V4QuoterDeployment v4QuoterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<V4QuoterDeployment>().SendRequestAndWaitForReceiptAsync(v4QuoterDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<V4QuoterDeployment>().SendRequestAndWaitForReceiptAsync(v4QuoterDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, V4QuoterDeployment v4QuoterDeployment)
@@ -21,9 +21,9 @@ namespace Nethereum.Uniswap.V4.V4Quoter
             return web3.Eth.GetContractDeploymentHandler<V4QuoterDeployment>().SendRequestAsync(v4QuoterDeployment);
         }
 
-        public static async Task<V4QuoterService> DeployContractAndGetServiceAsync(IWeb3 web3, V4QuoterDeployment v4QuoterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<V4QuoterService> DeployContractAndGetServiceAsync(IWeb3 web3, V4QuoterDeployment v4QuoterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, v4QuoterDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, v4QuoterDeployment, cancellationToken);
             return new V4QuoterService(web3, receipt.ContractAddress);
         }
 
@@ -98,7 +98,7 @@ namespace Nethereum.Uniswap.V4.V4Quoter
              return ContractHandler.SendRequestAsync(unlockCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(UnlockCallbackFunction unlockCallbackFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(UnlockCallbackFunction unlockCallbackFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unlockCallbackFunction, cancellationToken);
         }
@@ -111,7 +111,7 @@ namespace Nethereum.Uniswap.V4.V4Quoter
              return ContractHandler.SendRequestAsync(unlockCallbackFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnlockCallbackRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unlockCallbackFunction = new UnlockCallbackFunction();
                 unlockCallbackFunction.Data = data;

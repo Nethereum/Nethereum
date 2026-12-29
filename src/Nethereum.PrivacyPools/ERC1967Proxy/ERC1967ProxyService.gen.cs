@@ -16,9 +16,9 @@ namespace Nethereum.PrivacyPools.ERC1967Proxy
 {
     public partial class ERC1967ProxyService: ERC1967ProxyServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ERC1967ProxyDeployment eRC1967ProxyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ERC1967ProxyDeployment eRC1967ProxyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ERC1967ProxyDeployment>().SendRequestAndWaitForReceiptAsync(eRC1967ProxyDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ERC1967ProxyDeployment>().SendRequestAndWaitForReceiptAsync(eRC1967ProxyDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ERC1967ProxyDeployment eRC1967ProxyDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.PrivacyPools.ERC1967Proxy
             return web3.Eth.GetContractDeploymentHandler<ERC1967ProxyDeployment>().SendRequestAsync(eRC1967ProxyDeployment);
         }
 
-        public static async Task<ERC1967ProxyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ERC1967ProxyDeployment eRC1967ProxyDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ERC1967ProxyService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ERC1967ProxyDeployment eRC1967ProxyDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eRC1967ProxyDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, eRC1967ProxyDeployment, cancellationToken);
             return new ERC1967ProxyService(web3, receipt.ContractAddress);
         }
 

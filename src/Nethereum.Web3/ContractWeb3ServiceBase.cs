@@ -18,40 +18,12 @@ namespace Nethereum.Web3
 {
         public abstract partial class ContractWeb3ServiceBase : ContractServiceBase, IContractWeb3Service, IContractHandlerService
         {
-            public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync<TDeploymentMessage>(Nethereum.Web3.IWeb3 web3, TDeploymentMessage deploymentMessage = null, CancellationTokenSource cancellationTokenSource = null)
-            where TDeploymentMessage : Nethereum.Contracts.ContractDeploymentMessage, new()
-            {
-                if(deploymentMessage == null)
-                {
-                    deploymentMessage = new TDeploymentMessage();
-                }
-                return web3.Eth.GetContractDeploymentHandler<TDeploymentMessage>().SendRequestAndWaitForReceiptAsync(deploymentMessage, cancellationTokenSource);
-            }
-
-            public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync<TDeploymentMessage>(Nethereum.Web3.IWeb3 web3, TDeploymentMessage deploymentMessage = null, CancellationToken cancellationToken = default)
+            // Keep positional token calls unambiguous; the overload below supplies the optional arguments.
+            public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync<TDeploymentMessage>(Nethereum.Web3.IWeb3 web3, TDeploymentMessage deploymentMessage, CancellationToken cancellationToken)
                where TDeploymentMessage : Nethereum.Contracts.ContractDeploymentMessage, new()
             {
-                if (deploymentMessage == null)
-                {
-                    deploymentMessage = new TDeploymentMessage();
-                }
-                return web3.Eth.GetContractDeploymentHandler<TDeploymentMessage>().SendRequestAndWaitForReceiptAsync(deploymentMessage, cancellationToken);
+                return DeployContractAndWaitForReceiptAsync(web3, deploymentMessage, null, cancellationToken);
             }
-
-         public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync<TDeploymentMessage>(Nethereum.Web3.IWeb3 web3, TDeploymentMessage deploymentMessage = null, IEnumerable<ByteCodeLibrary> byteCodeLibraries = null, CancellationTokenSource cancellationTokenSource = null)
-               where TDeploymentMessage : Nethereum.Contracts.ContractDeploymentMessage, new()
-                {
-                    if (deploymentMessage == null)
-                    {
-                        deploymentMessage = new TDeploymentMessage();
-                    }
-
-                    if(byteCodeLibraries != null)
-                    {
-                        deploymentMessage.LinkLibraries(byteCodeLibraries.ToArray());
-                    }
-                    return web3.Eth.GetContractDeploymentHandler<TDeploymentMessage>().SendRequestAndWaitForReceiptAsync(deploymentMessage, cancellationTokenSource);
-                }
 
             public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync<TDeploymentMessage>(Nethereum.Web3.IWeb3 web3, TDeploymentMessage deploymentMessage = null, IEnumerable<ByteCodeLibrary> byteCodeLibraries = null, CancellationToken cancellationToken = default)
                   where TDeploymentMessage : Nethereum.Contracts.ContractDeploymentMessage, new()

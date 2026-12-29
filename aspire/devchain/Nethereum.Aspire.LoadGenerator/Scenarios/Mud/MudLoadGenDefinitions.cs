@@ -100,7 +100,7 @@ public partial class MudLoadGenIncrementSystemService : ContractWeb3ServiceBase
         return ContractHandler.SendRequestAsync<LoadGenIncrementFunction>();
     }
 
-    public Task<TransactionReceipt> IncrementRequestAndWaitForReceiptAsync(CancellationTokenSource? cancellationToken = null)
+    public Task<TransactionReceipt> IncrementRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
     {
         return ContractHandler.SendRequestAndWaitForReceiptAsync<LoadGenIncrementFunction>(null, cancellationToken);
     }

@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Threading;
 using System.Threading.Tasks;
 using Nethereum.Hex.HexTypes;
 using Nethereum.XUnitEthereumClients;
@@ -34,7 +35,7 @@ namespace Nethereum.Contracts.IntegrationTests.SmartContracts
 
             var totalSupply = BigInteger.Parse("1000000000000000000");
             var receipt = await web3.Eth.DeployContract.SendRequestAndWaitForReceiptAsync(
-                ABI, BYTECODE, senderAddress, new HexBigInteger(900000), null, totalSupply);
+                ABI, BYTECODE, senderAddress, new HexBigInteger(900000), default(CancellationToken), totalSupply);
 
             var contract = web3.Eth.GetContract(ABI, receipt.ContractAddress);
 
@@ -48,7 +49,7 @@ namespace Nethereum.Contracts.IntegrationTests.SmartContracts
 
             var gas = await transferFunction.EstimateGasAsync(senderAddress, null, null, newAddress, amountToSend);
             var transferReceipt = await transferFunction.SendTransactionAndWaitForReceiptAsync(
-                senderAddress, gas, null, null, newAddress, amountToSend);
+                senderAddress, gas, null, default(CancellationToken), newAddress, amountToSend);
 
             Assert.NotNull(transferReceipt.TransactionHash);
 

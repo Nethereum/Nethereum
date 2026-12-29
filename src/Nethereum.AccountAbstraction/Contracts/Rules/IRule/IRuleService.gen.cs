@@ -16,9 +16,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.IRule
 {
     public partial class IRuleService: IRuleServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IRuleDeployment iRuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, IRuleDeployment iRuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IRuleDeployment>().SendRequestAndWaitForReceiptAsync(iRuleDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IRuleDeployment>().SendRequestAndWaitForReceiptAsync(iRuleDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, IRuleDeployment iRuleDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Rules.IRule
             return web3.Eth.GetContractDeploymentHandler<IRuleDeployment>().SendRequestAsync(iRuleDeployment);
         }
 
-        public static async Task<IRuleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IRuleDeployment iRuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IRuleService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, IRuleDeployment iRuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iRuleDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iRuleDeployment, cancellationToken);
             return new IRuleService(web3, receipt.ContractAddress);
         }
 

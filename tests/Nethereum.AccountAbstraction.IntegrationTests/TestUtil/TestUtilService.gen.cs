@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestUtil
 {
     public partial class TestUtilService: TestUtilServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestUtilDeployment testUtilDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, TestUtilDeployment testUtilDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<TestUtilDeployment>().SendRequestAndWaitForReceiptAsync(testUtilDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<TestUtilDeployment>().SendRequestAndWaitForReceiptAsync(testUtilDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, TestUtilDeployment testUtilDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.IntegrationTests.TestUtil
             return web3.Eth.GetContractDeploymentHandler<TestUtilDeployment>().SendRequestAsync(testUtilDeployment);
         }
 
-        public static async Task<TestUtilService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestUtilDeployment testUtilDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<TestUtilService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, TestUtilDeployment testUtilDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testUtilDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, testUtilDeployment, cancellationToken);
             return new TestUtilService(web3, receipt.ContractAddress);
         }
 

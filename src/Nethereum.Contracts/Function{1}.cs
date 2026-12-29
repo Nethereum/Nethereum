@@ -211,7 +211,7 @@ namespace Nethereum.Contracts
 
 
         public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput, string from,
-            CancellationToken receiptRequestCancellationToken)
+            CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             return base.SendTransactionAndWaitForReceiptAsync(CreateTransactionInput(functionInput, from),
                 receiptRequestCancellationToken);
@@ -219,7 +219,7 @@ namespace Nethereum.Contracts
 
         public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput, string from,
             HexBigInteger gas,
-            HexBigInteger value, CancellationToken receiptRequestCancellationToken)
+            HexBigInteger value, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             return base.SendTransactionAndWaitForReceiptAsync(CreateTransactionInput(functionInput, from, gas, value),
                 receiptRequestCancellationToken);
@@ -227,49 +227,18 @@ namespace Nethereum.Contracts
 
         public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput, string from,
             HexBigInteger gas, HexBigInteger gasPrice,
-            HexBigInteger value, CancellationToken receiptRequestCancellationToken)
+            HexBigInteger value, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             return base.SendTransactionAndWaitForReceiptAsync(
                 CreateTransactionInput(functionInput, from, gas, gasPrice, value), receiptRequestCancellationToken);
         }
 
         public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput,
-            TransactionInput input, CancellationToken receiptRequestCancellationToken)
+            TransactionInput input, CancellationToken receiptRequestCancellationToken = default(CancellationToken))
         {
             var encodedInput = GetData(functionInput);
             input.Data = encodedInput;
             return base.SendTransactionAndWaitForReceiptAsync(input, receiptRequestCancellationToken);
-        }
-
-        public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput, string from,
-           CancellationTokenSource receiptRequestCancellationTokenSource = null)
-        {
-            return base.SendTransactionAndWaitForReceiptAsync(CreateTransactionInput(functionInput, from),
-                receiptRequestCancellationTokenSource);
-        }
-
-        public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput, string from,
-            HexBigInteger gas,
-            HexBigInteger value, CancellationTokenSource receiptRequestCancellationTokenSource = null)
-        {
-            return base.SendTransactionAndWaitForReceiptAsync(CreateTransactionInput(functionInput, from, gas, value),
-                receiptRequestCancellationTokenSource);
-        }
-
-        public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput, string from,
-            HexBigInteger gas, HexBigInteger gasPrice,
-            HexBigInteger value, CancellationTokenSource receiptRequestCancellationTokenSource = null)
-        {
-            return base.SendTransactionAndWaitForReceiptAsync(
-                CreateTransactionInput(functionInput, from, gas, gasPrice, value), receiptRequestCancellationTokenSource);
-        }
-
-        public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(TFunctionInput functionInput,
-            TransactionInput input, CancellationTokenSource receiptRequestCancellationTokenSource = null)
-        {
-            var encodedInput = GetData(functionInput);
-            input.Data = encodedInput;
-            return base.SendTransactionAndWaitForReceiptAsync(input, receiptRequestCancellationTokenSource);
         }
 #endif
     }

@@ -33,27 +33,14 @@ namespace Nethereum.Contracts.ContractHandlers
         }
 
         public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(
-            string contractAddress, TContractMessage functionMessage = null, CancellationTokenSource tokenSource = null)
-        {
-            return _receiptPollHandler.SendTransactionAsync(contractAddress, functionMessage, tokenSource);
-        }
-
-        public Task<TransactionReceipt> SendTransactionAndWaitForReceiptAsync(
-            string contractAddress, TContractMessage functionMessage, CancellationToken cancellationToken)
+            string contractAddress, TContractMessage functionMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             return _receiptPollHandler.SendTransactionAsync(contractAddress, functionMessage, cancellationToken);
         }
 
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractAddress, TContractMessage functionMessage, CancellationToken cancellationToken)
+        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(string contractAddress, TContractMessage functionMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             return SendTransactionAndWaitForReceiptAsync(contractAddress, functionMessage, cancellationToken);
-        }
-
-        [Obsolete("Use " + nameof(SendTransactionAndWaitForReceiptAsync) + " instead")]
-        public Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync(
-            string contractAddress, TContractMessage functionMessage = null, CancellationTokenSource tokenSource = null)
-        {
-            return SendTransactionAndWaitForReceiptAsync(contractAddress, functionMessage, tokenSource);
         }
 
         public Task<string> SendTransactionAsync(string contractAddress, TContractMessage functionMessage = null)

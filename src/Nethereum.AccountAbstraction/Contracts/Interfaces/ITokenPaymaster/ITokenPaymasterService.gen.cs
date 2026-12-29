@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
 {
     public partial class ITokenPaymasterService: ITokenPaymasterServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ITokenPaymasterDeployment iTokenPaymasterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ITokenPaymasterDeployment iTokenPaymasterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ITokenPaymasterDeployment>().SendRequestAndWaitForReceiptAsync(iTokenPaymasterDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ITokenPaymasterDeployment>().SendRequestAndWaitForReceiptAsync(iTokenPaymasterDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ITokenPaymasterDeployment iTokenPaymasterDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
             return web3.Eth.GetContractDeploymentHandler<ITokenPaymasterDeployment>().SendRequestAsync(iTokenPaymasterDeployment);
         }
 
-        public static async Task<ITokenPaymasterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ITokenPaymasterDeployment iTokenPaymasterDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ITokenPaymasterService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ITokenPaymasterDeployment iTokenPaymasterDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iTokenPaymasterDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iTokenPaymasterDeployment, cancellationToken);
             return new ITokenPaymasterService(web3, receipt.ContractAddress);
         }
 
@@ -52,7 +52,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
              return ContractHandler.SendRequestAsync(postOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(PostOpFunction postOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(PostOpFunction postOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(postOpFunction, cancellationToken);
         }
@@ -68,7 +68,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
              return ContractHandler.SendRequestAsync(postOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(byte mode, byte[] context, BigInteger actualGasCost, BigInteger actualUserOpFeePerGas, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostOpRequestAndWaitForReceiptAsync(byte mode, byte[] context, BigInteger actualGasCost, BigInteger actualUserOpFeePerGas, CancellationToken cancellationToken = default(CancellationToken))
         {
             var postOpFunction = new PostOpFunction();
                 postOpFunction.Mode = mode;
@@ -106,7 +106,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
              return ContractHandler.SendRequestAsync(setPriceMarkupFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetPriceMarkupRequestAndWaitForReceiptAsync(SetPriceMarkupFunction setPriceMarkupFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetPriceMarkupRequestAndWaitForReceiptAsync(SetPriceMarkupFunction setPriceMarkupFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setPriceMarkupFunction, cancellationToken);
         }
@@ -119,7 +119,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
              return ContractHandler.SendRequestAsync(setPriceMarkupFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetPriceMarkupRequestAndWaitForReceiptAsync(BigInteger markup, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetPriceMarkupRequestAndWaitForReceiptAsync(BigInteger markup, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setPriceMarkupFunction = new SetPriceMarkupFunction();
                 setPriceMarkupFunction.Markup = markup;
@@ -143,7 +143,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
              return ContractHandler.SendRequestAsync(validatePaymasterUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(ValidatePaymasterUserOpFunction validatePaymasterUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(ValidatePaymasterUserOpFunction validatePaymasterUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(validatePaymasterUserOpFunction, cancellationToken);
         }
@@ -158,7 +158,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ITokenPaymaster
              return ContractHandler.SendRequestAsync(validatePaymasterUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, BigInteger maxCost, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidatePaymasterUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, BigInteger maxCost, CancellationToken cancellationToken = default(CancellationToken))
         {
             var validatePaymasterUserOpFunction = new ValidatePaymasterUserOpFunction();
                 validatePaymasterUserOpFunction.UserOp = userOp;

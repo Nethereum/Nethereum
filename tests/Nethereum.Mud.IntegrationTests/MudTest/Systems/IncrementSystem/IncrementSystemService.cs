@@ -16,9 +16,9 @@ namespace Nethereum.Mud.IntegrationTests.MudTest.Systems.IncrementSystem
 {
     public partial class IncrementSystemService : ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, IncrementSystemDeployment incrementSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, IncrementSystemDeployment incrementSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<IncrementSystemDeployment>().SendRequestAndWaitForReceiptAsync(incrementSystemDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<IncrementSystemDeployment>().SendRequestAndWaitForReceiptAsync(incrementSystemDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, IncrementSystemDeployment incrementSystemDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.IntegrationTests.MudTest.Systems.IncrementSystem
             return web3.Eth.GetContractDeploymentHandler<IncrementSystemDeployment>().SendRequestAsync(incrementSystemDeployment);
         }
 
-        public static async Task<IncrementSystemService> DeployContractAndGetServiceAsync(IWeb3 web3, IncrementSystemDeployment incrementSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<IncrementSystemService> DeployContractAndGetServiceAsync(IWeb3 web3, IncrementSystemDeployment incrementSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, incrementSystemDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, incrementSystemDeployment, cancellationToken);
             return new IncrementSystemService(web3, receipt.ContractAddress);
         }
 
@@ -79,12 +79,12 @@ namespace Nethereum.Mud.IntegrationTests.MudTest.Systems.IncrementSystem
             return ContractHandler.SendRequestAsync<IncrementFunction>();
         }
 
-        public Task<TransactionReceipt> IncrementRequestAndWaitForReceiptAsync(IncrementFunction incrementFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> IncrementRequestAndWaitForReceiptAsync(IncrementFunction incrementFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(incrementFunction, cancellationToken);
         }
 
-        public Task<TransactionReceipt> IncrementRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> IncrementRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync<IncrementFunction>(null, cancellationToken);
         }

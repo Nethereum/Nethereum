@@ -28,8 +28,7 @@ namespace Nethereum.Contracts.ContractHandlers
             where TEthereumContractFunctionMessage : FunctionMessage, new()
             where TCustomDecoder : ICustomRawDecoder<TReturn>, new();
         Task<byte[]> QueryRawAsync<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage ethereumContractFunctionMessage = null, BlockParameter blockParameter = null) where TEthereumContractFunctionMessage : FunctionMessage, new();
-        Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage transactionMessage = null, CancellationTokenSource tokenSource = null) where TEthereumContractFunctionMessage : FunctionMessage, new();
-        Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage transactionMessage, CancellationToken cancellationToken) where TEthereumContractFunctionMessage : FunctionMessage, new();
+        Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage transactionMessage = null, CancellationToken cancellationToken = default(CancellationToken)) where TEthereumContractFunctionMessage : FunctionMessage, new();
         Task<string> SendRequestAsync<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage transactionMessage = null) where TEthereumContractFunctionMessage : FunctionMessage, new();
         Task<string> SignTransactionAsync<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage transactionMessage = null) where TEthereumContractFunctionMessage : FunctionMessage, new();
 #endif

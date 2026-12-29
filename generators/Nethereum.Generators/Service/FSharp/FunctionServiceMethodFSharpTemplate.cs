@@ -70,9 +70,9 @@ namespace Nethereum.Generators.Service
 {SpaceUtils.Two___Tabs}";
 
                 var transactionRequestAndReceipt =
-                    $@"{SpaceUtils.Two___Tabs}member this.{functionNameUpper}RequestAndWaitForReceiptAsync({messageVariableName}: {messageType}, ?cancellationTokenSource : CancellationTokenSource): Task<TransactionReceipt> =
-{SpaceUtils.Three____Tabs}let cancellationTokenSourceVal = defaultArg cancellationTokenSource null
-{SpaceUtils.Three____Tabs}this.ContractHandler.SendRequestAndWaitForReceiptAsync({messageVariableName}, cancellationTokenSourceVal);
+                    $@"{SpaceUtils.Two___Tabs}member this.{functionNameUpper}RequestAndWaitForReceiptAsync({messageVariableName}: {messageType}, ?cancellationToken : CancellationToken): Task<TransactionReceipt> =
+{SpaceUtils.Three____Tabs}let cancellationTokenVal = defaultArg cancellationToken CancellationToken.None
+{SpaceUtils.Three____Tabs}this.ContractHandler.SendRequestAndWaitForReceiptAsync({messageVariableName}, cancellationTokenVal);
 {SpaceUtils.Two___Tabs}";
 
                 return transactionRequest + Environment.NewLine + transactionRequestAndReceipt;

@@ -26,10 +26,10 @@ Namespace `Nethereum.StandardTokenEIP20`.
 public class StandardTokenService
 {
     public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Web3.Web3 web3,
-        EIP20Deployment eIP20Deployment, CancellationTokenSource cancellationTokenSource = null)
+        EIP20Deployment eIP20Deployment, CancellationToken cancellationToken = default(CancellationToken))
     public static Task<string> DeployContractAsync(Web3.Web3 web3, EIP20Deployment eIP20Deployment)
     public static async Task<StandardTokenService> DeployContractAndGetServiceAsync(Web3.Web3 web3,
-        EIP20Deployment eIP20Deployment, CancellationTokenSource cancellationTokenSource = null)
+        EIP20Deployment eIP20Deployment, CancellationToken cancellationToken = default(CancellationToken))
 
     public StandardTokenService(Web3.Web3 web3, string address)
     public ContractHandler ContractHandler { get; }
@@ -53,19 +53,19 @@ public class StandardTokenService
     public Task<BigInteger> AllowedQueryAsync(string owner, string spender, BlockParameter blockParameter = null)
 
     public Task<string> TransferRequestAsync(TransferFunction transferFunction)
-    public Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(TransferFunction transferFunction, CancellationTokenSource cancellationToken = null)
+    public Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(TransferFunction transferFunction, CancellationToken cancellationToken = default(CancellationToken))
     public Task<string> TransferRequestAsync(string to, BigInteger value)
-    public Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(string to, BigInteger value, CancellationTokenSource cancellationToken = null)
+    public Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(string to, BigInteger value, CancellationToken cancellationToken = default(CancellationToken))
 
     public Task<string> TransferFromRequestAsync(TransferFromFunction transferFromFunction)
-    public Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationTokenSource cancellationToken = null)
+    public Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
     public Task<string> TransferFromRequestAsync(string from, string to, BigInteger value)
-    public Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, CancellationTokenSource cancellationToken = null)
+    public Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, CancellationToken cancellationToken = default(CancellationToken))
 
     public Task<string> ApproveRequestAsync(ApproveFunction approveFunction)
-    public Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationTokenSource cancellationToken = null)
+    public Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationToken cancellationToken = default(CancellationToken))
     public Task<string> ApproveRequestAsync(string spender, BigInteger value)
-    public Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string spender, BigInteger value, CancellationTokenSource cancellationToken = null)
+    public Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string spender, BigInteger value, CancellationToken cancellationToken = default(CancellationToken))
 }
 ```
 

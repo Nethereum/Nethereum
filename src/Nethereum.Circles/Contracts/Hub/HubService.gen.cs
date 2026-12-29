@@ -16,9 +16,9 @@ namespace Nethereum.Circles.Contracts.Hub
 {
     public partial class HubService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, HubDeployment hubDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, HubDeployment hubDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<HubDeployment>().SendRequestAndWaitForReceiptAsync(hubDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<HubDeployment>().SendRequestAndWaitForReceiptAsync(hubDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, HubDeployment hubDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Circles.Contracts.Hub
             return web3.Eth.GetContractDeploymentHandler<HubDeployment>().SendRequestAsync(hubDeployment);
         }
 
-        public static async Task<HubService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, HubDeployment hubDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<HubService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, HubDeployment hubDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, hubDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, hubDeployment, cancellationToken);
             return new HubService(web3, receipt.ContractAddress);
         }
 
@@ -114,7 +114,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(burnFunction);
         }
 
-        public Task<TransactionReceipt> BurnRequestAndWaitForReceiptAsync(BurnFunction burnFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> BurnRequestAndWaitForReceiptAsync(BurnFunction burnFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(burnFunction, cancellationToken);
         }
@@ -129,7 +129,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(burnFunction);
         }
 
-        public Task<TransactionReceipt> BurnRequestAndWaitForReceiptAsync(BigInteger id, BigInteger amount, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> BurnRequestAndWaitForReceiptAsync(BigInteger id, BigInteger amount, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var burnFunction = new BurnFunction();
                 burnFunction.Id = id;
@@ -157,7 +157,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(calculateIssuanceWithCheckFunction);
         }
 
-        public Task<TransactionReceipt> CalculateIssuanceWithCheckRequestAndWaitForReceiptAsync(CalculateIssuanceWithCheckFunction calculateIssuanceWithCheckFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> CalculateIssuanceWithCheckRequestAndWaitForReceiptAsync(CalculateIssuanceWithCheckFunction calculateIssuanceWithCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(calculateIssuanceWithCheckFunction, cancellationToken);
         }
@@ -170,7 +170,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(calculateIssuanceWithCheckFunction);
         }
 
-        public Task<TransactionReceipt> CalculateIssuanceWithCheckRequestAndWaitForReceiptAsync(string human, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> CalculateIssuanceWithCheckRequestAndWaitForReceiptAsync(string human, CancellationToken cancellationToken = default(CancellationToken))
         {
             var calculateIssuanceWithCheckFunction = new CalculateIssuanceWithCheckFunction();
                 calculateIssuanceWithCheckFunction.Human = human;
@@ -227,7 +227,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(groupMintFunction);
         }
 
-        public Task<TransactionReceipt> GroupMintRequestAndWaitForReceiptAsync(GroupMintFunction groupMintFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> GroupMintRequestAndWaitForReceiptAsync(GroupMintFunction groupMintFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(groupMintFunction, cancellationToken);
         }
@@ -243,7 +243,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(groupMintFunction);
         }
 
-        public Task<TransactionReceipt> GroupMintRequestAndWaitForReceiptAsync(string group, List<string> collateralAvatars, List<BigInteger> amounts, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> GroupMintRequestAndWaitForReceiptAsync(string group, List<string> collateralAvatars, List<BigInteger> amounts, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var groupMintFunction = new GroupMintFunction();
                 groupMintFunction.Group = group;
@@ -369,7 +369,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(migrateFunction);
         }
 
-        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(MigrateFunction migrateFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(MigrateFunction migrateFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(migrateFunction, cancellationToken);
         }
@@ -384,7 +384,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(migrateFunction);
         }
 
-        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(string owner, List<string> avatars, List<BigInteger> amounts, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> MigrateRequestAndWaitForReceiptAsync(string owner, List<string> avatars, List<BigInteger> amounts, CancellationToken cancellationToken = default(CancellationToken))
         {
             var migrateFunction = new MigrateFunction();
                 migrateFunction.Owner = owner;
@@ -413,7 +413,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(operateFlowMatrixFunction);
         }
 
-        public Task<TransactionReceipt> OperateFlowMatrixRequestAndWaitForReceiptAsync(OperateFlowMatrixFunction operateFlowMatrixFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> OperateFlowMatrixRequestAndWaitForReceiptAsync(OperateFlowMatrixFunction operateFlowMatrixFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(operateFlowMatrixFunction, cancellationToken);
         }
@@ -429,7 +429,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(operateFlowMatrixFunction);
         }
 
-        public Task<TransactionReceipt> OperateFlowMatrixRequestAndWaitForReceiptAsync(List<string> flowVertices, List<FlowEdge> flow, List<ContractDefinition.Stream> streams, byte[] packedCoordinates, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> OperateFlowMatrixRequestAndWaitForReceiptAsync(List<string> flowVertices, List<FlowEdge> flow, List<ContractDefinition.Stream> streams, byte[] packedCoordinates, CancellationToken cancellationToken = default(CancellationToken))
         {
             var operateFlowMatrixFunction = new OperateFlowMatrixFunction();
                 operateFlowMatrixFunction.FlowVertices = flowVertices;
@@ -450,12 +450,12 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync<PersonalMintFunction>();
         }
 
-        public Task<TransactionReceipt> PersonalMintRequestAndWaitForReceiptAsync(PersonalMintFunction personalMintFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> PersonalMintRequestAndWaitForReceiptAsync(PersonalMintFunction personalMintFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(personalMintFunction, cancellationToken);
         }
 
-        public Task<TransactionReceipt> PersonalMintRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> PersonalMintRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<PersonalMintFunction>(null, cancellationToken);
         }
@@ -465,7 +465,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerCustomGroupFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomGroupRequestAndWaitForReceiptAsync(RegisterCustomGroupFunction registerCustomGroupFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomGroupRequestAndWaitForReceiptAsync(RegisterCustomGroupFunction registerCustomGroupFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerCustomGroupFunction, cancellationToken);
         }
@@ -482,7 +482,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerCustomGroupFunction);
         }
 
-        public Task<TransactionReceipt> RegisterCustomGroupRequestAndWaitForReceiptAsync(string mint, string treasury, string name, string symbol, byte[] metadataDigest, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterCustomGroupRequestAndWaitForReceiptAsync(string mint, string treasury, string name, string symbol, byte[] metadataDigest, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerCustomGroupFunction = new RegisterCustomGroupFunction();
                 registerCustomGroupFunction.Mint = mint;
@@ -499,7 +499,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerGroupFunction);
         }
 
-        public Task<TransactionReceipt> RegisterGroupRequestAndWaitForReceiptAsync(RegisterGroupFunction registerGroupFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterGroupRequestAndWaitForReceiptAsync(RegisterGroupFunction registerGroupFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerGroupFunction, cancellationToken);
         }
@@ -515,7 +515,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerGroupFunction);
         }
 
-        public Task<TransactionReceipt> RegisterGroupRequestAndWaitForReceiptAsync(string mint, string name, string symbol, byte[] metadataDigest, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterGroupRequestAndWaitForReceiptAsync(string mint, string name, string symbol, byte[] metadataDigest, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerGroupFunction = new RegisterGroupFunction();
                 registerGroupFunction.Mint = mint;
@@ -531,7 +531,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerHumanFunction);
         }
 
-        public Task<TransactionReceipt> RegisterHumanRequestAndWaitForReceiptAsync(RegisterHumanFunction registerHumanFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterHumanRequestAndWaitForReceiptAsync(RegisterHumanFunction registerHumanFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerHumanFunction, cancellationToken);
         }
@@ -545,7 +545,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerHumanFunction);
         }
 
-        public Task<TransactionReceipt> RegisterHumanRequestAndWaitForReceiptAsync(string inviter, byte[] metadataDigest, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterHumanRequestAndWaitForReceiptAsync(string inviter, byte[] metadataDigest, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerHumanFunction = new RegisterHumanFunction();
                 registerHumanFunction.Inviter = inviter;
@@ -559,7 +559,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerOrganizationFunction);
         }
 
-        public Task<TransactionReceipt> RegisterOrganizationRequestAndWaitForReceiptAsync(RegisterOrganizationFunction registerOrganizationFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterOrganizationRequestAndWaitForReceiptAsync(RegisterOrganizationFunction registerOrganizationFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerOrganizationFunction, cancellationToken);
         }
@@ -573,7 +573,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(registerOrganizationFunction);
         }
 
-        public Task<TransactionReceipt> RegisterOrganizationRequestAndWaitForReceiptAsync(string name, byte[] metadataDigest, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterOrganizationRequestAndWaitForReceiptAsync(string name, byte[] metadataDigest, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerOrganizationFunction = new RegisterOrganizationFunction();
                 registerOrganizationFunction.Name = name;
@@ -587,7 +587,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(safeBatchTransferFromFunction);
         }
 
-        public Task<TransactionReceipt> SafeBatchTransferFromRequestAndWaitForReceiptAsync(SafeBatchTransferFromFunction safeBatchTransferFromFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SafeBatchTransferFromRequestAndWaitForReceiptAsync(SafeBatchTransferFromFunction safeBatchTransferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(safeBatchTransferFromFunction, cancellationToken);
         }
@@ -604,7 +604,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(safeBatchTransferFromFunction);
         }
 
-        public Task<TransactionReceipt> SafeBatchTransferFromRequestAndWaitForReceiptAsync(string from, string to, List<BigInteger> ids, List<BigInteger> values, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SafeBatchTransferFromRequestAndWaitForReceiptAsync(string from, string to, List<BigInteger> ids, List<BigInteger> values, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var safeBatchTransferFromFunction = new SafeBatchTransferFromFunction();
                 safeBatchTransferFromFunction.From = from;
@@ -621,7 +621,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(safeTransferFromFunction);
         }
 
-        public Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(SafeTransferFromFunction safeTransferFromFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(SafeTransferFromFunction safeTransferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(safeTransferFromFunction, cancellationToken);
         }
@@ -638,7 +638,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(safeTransferFromFunction);
         }
 
-        public Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, BigInteger value, byte[] data, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SafeTransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger id, BigInteger value, byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var safeTransferFromFunction = new SafeTransferFromFunction();
                 safeTransferFromFunction.From = from;
@@ -655,7 +655,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(setAdvancedUsageFlagFunction);
         }
 
-        public Task<TransactionReceipt> SetAdvancedUsageFlagRequestAndWaitForReceiptAsync(SetAdvancedUsageFlagFunction setAdvancedUsageFlagFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetAdvancedUsageFlagRequestAndWaitForReceiptAsync(SetAdvancedUsageFlagFunction setAdvancedUsageFlagFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setAdvancedUsageFlagFunction, cancellationToken);
         }
@@ -668,7 +668,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(setAdvancedUsageFlagFunction);
         }
 
-        public Task<TransactionReceipt> SetAdvancedUsageFlagRequestAndWaitForReceiptAsync(byte[] flag, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetAdvancedUsageFlagRequestAndWaitForReceiptAsync(byte[] flag, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setAdvancedUsageFlagFunction = new SetAdvancedUsageFlagFunction();
                 setAdvancedUsageFlagFunction.Flag = flag;
@@ -681,7 +681,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(setApprovalForAllFunction);
         }
 
-        public Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(SetApprovalForAllFunction setApprovalForAllFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(SetApprovalForAllFunction setApprovalForAllFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setApprovalForAllFunction, cancellationToken);
         }
@@ -695,7 +695,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(setApprovalForAllFunction);
         }
 
-        public Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(string @operator, bool approved, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> SetApprovalForAllRequestAndWaitForReceiptAsync(string @operator, bool approved, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setApprovalForAllFunction = new SetApprovalForAllFunction();
                 setApprovalForAllFunction.Operator = @operator;
@@ -714,12 +714,12 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync<StopFunction>();
         }
 
-        public Task<TransactionReceipt> StopRequestAndWaitForReceiptAsync(StopFunction stopFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> StopRequestAndWaitForReceiptAsync(StopFunction stopFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(stopFunction, cancellationToken);
         }
 
-        public Task<TransactionReceipt> StopRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> StopRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<StopFunction>(null, cancellationToken);
         }
@@ -799,7 +799,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(trustFunction);
         }
 
-        public Task<TransactionReceipt> TrustRequestAndWaitForReceiptAsync(TrustFunction trustFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TrustRequestAndWaitForReceiptAsync(TrustFunction trustFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(trustFunction, cancellationToken);
         }
@@ -813,7 +813,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(trustFunction);
         }
 
-        public Task<TransactionReceipt> TrustRequestAndWaitForReceiptAsync(string trustReceiver, BigInteger expiry, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> TrustRequestAndWaitForReceiptAsync(string trustReceiver, BigInteger expiry, CancellationToken cancellationToken = default(CancellationToken))
         {
             var trustFunction = new TrustFunction();
                 trustFunction.TrustReceiver = trustReceiver;
@@ -855,7 +855,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(wrapFunction);
         }
 
-        public Task<TransactionReceipt> WrapRequestAndWaitForReceiptAsync(WrapFunction wrapFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> WrapRequestAndWaitForReceiptAsync(WrapFunction wrapFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(wrapFunction, cancellationToken);
         }
@@ -870,7 +870,7 @@ namespace Nethereum.Circles.Contracts.Hub
              return ContractHandler.SendRequestAsync(wrapFunction);
         }
 
-        public Task<TransactionReceipt> WrapRequestAndWaitForReceiptAsync(string avatar, BigInteger amount, byte type, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> WrapRequestAndWaitForReceiptAsync(string avatar, BigInteger amount, byte type, CancellationToken cancellationToken = default(CancellationToken))
         {
             var wrapFunction = new WrapFunction();
                 wrapFunction.Avatar = avatar;

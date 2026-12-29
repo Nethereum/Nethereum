@@ -38,7 +38,7 @@ namespace Nethereum.Contracts.Standards.ERC2535Diamond.DiamondCutFacet
             return ContractHandler.SendRequestAsync(diamondCutFunction);
         }
 
-        public Task<TransactionReceipt> DiamondCutRequestAndWaitForReceiptAsync(DiamondCutFunction diamondCutFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> DiamondCutRequestAndWaitForReceiptAsync(DiamondCutFunction diamondCutFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(diamondCutFunction, cancellationToken);
         }
@@ -62,7 +62,7 @@ namespace Nethereum.Contracts.Standards.ERC2535Diamond.DiamondCutFacet
             return ContractHandler.SendRequestAsync(diamondCutFunction);
         }
 
-        public Task<TransactionReceipt> DiamondCutRequestAndWaitForReceiptAsync(List<FacetCut> diamondCut, string addressInit = null, byte[] callData = null, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> DiamondCutRequestAndWaitForReceiptAsync(List<FacetCut> diamondCut, string addressInit = null, byte[] callData = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             var diamondCutFunction = new DiamondCutFunction();
             diamondCutFunction.DiamondCut = diamondCut;

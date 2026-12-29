@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
 {
     public partial class HookMultiPlexerService: HookMultiPlexerServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, HookMultiPlexerDeployment hookMultiPlexerDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, HookMultiPlexerDeployment hookMultiPlexerDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<HookMultiPlexerDeployment>().SendRequestAndWaitForReceiptAsync(hookMultiPlexerDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<HookMultiPlexerDeployment>().SendRequestAndWaitForReceiptAsync(hookMultiPlexerDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, HookMultiPlexerDeployment hookMultiPlexerDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
             return web3.Eth.GetContractDeploymentHandler<HookMultiPlexerDeployment>().SendRequestAsync(hookMultiPlexerDeployment);
         }
 
-        public static async Task<HookMultiPlexerService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, HookMultiPlexerDeployment hookMultiPlexerDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<HookMultiPlexerService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, HookMultiPlexerDeployment hookMultiPlexerDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, hookMultiPlexerDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, hookMultiPlexerDeployment, cancellationToken);
             return new HookMultiPlexerService(web3, receipt.ContractAddress);
         }
 
@@ -63,7 +63,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(addHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddHookRequestAndWaitForReceiptAsync(AddHookFunction addHookFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddHookRequestAndWaitForReceiptAsync(AddHookFunction addHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addHookFunction, cancellationToken);
         }
@@ -77,7 +77,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(addHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddHookRequestAndWaitForReceiptAsync(string hook, byte hookType, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddHookRequestAndWaitForReceiptAsync(string hook, byte hookType, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addHookFunction = new AddHookFunction();
                 addHookFunction.Hook = hook;
@@ -91,7 +91,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(addSigHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddSigHookRequestAndWaitForReceiptAsync(AddSigHookFunction addSigHookFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddSigHookRequestAndWaitForReceiptAsync(AddSigHookFunction addSigHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addSigHookFunction, cancellationToken);
         }
@@ -106,7 +106,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(addSigHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddSigHookRequestAndWaitForReceiptAsync(string hook, byte[] sig, byte hookType, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddSigHookRequestAndWaitForReceiptAsync(string hook, byte[] sig, byte hookType, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addSigHookFunction = new AddSigHookFunction();
                 addSigHookFunction.Hook = hook;
@@ -174,7 +174,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -187,7 +187,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -200,7 +200,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -213,7 +213,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -226,7 +226,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(postCheckFunction, cancellationToken);
         }
@@ -239,7 +239,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var postCheckFunction = new PostCheckFunction();
                 postCheckFunction.HookData = hookData;
@@ -252,7 +252,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(preCheckFunction, cancellationToken);
         }
@@ -267,7 +267,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var preCheckFunction = new PreCheckFunction();
                 preCheckFunction.MsgSender = msgSender;
@@ -282,7 +282,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(removeHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveHookRequestAndWaitForReceiptAsync(RemoveHookFunction removeHookFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveHookRequestAndWaitForReceiptAsync(RemoveHookFunction removeHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(removeHookFunction, cancellationToken);
         }
@@ -296,7 +296,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(removeHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveHookRequestAndWaitForReceiptAsync(string hook, byte hookType, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveHookRequestAndWaitForReceiptAsync(string hook, byte hookType, CancellationToken cancellationToken = default(CancellationToken))
         {
             var removeHookFunction = new RemoveHookFunction();
                 removeHookFunction.Hook = hook;
@@ -310,7 +310,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(removeSigHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveSigHookRequestAndWaitForReceiptAsync(RemoveSigHookFunction removeSigHookFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveSigHookRequestAndWaitForReceiptAsync(RemoveSigHookFunction removeSigHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(removeSigHookFunction, cancellationToken);
         }
@@ -325,7 +325,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.HookMultiPle
              return ContractHandler.SendRequestAsync(removeSigHookFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveSigHookRequestAndWaitForReceiptAsync(string hook, byte[] sig, byte hookType, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveSigHookRequestAndWaitForReceiptAsync(string hook, byte[] sig, byte hookType, CancellationToken cancellationToken = default(CancellationToken))
         {
             var removeSigHookFunction = new RemoveSigHookFunction();
                 removeSigHookFunction.Hook = hook;

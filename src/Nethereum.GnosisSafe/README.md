@@ -237,12 +237,12 @@ All SendRequestAsync and SendRequestAndWaitForReceiptAsync calls are automatical
 // SafeExecTransactionContractHandler.cs:67-75
 public override async Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
     TEthereumContractFunctionMessage transactionMessage = null,
-    CancellationTokenSource tokenSource = null)
+    CancellationToken cancellationToken = default(CancellationToken))
 {
     if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
     var execTransactionFunction = await CreateExecTransactionFunction(transactionMessage);
 
-    return await SafeService.ExecTransactionRequestAndWaitForReceiptAsync(execTransactionFunction);
+    return await SafeService.ExecTransactionRequestAndWaitForReceiptAsync(execTransactionFunction, cancellationToken);
 }
 ```
 

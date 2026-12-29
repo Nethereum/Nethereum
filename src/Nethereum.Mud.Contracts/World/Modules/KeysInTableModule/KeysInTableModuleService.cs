@@ -16,9 +16,9 @@ namespace Nethereum.Mud.Contracts.World.Modules.KeysInTableModule
 {
     public partial class KeysInTableModuleService : ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, KeysInTableModuleDeployment keysInTableModuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, KeysInTableModuleDeployment keysInTableModuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<KeysInTableModuleDeployment>().SendRequestAndWaitForReceiptAsync(keysInTableModuleDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<KeysInTableModuleDeployment>().SendRequestAndWaitForReceiptAsync(keysInTableModuleDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, KeysInTableModuleDeployment keysInTableModuleDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.Contracts.World.Modules.KeysInTableModule
             return web3.Eth.GetContractDeploymentHandler<KeysInTableModuleDeployment>().SendRequestAsync(keysInTableModuleDeployment);
         }
 
-        public static async Task<KeysInTableModuleService> DeployContractAndGetServiceAsync(IWeb3 web3, KeysInTableModuleDeployment keysInTableModuleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<KeysInTableModuleService> DeployContractAndGetServiceAsync(IWeb3 web3, KeysInTableModuleDeployment keysInTableModuleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, keysInTableModuleDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, keysInTableModuleDeployment, cancellationToken);
             return new KeysInTableModuleService(web3, receipt.ContractAddress);
         }
 
@@ -74,7 +74,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.KeysInTableModule
             return ContractHandler.SendRequestAsync(installRootFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(InstallRootFunction installRootFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(InstallRootFunction installRootFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(installRootFunction, cancellationToken);
         }
@@ -87,7 +87,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.KeysInTableModule
             return ContractHandler.SendRequestAsync(installRootFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationToken cancellationToken = default(CancellationToken))
         {
             var installRootFunction = new InstallRootFunction();
             installRootFunction.EncodedArgs = encodedArgs;

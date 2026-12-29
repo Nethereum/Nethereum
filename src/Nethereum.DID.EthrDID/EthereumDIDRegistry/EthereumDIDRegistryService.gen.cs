@@ -16,9 +16,9 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
 {
     public partial class EthereumDIDRegistryService: EthereumDIDRegistryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, EthereumDIDRegistryDeployment ethereumDIDRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, EthereumDIDRegistryDeployment ethereumDIDRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<EthereumDIDRegistryDeployment>().SendRequestAndWaitForReceiptAsync(ethereumDIDRegistryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<EthereumDIDRegistryDeployment>().SendRequestAndWaitForReceiptAsync(ethereumDIDRegistryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, EthereumDIDRegistryDeployment ethereumDIDRegistryDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
             return web3.Eth.GetContractDeploymentHandler<EthereumDIDRegistryDeployment>().SendRequestAsync(ethereumDIDRegistryDeployment);
         }
 
-        public static async Task<EthereumDIDRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, EthereumDIDRegistryDeployment ethereumDIDRegistryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<EthereumDIDRegistryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, EthereumDIDRegistryDeployment ethereumDIDRegistryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ethereumDIDRegistryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ethereumDIDRegistryDeployment, cancellationToken);
             return new EthereumDIDRegistryService(web3, receipt.ContractAddress);
         }
 
@@ -51,7 +51,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(addDelegate1Function);
         }
 
-        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(AddDelegate1Function addDelegate1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(AddDelegate1Function addDelegate1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addDelegate1Function, cancellationToken);
         }
@@ -68,7 +68,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(addDelegate1Function);
         }
 
-        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(string identity, string actor, byte[] delegateType, string @delegate, BigInteger validity, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(string identity, string actor, byte[] delegateType, string @delegate, BigInteger validity, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addDelegate1Function = new AddDelegate1Function();
                 addDelegate1Function.Identity = identity;
@@ -85,7 +85,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(addDelegateFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(AddDelegateFunction addDelegateFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(AddDelegateFunction addDelegateFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addDelegateFunction, cancellationToken);
         }
@@ -101,7 +101,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(addDelegateFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(string identity, byte[] delegateType, string @delegate, BigInteger validity, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDelegateRequestAndWaitForReceiptAsync(string identity, byte[] delegateType, string @delegate, BigInteger validity, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addDelegateFunction = new AddDelegateFunction();
                 addDelegateFunction.Identity = identity;
@@ -117,7 +117,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(addDelegateSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddDelegateSignedRequestAndWaitForReceiptAsync(AddDelegateSignedFunction addDelegateSignedFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDelegateSignedRequestAndWaitForReceiptAsync(AddDelegateSignedFunction addDelegateSignedFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addDelegateSignedFunction, cancellationToken);
         }
@@ -136,7 +136,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(addDelegateSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddDelegateSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] delegateType, string @delegate, BigInteger validity, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddDelegateSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] delegateType, string @delegate, BigInteger validity, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addDelegateSignedFunction = new AddDelegateSignedFunction();
                 addDelegateSignedFunction.Identity = identity;
@@ -155,7 +155,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(changeOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> ChangeOwnerRequestAndWaitForReceiptAsync(ChangeOwnerFunction changeOwnerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ChangeOwnerRequestAndWaitForReceiptAsync(ChangeOwnerFunction changeOwnerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(changeOwnerFunction, cancellationToken);
         }
@@ -170,7 +170,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(changeOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> ChangeOwnerRequestAndWaitForReceiptAsync(string identity, string actor, string newOwner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ChangeOwnerRequestAndWaitForReceiptAsync(string identity, string actor, string newOwner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var changeOwnerFunction = new ChangeOwnerFunction();
                 changeOwnerFunction.Identity = identity;
@@ -185,7 +185,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(changeOwnerSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> ChangeOwnerSignedRequestAndWaitForReceiptAsync(ChangeOwnerSignedFunction changeOwnerSignedFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ChangeOwnerSignedRequestAndWaitForReceiptAsync(ChangeOwnerSignedFunction changeOwnerSignedFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(changeOwnerSignedFunction, cancellationToken);
         }
@@ -202,7 +202,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(changeOwnerSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> ChangeOwnerSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, string newOwner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ChangeOwnerSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, string newOwner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var changeOwnerSignedFunction = new ChangeOwnerSignedFunction();
                 changeOwnerSignedFunction.Identity = identity;
@@ -291,7 +291,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeAttributeFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(RevokeAttributeFunction revokeAttributeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(RevokeAttributeFunction revokeAttributeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeAttributeFunction, cancellationToken);
         }
@@ -306,7 +306,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeAttributeFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(string identity, byte[] name, byte[] value, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(string identity, byte[] name, byte[] value, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeAttributeFunction = new RevokeAttributeFunction();
                 revokeAttributeFunction.Identity = identity;
@@ -321,7 +321,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeAttribute1Function);
         }
 
-        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(RevokeAttribute1Function revokeAttribute1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(RevokeAttribute1Function revokeAttribute1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeAttribute1Function, cancellationToken);
         }
@@ -337,7 +337,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeAttribute1Function);
         }
 
-        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(string identity, string actor, byte[] name, byte[] value, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeAttributeRequestAndWaitForReceiptAsync(string identity, string actor, byte[] name, byte[] value, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeAttribute1Function = new RevokeAttribute1Function();
                 revokeAttribute1Function.Identity = identity;
@@ -353,7 +353,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeAttributeSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeAttributeSignedRequestAndWaitForReceiptAsync(RevokeAttributeSignedFunction revokeAttributeSignedFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeAttributeSignedRequestAndWaitForReceiptAsync(RevokeAttributeSignedFunction revokeAttributeSignedFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeAttributeSignedFunction, cancellationToken);
         }
@@ -371,7 +371,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeAttributeSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeAttributeSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] name, byte[] value, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeAttributeSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] name, byte[] value, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeAttributeSignedFunction = new RevokeAttributeSignedFunction();
                 revokeAttributeSignedFunction.Identity = identity;
@@ -389,7 +389,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeDelegateFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(RevokeDelegateFunction revokeDelegateFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(RevokeDelegateFunction revokeDelegateFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeDelegateFunction, cancellationToken);
         }
@@ -404,7 +404,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeDelegateFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(string identity, byte[] delegateType, string @delegate, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(string identity, byte[] delegateType, string @delegate, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeDelegateFunction = new RevokeDelegateFunction();
                 revokeDelegateFunction.Identity = identity;
@@ -419,7 +419,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeDelegate1Function);
         }
 
-        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(RevokeDelegate1Function revokeDelegate1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(RevokeDelegate1Function revokeDelegate1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeDelegate1Function, cancellationToken);
         }
@@ -435,7 +435,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeDelegate1Function);
         }
 
-        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(string identity, string actor, byte[] delegateType, string @delegate, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeDelegateRequestAndWaitForReceiptAsync(string identity, string actor, byte[] delegateType, string @delegate, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeDelegate1Function = new RevokeDelegate1Function();
                 revokeDelegate1Function.Identity = identity;
@@ -451,7 +451,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeDelegateSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeDelegateSignedRequestAndWaitForReceiptAsync(RevokeDelegateSignedFunction revokeDelegateSignedFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeDelegateSignedRequestAndWaitForReceiptAsync(RevokeDelegateSignedFunction revokeDelegateSignedFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(revokeDelegateSignedFunction, cancellationToken);
         }
@@ -469,7 +469,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(revokeDelegateSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> RevokeDelegateSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] delegateType, string @delegate, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RevokeDelegateSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] delegateType, string @delegate, CancellationToken cancellationToken = default(CancellationToken))
         {
             var revokeDelegateSignedFunction = new RevokeDelegateSignedFunction();
                 revokeDelegateSignedFunction.Identity = identity;
@@ -487,7 +487,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(setAttributeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(SetAttributeFunction setAttributeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(SetAttributeFunction setAttributeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setAttributeFunction, cancellationToken);
         }
@@ -503,7 +503,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(setAttributeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(string identity, byte[] name, byte[] value, BigInteger validity, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(string identity, byte[] name, byte[] value, BigInteger validity, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setAttributeFunction = new SetAttributeFunction();
                 setAttributeFunction.Identity = identity;
@@ -519,7 +519,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(setAttribute1Function);
         }
 
-        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(SetAttribute1Function setAttribute1Function, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(SetAttribute1Function setAttribute1Function, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setAttribute1Function, cancellationToken);
         }
@@ -536,7 +536,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(setAttribute1Function);
         }
 
-        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(string identity, string actor, byte[] name, byte[] value, BigInteger validity, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAttributeRequestAndWaitForReceiptAsync(string identity, string actor, byte[] name, byte[] value, BigInteger validity, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setAttribute1Function = new SetAttribute1Function();
                 setAttribute1Function.Identity = identity;
@@ -553,7 +553,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(setAttributeSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetAttributeSignedRequestAndWaitForReceiptAsync(SetAttributeSignedFunction setAttributeSignedFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAttributeSignedRequestAndWaitForReceiptAsync(SetAttributeSignedFunction setAttributeSignedFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setAttributeSignedFunction, cancellationToken);
         }
@@ -572,7 +572,7 @@ namespace Nethereum.DID.EthrDID.EthereumDIDRegistry
              return ContractHandler.SendRequestAsync(setAttributeSignedFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetAttributeSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] name, byte[] value, BigInteger validity, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetAttributeSignedRequestAndWaitForReceiptAsync(string identity, byte sigV, byte[] sigR, byte[] sigS, byte[] name, byte[] value, BigInteger validity, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setAttributeSignedFunction = new SetAttributeSignedFunction();
                 setAttributeSignedFunction.Identity = identity;

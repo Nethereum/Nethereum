@@ -186,19 +186,19 @@ $@"{SpaceUtils.Two___Tabs}public virtual Task<{functionOutputDTOType}> {function
 
 
                 var transactionRequestAndReceiptWithInput =
-                    $@"{SpaceUtils.Two___Tabs}public virtual Task<TransactionReceipt> {functionNameUpper}RequestAndWaitForReceiptAsync({messageType} {messageVariableName}, CancellationTokenSource cancellationToken = null)
+                    $@"{SpaceUtils.Two___Tabs}public virtual Task<TransactionReceipt> {functionNameUpper}RequestAndWaitForReceiptAsync({messageType} {messageVariableName}, CancellationToken cancellationToken = default(CancellationToken))
 {SpaceUtils.Two___Tabs}{{
 {SpaceUtils.Three____Tabs} return ContractHandler.SendRequestAndWaitForReceiptAsync({messageVariableName}, cancellationToken);
 {SpaceUtils.Two___Tabs}}}";
 
                 var transactionRequestAndReceiptWithoutInput =
-                    $@"{SpaceUtils.Two___Tabs}public virtual Task<TransactionReceipt> {functionNameUpper}RequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+                    $@"{SpaceUtils.Two___Tabs}public virtual Task<TransactionReceipt> {functionNameUpper}RequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
 {SpaceUtils.Two___Tabs}{{
 {SpaceUtils.Three____Tabs} return ContractHandler.SendRequestAndWaitForReceiptAsync<{messageType}>(null, cancellationToken);
 {SpaceUtils.Two___Tabs}}}";
 
                 var transactionRequestAndReceiptWithSimpleParams =
-                    $@"{SpaceUtils.Two___Tabs}public virtual Task<TransactionReceipt> {functionNameUpper}RequestAndWaitForReceiptAsync({_parameterAbiFunctionDtocSharpTemplate.GenerateAllFunctionParameters(functionABIModel.FunctionABI.InputParameters)}, CancellationTokenSource cancellationToken = null)
+                    $@"{SpaceUtils.Two___Tabs}public virtual Task<TransactionReceipt> {functionNameUpper}RequestAndWaitForReceiptAsync({_parameterAbiFunctionDtocSharpTemplate.GenerateAllFunctionParameters(functionABIModel.FunctionABI.InputParameters)}, CancellationToken cancellationToken = default(CancellationToken))
 {SpaceUtils.Two___Tabs}{{
 {SpaceUtils.Three____Tabs}var {messageVariableName} = new {messageType}();
 {_parameterAbiFunctionDtocSharpTemplate.GenerateAssigmentFunctionParametersToProperties(functionABIModel.FunctionABI.InputParameters, messageVariableName, SpaceUtils.Four_____Tabs)}

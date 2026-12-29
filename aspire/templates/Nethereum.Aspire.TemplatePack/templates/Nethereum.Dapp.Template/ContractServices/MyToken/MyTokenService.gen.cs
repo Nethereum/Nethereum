@@ -16,9 +16,9 @@ namespace NethereumDapp.ContractServices.MyToken
 {
     public partial class MyTokenService: MyTokenServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MyTokenDeployment myTokenDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MyTokenDeployment myTokenDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<MyTokenDeployment>().SendRequestAndWaitForReceiptAsync(myTokenDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<MyTokenDeployment>().SendRequestAndWaitForReceiptAsync(myTokenDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, MyTokenDeployment myTokenDeployment)
@@ -26,9 +26,9 @@ namespace NethereumDapp.ContractServices.MyToken
             return web3.Eth.GetContractDeploymentHandler<MyTokenDeployment>().SendRequestAsync(myTokenDeployment);
         }
 
-        public static async Task<MyTokenService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MyTokenDeployment myTokenDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<MyTokenService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MyTokenDeployment myTokenDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, myTokenDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, myTokenDeployment, cancellationToken);
             return new MyTokenService(web3, receipt.ContractAddress);
         }
 
@@ -66,7 +66,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(approveFunction);
         }
 
-        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(ApproveFunction approveFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(approveFunction, cancellationToken);
         }
@@ -80,7 +80,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(approveFunction);
         }
 
-        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string spender, BigInteger value, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ApproveRequestAndWaitForReceiptAsync(string spender, BigInteger value, CancellationToken cancellationToken = default(CancellationToken))
         {
             var approveFunction = new ApproveFunction();
                 approveFunction.Spender = spender;
@@ -119,7 +119,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(mintFunction);
         }
 
-        public virtual Task<TransactionReceipt> MintRequestAndWaitForReceiptAsync(MintFunction mintFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> MintRequestAndWaitForReceiptAsync(MintFunction mintFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(mintFunction, cancellationToken);
         }
@@ -133,7 +133,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(mintFunction);
         }
 
-        public virtual Task<TransactionReceipt> MintRequestAndWaitForReceiptAsync(string to, BigInteger amount, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> MintRequestAndWaitForReceiptAsync(string to, BigInteger amount, CancellationToken cancellationToken = default(CancellationToken))
         {
             var mintFunction = new MintFunction();
                 mintFunction.To = to;
@@ -180,7 +180,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(transferFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(TransferFunction transferFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(TransferFunction transferFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferFunction, cancellationToken);
         }
@@ -194,7 +194,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(transferFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(string to, BigInteger value, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferRequestAndWaitForReceiptAsync(string to, BigInteger value, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferFunction = new TransferFunction();
                 transferFunction.To = to;
@@ -208,7 +208,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(transferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(TransferFromFunction transferFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(transferFromFunction, cancellationToken);
         }
@@ -223,7 +223,7 @@ namespace NethereumDapp.ContractServices.MyToken
              return ContractHandler.SendRequestAsync(transferFromFunction);
         }
 
-        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> TransferFromRequestAndWaitForReceiptAsync(string from, string to, BigInteger value, CancellationToken cancellationToken = default(CancellationToken))
         {
             var transferFromFunction = new TransferFromFunction();
                 transferFromFunction.From = from;

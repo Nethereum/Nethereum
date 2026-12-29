@@ -12,9 +12,9 @@ namespace Nethereum.Uniswap.V4.Positions.StateView
 {
     public partial class StateViewService: StateViewServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, StateViewDeployment stateViewDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, StateViewDeployment stateViewDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<StateViewDeployment>().SendRequestAndWaitForReceiptAsync(stateViewDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<StateViewDeployment>().SendRequestAndWaitForReceiptAsync(stateViewDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, StateViewDeployment stateViewDeployment)
@@ -22,9 +22,9 @@ namespace Nethereum.Uniswap.V4.Positions.StateView
             return web3.Eth.GetContractDeploymentHandler<StateViewDeployment>().SendRequestAsync(stateViewDeployment);
         }
 
-        public static async Task<StateViewService> DeployContractAndGetServiceAsync(IWeb3 web3, StateViewDeployment stateViewDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<StateViewService> DeployContractAndGetServiceAsync(IWeb3 web3, StateViewDeployment stateViewDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, stateViewDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, stateViewDeployment, cancellationToken);
             return new StateViewService(web3, receipt.ContractAddress);
         }
 

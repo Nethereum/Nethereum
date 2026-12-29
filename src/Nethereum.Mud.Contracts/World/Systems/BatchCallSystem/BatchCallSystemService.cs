@@ -16,9 +16,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.BatchCallSystem
 {
     public partial class BatchCallSystemService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BatchCallSystemDeployment batchCallSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, BatchCallSystemDeployment batchCallSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<BatchCallSystemDeployment>().SendRequestAndWaitForReceiptAsync(batchCallSystemDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<BatchCallSystemDeployment>().SendRequestAndWaitForReceiptAsync(batchCallSystemDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, BatchCallSystemDeployment batchCallSystemDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.BatchCallSystem
             return web3.Eth.GetContractDeploymentHandler<BatchCallSystemDeployment>().SendRequestAsync(batchCallSystemDeployment);
         }
 
-        public static async Task<BatchCallSystemService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BatchCallSystemDeployment batchCallSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<BatchCallSystemService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, BatchCallSystemDeployment batchCallSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, batchCallSystemDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, batchCallSystemDeployment, cancellationToken);
             return new BatchCallSystemService(web3, receipt.ContractAddress);
         }
 
@@ -74,7 +74,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BatchCallSystem
              return ContractHandler.SendRequestAsync(batchCallFunction);
         }
 
-        public Task<TransactionReceipt> BatchCallRequestAndWaitForReceiptAsync(BatchCallFunction batchCallFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> BatchCallRequestAndWaitForReceiptAsync(BatchCallFunction batchCallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(batchCallFunction, cancellationToken);
         }
@@ -87,7 +87,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BatchCallSystem
              return ContractHandler.SendRequestAsync(batchCallFunction);
         }
 
-        public Task<TransactionReceipt> BatchCallRequestAndWaitForReceiptAsync(List<SystemCallData> systemCalls, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> BatchCallRequestAndWaitForReceiptAsync(List<SystemCallData> systemCalls, CancellationToken cancellationToken = default(CancellationToken))
         {
             var batchCallFunction = new BatchCallFunction();
                 batchCallFunction.SystemCalls = systemCalls;
@@ -100,7 +100,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BatchCallSystem
              return ContractHandler.SendRequestAsync(batchCallFromFunction);
         }
 
-        public Task<TransactionReceipt> BatchCallFromRequestAndWaitForReceiptAsync(BatchCallFromFunction batchCallFromFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> BatchCallFromRequestAndWaitForReceiptAsync(BatchCallFromFunction batchCallFromFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(batchCallFromFunction, cancellationToken);
         }
@@ -113,7 +113,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.BatchCallSystem
              return ContractHandler.SendRequestAsync(batchCallFromFunction);
         }
 
-        public Task<TransactionReceipt> BatchCallFromRequestAndWaitForReceiptAsync(List<SystemCallFromData> systemCalls, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> BatchCallFromRequestAndWaitForReceiptAsync(List<SystemCallFromData> systemCalls, CancellationToken cancellationToken = default(CancellationToken))
         {
             var batchCallFromFunction = new BatchCallFromFunction();
                 batchCallFromFunction.SystemCalls = systemCalls;

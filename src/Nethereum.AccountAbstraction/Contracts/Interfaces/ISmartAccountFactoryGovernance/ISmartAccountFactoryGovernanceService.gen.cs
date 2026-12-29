@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
 {
     public partial class ISmartAccountFactoryGovernanceService: ISmartAccountFactoryGovernanceServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ISmartAccountFactoryGovernanceDeployment iSmartAccountFactoryGovernanceDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ISmartAccountFactoryGovernanceDeployment iSmartAccountFactoryGovernanceDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ISmartAccountFactoryGovernanceDeployment>().SendRequestAndWaitForReceiptAsync(iSmartAccountFactoryGovernanceDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ISmartAccountFactoryGovernanceDeployment>().SendRequestAndWaitForReceiptAsync(iSmartAccountFactoryGovernanceDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ISmartAccountFactoryGovernanceDeployment iSmartAccountFactoryGovernanceDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
             return web3.Eth.GetContractDeploymentHandler<ISmartAccountFactoryGovernanceDeployment>().SendRequestAsync(iSmartAccountFactoryGovernanceDeployment);
         }
 
-        public static async Task<ISmartAccountFactoryGovernanceService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ISmartAccountFactoryGovernanceDeployment iSmartAccountFactoryGovernanceDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ISmartAccountFactoryGovernanceService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ISmartAccountFactoryGovernanceDeployment iSmartAccountFactoryGovernanceDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iSmartAccountFactoryGovernanceDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, iSmartAccountFactoryGovernanceDeployment, cancellationToken);
             return new ISmartAccountFactoryGovernanceService(web3, receipt.ContractAddress);
         }
 
@@ -74,7 +74,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(createAccountFunction, cancellationToken);
         }
@@ -89,7 +89,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(string owner, byte[] salt, List<byte[]> moduleIds, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(string owner, byte[] salt, List<byte[]> moduleIds, CancellationToken cancellationToken = default(CancellationToken))
         {
             var createAccountFunction = new CreateAccountFunction();
                 createAccountFunction.Owner = owner;
@@ -104,7 +104,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(createAccountIfNeededFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountIfNeededRequestAndWaitForReceiptAsync(CreateAccountIfNeededFunction createAccountIfNeededFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountIfNeededRequestAndWaitForReceiptAsync(CreateAccountIfNeededFunction createAccountIfNeededFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(createAccountIfNeededFunction, cancellationToken);
         }
@@ -119,7 +119,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(createAccountIfNeededFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountIfNeededRequestAndWaitForReceiptAsync(string owner, byte[] salt, List<byte[]> moduleIds, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountIfNeededRequestAndWaitForReceiptAsync(string owner, byte[] salt, List<byte[]> moduleIds, CancellationToken cancellationToken = default(CancellationToken))
         {
             var createAccountIfNeededFunction = new CreateAccountIfNeededFunction();
                 createAccountIfNeededFunction.Owner = owner;
@@ -282,7 +282,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(registerModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> RegisterModuleRequestAndWaitForReceiptAsync(RegisterModuleFunction registerModuleFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RegisterModuleRequestAndWaitForReceiptAsync(RegisterModuleFunction registerModuleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerModuleFunction, cancellationToken);
         }
@@ -298,7 +298,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(registerModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> RegisterModuleRequestAndWaitForReceiptAsync(byte[] moduleId, string moduleAddress, BigInteger deadline, List<byte[]> signatures, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RegisterModuleRequestAndWaitForReceiptAsync(byte[] moduleId, string moduleAddress, BigInteger deadline, List<byte[]> signatures, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerModuleFunction = new RegisterModuleFunction();
                 registerModuleFunction.ModuleId = moduleId;
@@ -325,7 +325,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(unregisterModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnregisterModuleRequestAndWaitForReceiptAsync(UnregisterModuleFunction unregisterModuleFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnregisterModuleRequestAndWaitForReceiptAsync(UnregisterModuleFunction unregisterModuleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unregisterModuleFunction, cancellationToken);
         }
@@ -340,7 +340,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(unregisterModuleFunction);
         }
 
-        public virtual Task<TransactionReceipt> UnregisterModuleRequestAndWaitForReceiptAsync(byte[] moduleId, BigInteger deadline, List<byte[]> signatures, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnregisterModuleRequestAndWaitForReceiptAsync(byte[] moduleId, BigInteger deadline, List<byte[]> signatures, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unregisterModuleFunction = new UnregisterModuleFunction();
                 unregisterModuleFunction.ModuleId = moduleId;
@@ -355,7 +355,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(updateAdminsFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpdateAdminsRequestAndWaitForReceiptAsync(UpdateAdminsFunction updateAdminsFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpdateAdminsRequestAndWaitForReceiptAsync(UpdateAdminsFunction updateAdminsFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(updateAdminsFunction, cancellationToken);
         }
@@ -371,7 +371,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Interfaces.ISmartAccountFactory
              return ContractHandler.SendRequestAsync(updateAdminsFunction);
         }
 
-        public virtual Task<TransactionReceipt> UpdateAdminsRequestAndWaitForReceiptAsync(List<string> newAdmins, BigInteger newThreshold, BigInteger deadline, List<byte[]> signatures, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UpdateAdminsRequestAndWaitForReceiptAsync(List<string> newAdmins, BigInteger newThreshold, BigInteger deadline, List<byte[]> signatures, CancellationToken cancellationToken = default(CancellationToken))
         {
             var updateAdminsFunction = new UpdateAdminsFunction();
                 updateAdminsFunction.NewAdmins = newAdmins;

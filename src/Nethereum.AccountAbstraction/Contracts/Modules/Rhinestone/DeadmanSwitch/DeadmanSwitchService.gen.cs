@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
 {
     public partial class DeadmanSwitchService: DeadmanSwitchServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, DeadmanSwitchDeployment deadmanSwitchDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, DeadmanSwitchDeployment deadmanSwitchDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<DeadmanSwitchDeployment>().SendRequestAndWaitForReceiptAsync(deadmanSwitchDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<DeadmanSwitchDeployment>().SendRequestAndWaitForReceiptAsync(deadmanSwitchDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, DeadmanSwitchDeployment deadmanSwitchDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
             return web3.Eth.GetContractDeploymentHandler<DeadmanSwitchDeployment>().SendRequestAsync(deadmanSwitchDeployment);
         }
 
-        public static async Task<DeadmanSwitchService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, DeadmanSwitchDeployment deadmanSwitchDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<DeadmanSwitchService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, DeadmanSwitchDeployment deadmanSwitchDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, deadmanSwitchDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, deadmanSwitchDeployment, cancellationToken);
             return new DeadmanSwitchService(web3, receipt.ContractAddress);
         }
 
@@ -57,12 +57,12 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync<ClearTrustedForwarderFunction>();
         }
 
-        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(ClearTrustedForwarderFunction clearTrustedForwarderFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(ClearTrustedForwarderFunction clearTrustedForwarderFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(clearTrustedForwarderFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ClearTrustedForwarderRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<ClearTrustedForwarderFunction>(null, cancellationToken);
         }
@@ -155,7 +155,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -168,7 +168,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -181,7 +181,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -194,7 +194,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -207,7 +207,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(PostCheckFunction postCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(postCheckFunction, cancellationToken);
         }
@@ -220,7 +220,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(postCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PostCheckRequestAndWaitForReceiptAsync(byte[] hookData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var postCheckFunction = new PostCheckFunction();
                 postCheckFunction.HookData = hookData;
@@ -233,7 +233,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(PreCheckFunction preCheckFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(preCheckFunction, cancellationToken);
         }
@@ -248,7 +248,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(preCheckFunction);
         }
 
-        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PreCheckRequestAndWaitForReceiptAsync(string msgSender, BigInteger msgValue, byte[] msgData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var preCheckFunction = new PreCheckFunction();
                 preCheckFunction.MsgSender = msgSender;
@@ -263,7 +263,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(setNomineeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetNomineeRequestAndWaitForReceiptAsync(SetNomineeFunction setNomineeFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetNomineeRequestAndWaitForReceiptAsync(SetNomineeFunction setNomineeFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setNomineeFunction, cancellationToken);
         }
@@ -276,7 +276,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(setNomineeFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetNomineeRequestAndWaitForReceiptAsync(string nominee, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetNomineeRequestAndWaitForReceiptAsync(string nominee, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setNomineeFunction = new SetNomineeFunction();
                 setNomineeFunction.Nominee = nominee;
@@ -289,7 +289,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(setTimeoutFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetTimeoutRequestAndWaitForReceiptAsync(SetTimeoutFunction setTimeoutFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetTimeoutRequestAndWaitForReceiptAsync(SetTimeoutFunction setTimeoutFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setTimeoutFunction, cancellationToken);
         }
@@ -302,7 +302,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(setTimeoutFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetTimeoutRequestAndWaitForReceiptAsync(ulong timeout, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetTimeoutRequestAndWaitForReceiptAsync(ulong timeout, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setTimeoutFunction = new SetTimeoutFunction();
                 setTimeoutFunction.Timeout = timeout;
@@ -315,7 +315,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(setTrustedForwarderFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(SetTrustedForwarderFunction setTrustedForwarderFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(SetTrustedForwarderFunction setTrustedForwarderFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setTrustedForwarderFunction, cancellationToken);
         }
@@ -328,7 +328,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(setTrustedForwarderFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(string forwarder, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetTrustedForwarderRequestAndWaitForReceiptAsync(string forwarder, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setTrustedForwarderFunction = new SetTrustedForwarderFunction();
                 setTrustedForwarderFunction.Forwarder = forwarder;
@@ -355,7 +355,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(ValidateUserOpFunction validateUserOpFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(validateUserOpFunction, cancellationToken);
         }
@@ -369,7 +369,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.DeadmanSwitc
              return ContractHandler.SendRequestAsync(validateUserOpFunction);
         }
 
-        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ValidateUserOpRequestAndWaitForReceiptAsync(PackedUserOperation userOp, byte[] userOpHash, CancellationToken cancellationToken = default(CancellationToken))
         {
             var validateUserOpFunction = new ValidateUserOpFunction();
                 validateUserOpFunction.UserOp = userOp;

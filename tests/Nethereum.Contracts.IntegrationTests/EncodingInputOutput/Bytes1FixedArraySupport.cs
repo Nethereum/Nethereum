@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Threading;
+using System.Collections.Generic;
 using Nethereum.Hex.HexTypes;
 using Nethereum.XUnitEthereumClients;
 using Xunit; 
@@ -55,7 +56,7 @@ function initTestArrayExternally(bytes1[50] array)
 
             var receipt =
                 await web3.Eth.DeployContract.SendRequestAndWaitForReceiptAsync(BYTE_CODE, senderAddress,
-                    new HexBigInteger(900000), null);
+                    new HexBigInteger(900000), default(CancellationToken));
             var contract = web3.Eth.GetContract(ABI, receipt.ContractAddress);
 
             var function = contract.GetFunction("getTestArray");
@@ -72,7 +73,7 @@ function initTestArrayExternally(bytes1[50] array)
 
             var functionInit = contract.GetFunction("initTestArrayExternally");
             receipt = await functionInit.SendTransactionAndWaitForReceiptAsync(senderAddress, new HexBigInteger(900000),
-                null, null, listByteArray);
+                null, default(CancellationToken), listByteArray);
 
             result = await function.CallAsync<List<byte>>();
 
@@ -93,7 +94,7 @@ function initTestArrayExternally(bytes1[50] array)
 
             var receipt =
                 await web3.Eth.DeployContract.SendRequestAndWaitForReceiptAsync(BYTE_CODE, senderAddress,
-                    new HexBigInteger(900000), null);
+                    new HexBigInteger(900000), default(CancellationToken));
             var contract = web3.Eth.GetContract(ABI, receipt.ContractAddress);
 
             var function = contract.GetFunction("getTestArray");
@@ -110,7 +111,7 @@ function initTestArrayExternally(bytes1[50] array)
 
             var functionInit = contract.GetFunction("initTestArrayExternally");
             receipt = await functionInit.SendTransactionAndWaitForReceiptAsync(senderAddress, new HexBigInteger(900000),
-                null, null, listByteArray);
+                null, default(CancellationToken), listByteArray);
 
             result = await function.CallAsync<List<byte>>();
 

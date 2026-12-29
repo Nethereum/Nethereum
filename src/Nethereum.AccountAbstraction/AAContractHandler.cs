@@ -270,17 +270,7 @@ namespace Nethereum.AccountAbstraction
         }
 
         public override async Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage = null, CancellationTokenSource tokenSource = null)
-        {
-            if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
-            SetAddressFrom(transactionMessage);
-
-            var packedOp = await CreateUserOperationAsync(transactionMessage);
-            return await SendAndWaitForReceiptAsync(packedOp, tokenSource?.Token);
-        }
-
-        public override async Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage, CancellationToken cancellationToken)
+            TEthereumContractFunctionMessage transactionMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
             SetAddressFrom(transactionMessage);
@@ -332,7 +322,7 @@ namespace Nethereum.AccountAbstraction
                 calls.Select(c => (ContractAddress, c.Value, c.CallData)).ToList());
 
             var packedOp = await CreateUserOperationFromCallDataAsync(callData);
-            return await SendAndWaitForReceiptAsync(packedOp, null);
+            return await SendAndWaitForReceiptAsync(packedOp, default(CancellationToken));
         }
 
         public async Task<AATransactionReceipt> BatchExecuteAsync(params byte[][] callDatas)
@@ -598,7 +588,7 @@ namespace Nethereum.AccountAbstraction
         }
 
         private async Task<AATransactionReceipt> SendAndWaitForReceiptAsync(
-            PackedUserOperation packedOp, CancellationToken? cancellationToken)
+            PackedUserOperation packedOp, CancellationToken cancellationToken)
         {
             var rpcUserOp = UserOperationConverter.ToRpcFormat(packedOp);
             AttachPendingEip7702Auth(rpcUserOp);
@@ -615,7 +605,7 @@ namespace Nethereum.AccountAbstraction
         }
 
         private async Task<RPC.AccountAbstraction.DTOs.UserOperationReceipt> WaitForReceiptAsync(
-            string userOpHash, CancellationToken? cancellationToken)
+            string userOpHash, CancellationToken cancellationToken)
         {
             var timeout = TimeSpan.FromMilliseconds(GasConfig.ReceiptTimeoutMs);
             var pollInterval = TimeSpan.FromMilliseconds(GasConfig.ReceiptPollIntervalMs);
@@ -623,7 +613,7 @@ namespace Nethereum.AccountAbstraction
 
             while (stopwatch.Elapsed < timeout)
             {
-                cancellationToken?.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested();
 
                 var receipt = await _bundlerService.GetUserOperationReceipt.SendRequestAsync(userOpHash);
                 if (receipt != null)

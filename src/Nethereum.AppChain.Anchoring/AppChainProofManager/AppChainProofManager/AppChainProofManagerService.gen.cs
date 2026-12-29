@@ -16,9 +16,9 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
 {
     public partial class AppChainProofManagerService: AppChainProofManagerServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AppChainProofManagerDeployment appChainProofManagerDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, AppChainProofManagerDeployment appChainProofManagerDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<AppChainProofManagerDeployment>().SendRequestAndWaitForReceiptAsync(appChainProofManagerDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<AppChainProofManagerDeployment>().SendRequestAndWaitForReceiptAsync(appChainProofManagerDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, AppChainProofManagerDeployment appChainProofManagerDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
             return web3.Eth.GetContractDeploymentHandler<AppChainProofManagerDeployment>().SendRequestAsync(appChainProofManagerDeployment);
         }
 
-        public static async Task<AppChainProofManagerService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AppChainProofManagerDeployment appChainProofManagerDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<AppChainProofManagerService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, AppChainProofManagerDeployment appChainProofManagerDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, appChainProofManagerDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, appChainProofManagerDeployment, cancellationToken);
             return new AppChainProofManagerService(web3, receipt.ContractAddress);
         }
 
@@ -109,7 +109,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(claimProofTimeoutFunction);
         }
 
-        public virtual Task<TransactionReceipt> ClaimProofTimeoutRequestAndWaitForReceiptAsync(ClaimProofTimeoutFunction claimProofTimeoutFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ClaimProofTimeoutRequestAndWaitForReceiptAsync(ClaimProofTimeoutFunction claimProofTimeoutFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(claimProofTimeoutFunction, cancellationToken);
         }
@@ -123,7 +123,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(claimProofTimeoutFunction);
         }
 
-        public virtual Task<TransactionReceipt> ClaimProofTimeoutRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> ClaimProofTimeoutRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, CancellationToken cancellationToken = default(CancellationToken))
         {
             var claimProofTimeoutFunction = new ClaimProofTimeoutFunction();
                 claimProofTimeoutFunction.ChainId = chainId;
@@ -137,7 +137,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(fulfillBlockProofFunction);
         }
 
-        public virtual Task<TransactionReceipt> FulfillBlockProofRequestAndWaitForReceiptAsync(FulfillBlockProofFunction fulfillBlockProofFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> FulfillBlockProofRequestAndWaitForReceiptAsync(FulfillBlockProofFunction fulfillBlockProofFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(fulfillBlockProofFunction, cancellationToken);
         }
@@ -158,7 +158,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(fulfillBlockProofFunction);
         }
 
-        public virtual Task<TransactionReceipt> FulfillBlockProofRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, ulong anchorEndBlock, byte[] blockHash, byte[] preStateRoot, byte[] postStateRoot, List<byte[]> merkleProof, byte[] zkProof, byte proofSystem, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> FulfillBlockProofRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, ulong anchorEndBlock, byte[] blockHash, byte[] preStateRoot, byte[] postStateRoot, List<byte[]> merkleProof, byte[] zkProof, byte proofSystem, CancellationToken cancellationToken = default(CancellationToken))
         {
             var fulfillBlockProofFunction = new FulfillBlockProofFunction();
                 fulfillBlockProofFunction.ChainId = chainId;
@@ -224,12 +224,12 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync<PauseFunction>();
         }
 
-        public virtual Task<TransactionReceipt> PauseRequestAndWaitForReceiptAsync(PauseFunction pauseFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PauseRequestAndWaitForReceiptAsync(PauseFunction pauseFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(pauseFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> PauseRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> PauseRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<PauseFunction>(null, cancellationToken);
         }
@@ -306,7 +306,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(requestBlockProofFunction);
         }
 
-        public virtual Task<TransactionReceipt> RequestBlockProofRequestAndWaitForReceiptAsync(RequestBlockProofFunction requestBlockProofFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RequestBlockProofRequestAndWaitForReceiptAsync(RequestBlockProofFunction requestBlockProofFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(requestBlockProofFunction, cancellationToken);
         }
@@ -320,7 +320,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(requestBlockProofFunction);
         }
 
-        public virtual Task<TransactionReceipt> RequestBlockProofRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RequestBlockProofRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, CancellationToken cancellationToken = default(CancellationToken))
         {
             var requestBlockProofFunction = new RequestBlockProofFunction();
                 requestBlockProofFunction.ChainId = chainId;
@@ -334,7 +334,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(setProofBondFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetProofBondRequestAndWaitForReceiptAsync(SetProofBondFunction setProofBondFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetProofBondRequestAndWaitForReceiptAsync(SetProofBondFunction setProofBondFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setProofBondFunction, cancellationToken);
         }
@@ -348,7 +348,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(setProofBondFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetProofBondRequestAndWaitForReceiptAsync(ulong chainId, BigInteger newBond, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetProofBondRequestAndWaitForReceiptAsync(ulong chainId, BigInteger newBond, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setProofBondFunction = new SetProofBondFunction();
                 setProofBondFunction.ChainId = chainId;
@@ -362,7 +362,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(setProofWindowFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetProofWindowRequestAndWaitForReceiptAsync(SetProofWindowFunction setProofWindowFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetProofWindowRequestAndWaitForReceiptAsync(SetProofWindowFunction setProofWindowFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setProofWindowFunction, cancellationToken);
         }
@@ -376,7 +376,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(setProofWindowFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetProofWindowRequestAndWaitForReceiptAsync(ulong chainId, BigInteger newWindow, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetProofWindowRequestAndWaitForReceiptAsync(ulong chainId, BigInteger newWindow, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setProofWindowFunction = new SetProofWindowFunction();
                 setProofWindowFunction.ChainId = chainId;
@@ -390,7 +390,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(submitBlockProofFunction);
         }
 
-        public virtual Task<TransactionReceipt> SubmitBlockProofRequestAndWaitForReceiptAsync(SubmitBlockProofFunction submitBlockProofFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SubmitBlockProofRequestAndWaitForReceiptAsync(SubmitBlockProofFunction submitBlockProofFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(submitBlockProofFunction, cancellationToken);
         }
@@ -411,7 +411,7 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync(submitBlockProofFunction);
         }
 
-        public virtual Task<TransactionReceipt> SubmitBlockProofRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, ulong anchorEndBlock, byte[] blockHash, byte[] preStateRoot, byte[] postStateRoot, List<byte[]> merkleProof, byte[] zkProof, byte proofSystem, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SubmitBlockProofRequestAndWaitForReceiptAsync(ulong chainId, ulong blockNumber, ulong anchorEndBlock, byte[] blockHash, byte[] preStateRoot, byte[] postStateRoot, List<byte[]> merkleProof, byte[] zkProof, byte proofSystem, CancellationToken cancellationToken = default(CancellationToken))
         {
             var submitBlockProofFunction = new SubmitBlockProofFunction();
                 submitBlockProofFunction.ChainId = chainId;
@@ -437,12 +437,12 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync<UnpauseFunction>();
         }
 
-        public virtual Task<TransactionReceipt> UnpauseRequestAndWaitForReceiptAsync(UnpauseFunction unpauseFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnpauseRequestAndWaitForReceiptAsync(UnpauseFunction unpauseFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unpauseFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> UnpauseRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> UnpauseRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<UnpauseFunction>(null, cancellationToken);
         }
@@ -457,12 +457,12 @@ namespace Nethereum.AppChain.Anchoring.AppChainProofManager
              return ContractHandler.SendRequestAsync<WithdrawBondFunction>();
         }
 
-        public virtual Task<TransactionReceipt> WithdrawBondRequestAndWaitForReceiptAsync(WithdrawBondFunction withdrawBondFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawBondRequestAndWaitForReceiptAsync(WithdrawBondFunction withdrawBondFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(withdrawBondFunction, cancellationToken);
         }
 
-        public virtual Task<TransactionReceipt> WithdrawBondRequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> WithdrawBondRequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync<WithdrawBondFunction>(null, cancellationToken);
         }

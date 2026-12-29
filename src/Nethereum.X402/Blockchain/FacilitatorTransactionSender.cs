@@ -44,21 +44,22 @@ internal sealed class FacilitatorTransactionSender
         IWeb3 web3,
         IContractHandler contractHandler,
         TFunction function,
-        CancellationTokenSource receiptBound)
+        TimeSpan lockTimeout,
+        Action onLockAcquired,
+        CancellationToken cancellationToken)
         where TFunction : FunctionMessage, new()
     {
-        var settlementBound = receiptBound as SettlementBound;
         var transactionHash = await SendUnderLockAsync(
             web3,
-            settlementBound?.Duration,
+            lockTimeout,
             CancellationToken.None,
             () =>
             {
-                settlementBound?.Start();
+                onLockAcquired();
                 return SendFunctionAsync(web3, contractHandler, function);
             }).ConfigureAwait(false);
 
-        return await WaitForReceiptAsync(web3, transactionHash, receiptBound.Token, _options.RequiredConfirmations).ConfigureAwait(false);
+        return await WaitForReceiptAsync(web3, transactionHash, cancellationToken, _options.RequiredConfirmations).ConfigureAwait(false);
     }
 
     public async Task<TransactionReceipt> ConfirmRecoveredAsync(

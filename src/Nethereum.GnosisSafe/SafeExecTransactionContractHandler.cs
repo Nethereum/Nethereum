@@ -65,25 +65,12 @@ namespace Nethereum.GnosisSafe
         }
 
         public override async Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage = null, CancellationTokenSource tokenSource = null)
-        {
-            
-            if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
-            var execTransactionFunction = await CreateExecTransactionFunction(transactionMessage);
-
-            return await SafeService.ExecTransactionRequestAndWaitForReceiptAsync(execTransactionFunction);
-        }
-
-       
-
-        public override async Task<TransactionReceipt> SendRequestAndWaitForReceiptAsync<TEthereumContractFunctionMessage>(
-            TEthereumContractFunctionMessage transactionMessage, CancellationToken cancellationToken)
-
+            TEthereumContractFunctionMessage transactionMessage = null, CancellationToken cancellationToken = default(CancellationToken))
         {
             if (transactionMessage == null) transactionMessage = new TEthereumContractFunctionMessage();
             var execTransactionFunction = await CreateExecTransactionFunction(transactionMessage);
 
-            return await SafeService.ExecTransactionRequestAndWaitForReceiptAsync(execTransactionFunction);
+            return await SafeService.ExecTransactionRequestAndWaitForReceiptAsync(execTransactionFunction, cancellationToken);
         }
 
         private async Task<ExecTransactionFunction> CreateExecTransactionFunction<TEthereumContractFunctionMessage>(TEthereumContractFunctionMessage transactionMessage) where TEthereumContractFunctionMessage : FunctionMessage, new()

@@ -17,9 +17,9 @@ namespace Nethereum.Mud.Contracts.World.Modules.Unstable_DelegationWithSignature
 {
     public partial class UnstableDelegationwithsignaturemoduleService : ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UnstableDelegationwithsignaturemoduleDeployment unstableDelegationwithsignaturemoduleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(IWeb3 web3, UnstableDelegationwithsignaturemoduleDeployment unstableDelegationwithsignaturemoduleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<UnstableDelegationwithsignaturemoduleDeployment>().SendRequestAndWaitForReceiptAsync(unstableDelegationwithsignaturemoduleDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<UnstableDelegationwithsignaturemoduleDeployment>().SendRequestAndWaitForReceiptAsync(unstableDelegationwithsignaturemoduleDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(IWeb3 web3, UnstableDelegationwithsignaturemoduleDeployment unstableDelegationwithsignaturemoduleDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.Mud.Contracts.World.Modules.Unstable_DelegationWithSignature
             return web3.Eth.GetContractDeploymentHandler<UnstableDelegationwithsignaturemoduleDeployment>().SendRequestAsync(unstableDelegationwithsignaturemoduleDeployment);
         }
 
-        public static async Task<UnstableDelegationwithsignaturemoduleService> DeployContractAndGetServiceAsync(IWeb3 web3, UnstableDelegationwithsignaturemoduleDeployment unstableDelegationwithsignaturemoduleDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<UnstableDelegationwithsignaturemoduleService> DeployContractAndGetServiceAsync(IWeb3 web3, UnstableDelegationwithsignaturemoduleDeployment unstableDelegationwithsignaturemoduleDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, unstableDelegationwithsignaturemoduleDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, unstableDelegationwithsignaturemoduleDeployment, cancellationToken);
             return new UnstableDelegationwithsignaturemoduleService(web3, receipt.ContractAddress);
         }
 
@@ -75,7 +75,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.Unstable_DelegationWithSignature
             return ContractHandler.SendRequestAsync(installRootFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(InstallRootFunction installRootFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(InstallRootFunction installRootFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
             return ContractHandler.SendRequestAndWaitForReceiptAsync(installRootFunction, cancellationToken);
         }
@@ -88,7 +88,7 @@ namespace Nethereum.Mud.Contracts.World.Modules.Unstable_DelegationWithSignature
             return ContractHandler.SendRequestAsync(installRootFunction);
         }
 
-        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallRootRequestAndWaitForReceiptAsync(byte[] encodedArgs, CancellationToken cancellationToken = default(CancellationToken))
         {
             var installRootFunction = new InstallRootFunction();
             installRootFunction.EncodedArgs = encodedArgs;

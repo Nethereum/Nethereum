@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Core.NethereumAccountFactory
 {
     public partial class NethereumAccountFactoryService: NethereumAccountFactoryServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, NethereumAccountFactoryDeployment nethereumAccountFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, NethereumAccountFactoryDeployment nethereumAccountFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<NethereumAccountFactoryDeployment>().SendRequestAndWaitForReceiptAsync(nethereumAccountFactoryDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<NethereumAccountFactoryDeployment>().SendRequestAndWaitForReceiptAsync(nethereumAccountFactoryDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, NethereumAccountFactoryDeployment nethereumAccountFactoryDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Core.NethereumAccountFactory
             return web3.Eth.GetContractDeploymentHandler<NethereumAccountFactoryDeployment>().SendRequestAsync(nethereumAccountFactoryDeployment);
         }
 
-        public static async Task<NethereumAccountFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, NethereumAccountFactoryDeployment nethereumAccountFactoryDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<NethereumAccountFactoryService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, NethereumAccountFactoryDeployment nethereumAccountFactoryDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, nethereumAccountFactoryDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, nethereumAccountFactoryDeployment, cancellationToken);
             return new NethereumAccountFactoryService(web3, receipt.ContractAddress);
         }
 
@@ -63,7 +63,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Core.NethereumAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(CreateAccountFunction createAccountFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(createAccountFunction, cancellationToken);
         }
@@ -77,7 +77,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Core.NethereumAccountFactory
              return ContractHandler.SendRequestAsync(createAccountFunction);
         }
 
-        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(byte[] salt, byte[] initData, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> CreateAccountRequestAndWaitForReceiptAsync(byte[] salt, byte[] initData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var createAccountFunction = new CreateAccountFunction();
                 createAccountFunction.Salt = salt;

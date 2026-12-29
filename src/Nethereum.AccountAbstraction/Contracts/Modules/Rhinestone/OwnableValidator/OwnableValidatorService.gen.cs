@@ -17,9 +17,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
 {
     public partial class OwnableValidatorService: OwnableValidatorServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, OwnableValidatorDeployment ownableValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, OwnableValidatorDeployment ownableValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<OwnableValidatorDeployment>().SendRequestAndWaitForReceiptAsync(ownableValidatorDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<OwnableValidatorDeployment>().SendRequestAndWaitForReceiptAsync(ownableValidatorDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, OwnableValidatorDeployment ownableValidatorDeployment)
@@ -27,9 +27,9 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
             return web3.Eth.GetContractDeploymentHandler<OwnableValidatorDeployment>().SendRequestAsync(ownableValidatorDeployment);
         }
 
-        public static async Task<OwnableValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, OwnableValidatorDeployment ownableValidatorDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<OwnableValidatorService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, OwnableValidatorDeployment ownableValidatorDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ownableValidatorDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ownableValidatorDeployment, cancellationToken);
             return new OwnableValidatorService(web3, receipt.ContractAddress);
         }
 
@@ -52,7 +52,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(addOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddOwnerRequestAndWaitForReceiptAsync(AddOwnerFunction addOwnerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddOwnerRequestAndWaitForReceiptAsync(AddOwnerFunction addOwnerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(addOwnerFunction, cancellationToken);
         }
@@ -65,7 +65,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(addOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> AddOwnerRequestAndWaitForReceiptAsync(string owner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> AddOwnerRequestAndWaitForReceiptAsync(string owner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var addOwnerFunction = new AddOwnerFunction();
                 addOwnerFunction.Owner = owner;
@@ -147,7 +147,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(OnInstallFunction onInstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onInstallFunction, cancellationToken);
         }
@@ -160,7 +160,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(onInstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnInstallRequestAndWaitForReceiptAsync(byte[] data, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onInstallFunction = new OnInstallFunction();
                 onInstallFunction.Data = data;
@@ -173,7 +173,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(OnUninstallFunction onUninstallFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(onUninstallFunction, cancellationToken);
         }
@@ -186,7 +186,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(onUninstallFunction);
         }
 
-        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> OnUninstallRequestAndWaitForReceiptAsync(byte[] returnValue1, CancellationToken cancellationToken = default(CancellationToken))
         {
             var onUninstallFunction = new OnUninstallFunction();
                 onUninstallFunction.ReturnValue1 = returnValue1;
@@ -213,7 +213,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(removeOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveOwnerRequestAndWaitForReceiptAsync(RemoveOwnerFunction removeOwnerFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveOwnerRequestAndWaitForReceiptAsync(RemoveOwnerFunction removeOwnerFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(removeOwnerFunction, cancellationToken);
         }
@@ -227,7 +227,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(removeOwnerFunction);
         }
 
-        public virtual Task<TransactionReceipt> RemoveOwnerRequestAndWaitForReceiptAsync(string prevOwner, string owner, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> RemoveOwnerRequestAndWaitForReceiptAsync(string prevOwner, string owner, CancellationToken cancellationToken = default(CancellationToken))
         {
             var removeOwnerFunction = new RemoveOwnerFunction();
                 removeOwnerFunction.PrevOwner = prevOwner;
@@ -241,7 +241,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(setThresholdFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(SetThresholdFunction setThresholdFunction, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(SetThresholdFunction setThresholdFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(setThresholdFunction, cancellationToken);
         }
@@ -254,7 +254,7 @@ namespace Nethereum.AccountAbstraction.Contracts.Modules.Rhinestone.OwnableValid
              return ContractHandler.SendRequestAsync(setThresholdFunction);
         }
 
-        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(BigInteger threshold, CancellationTokenSource cancellationToken = null)
+        public virtual Task<TransactionReceipt> SetThresholdRequestAndWaitForReceiptAsync(BigInteger threshold, CancellationToken cancellationToken = default(CancellationToken))
         {
             var setThresholdFunction = new SetThresholdFunction();
                 setThresholdFunction.Threshold = threshold;

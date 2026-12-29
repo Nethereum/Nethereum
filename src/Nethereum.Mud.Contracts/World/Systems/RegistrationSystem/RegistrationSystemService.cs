@@ -16,9 +16,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
 {
     public partial class RegistrationSystemService: ContractWeb3ServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, RegistrationSystemDeployment registrationSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, RegistrationSystemDeployment registrationSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<RegistrationSystemDeployment>().SendRequestAndWaitForReceiptAsync(registrationSystemDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<RegistrationSystemDeployment>().SendRequestAndWaitForReceiptAsync(registrationSystemDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, RegistrationSystemDeployment registrationSystemDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
             return web3.Eth.GetContractDeploymentHandler<RegistrationSystemDeployment>().SendRequestAsync(registrationSystemDeployment);
         }
 
-        public static async Task<RegistrationSystemService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, RegistrationSystemDeployment registrationSystemDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<RegistrationSystemService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, RegistrationSystemDeployment registrationSystemDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, registrationSystemDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, registrationSystemDeployment, cancellationToken);
             return new RegistrationSystemService(web3, receipt.ContractAddress);
         }
 
@@ -74,7 +74,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(installModuleFunction);
         }
 
-        public Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(InstallModuleFunction installModuleFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(InstallModuleFunction installModuleFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(installModuleFunction, cancellationToken);
         }
@@ -88,7 +88,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(installModuleFunction);
         }
 
-        public Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(string module, byte[] encodedArgs, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> InstallModuleRequestAndWaitForReceiptAsync(string module, byte[] encodedArgs, CancellationToken cancellationToken = default(CancellationToken))
         {
             var installModuleFunction = new InstallModuleFunction();
                 installModuleFunction.Module = module;
@@ -102,7 +102,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerDelegationFunction);
         }
 
-        public Task<TransactionReceipt> RegisterDelegationRequestAndWaitForReceiptAsync(RegisterDelegationFunction registerDelegationFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterDelegationRequestAndWaitForReceiptAsync(RegisterDelegationFunction registerDelegationFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerDelegationFunction, cancellationToken);
         }
@@ -117,7 +117,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerDelegationFunction);
         }
 
-        public Task<TransactionReceipt> RegisterDelegationRequestAndWaitForReceiptAsync(string delegatee, byte[] delegationControlId, byte[] initCallData, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterDelegationRequestAndWaitForReceiptAsync(string delegatee, byte[] delegationControlId, byte[] initCallData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerDelegationFunction = new RegisterDelegationFunction();
                 registerDelegationFunction.Delegatee = delegatee;
@@ -132,7 +132,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerFunctionSelectorFunction);
         }
 
-        public Task<TransactionReceipt> RegisterFunctionSelectorRequestAndWaitForReceiptAsync(RegisterFunctionSelectorFunction registerFunctionSelectorFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterFunctionSelectorRequestAndWaitForReceiptAsync(RegisterFunctionSelectorFunction registerFunctionSelectorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerFunctionSelectorFunction, cancellationToken);
         }
@@ -146,7 +146,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerFunctionSelectorFunction);
         }
 
-        public Task<TransactionReceipt> RegisterFunctionSelectorRequestAndWaitForReceiptAsync(byte[] systemId, string systemFunctionSignature, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterFunctionSelectorRequestAndWaitForReceiptAsync(byte[] systemId, string systemFunctionSignature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerFunctionSelectorFunction = new RegisterFunctionSelectorFunction();
                 registerFunctionSelectorFunction.SystemId = systemId;
@@ -160,7 +160,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerNamespaceFunction);
         }
 
-        public Task<TransactionReceipt> RegisterNamespaceRequestAndWaitForReceiptAsync(RegisterNamespaceFunction registerNamespaceFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterNamespaceRequestAndWaitForReceiptAsync(RegisterNamespaceFunction registerNamespaceFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerNamespaceFunction, cancellationToken);
         }
@@ -173,7 +173,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerNamespaceFunction);
         }
 
-        public Task<TransactionReceipt> RegisterNamespaceRequestAndWaitForReceiptAsync(byte[] namespaceId, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterNamespaceRequestAndWaitForReceiptAsync(byte[] namespaceId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerNamespaceFunction = new RegisterNamespaceFunction();
                 registerNamespaceFunction.NamespaceId = namespaceId;
@@ -186,7 +186,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerNamespaceDelegationFunction);
         }
 
-        public Task<TransactionReceipt> RegisterNamespaceDelegationRequestAndWaitForReceiptAsync(RegisterNamespaceDelegationFunction registerNamespaceDelegationFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterNamespaceDelegationRequestAndWaitForReceiptAsync(RegisterNamespaceDelegationFunction registerNamespaceDelegationFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerNamespaceDelegationFunction, cancellationToken);
         }
@@ -201,7 +201,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerNamespaceDelegationFunction);
         }
 
-        public Task<TransactionReceipt> RegisterNamespaceDelegationRequestAndWaitForReceiptAsync(byte[] namespaceId, byte[] delegationControlId, byte[] initCallData, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterNamespaceDelegationRequestAndWaitForReceiptAsync(byte[] namespaceId, byte[] delegationControlId, byte[] initCallData, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerNamespaceDelegationFunction = new RegisterNamespaceDelegationFunction();
                 registerNamespaceDelegationFunction.NamespaceId = namespaceId;
@@ -216,7 +216,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerRootFunctionSelectorFunction);
         }
 
-        public Task<TransactionReceipt> RegisterRootFunctionSelectorRequestAndWaitForReceiptAsync(RegisterRootFunctionSelectorFunction registerRootFunctionSelectorFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterRootFunctionSelectorRequestAndWaitForReceiptAsync(RegisterRootFunctionSelectorFunction registerRootFunctionSelectorFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerRootFunctionSelectorFunction, cancellationToken);
         }
@@ -231,7 +231,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerRootFunctionSelectorFunction);
         }
 
-        public Task<TransactionReceipt> RegisterRootFunctionSelectorRequestAndWaitForReceiptAsync(byte[] systemId, string worldFunctionSignature, string systemFunctionSignature, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterRootFunctionSelectorRequestAndWaitForReceiptAsync(byte[] systemId, string worldFunctionSignature, string systemFunctionSignature, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerRootFunctionSelectorFunction = new RegisterRootFunctionSelectorFunction();
                 registerRootFunctionSelectorFunction.SystemId = systemId;
@@ -246,7 +246,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerStoreHookFunction);
         }
 
-        public Task<TransactionReceipt> RegisterStoreHookRequestAndWaitForReceiptAsync(RegisterStoreHookFunction registerStoreHookFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterStoreHookRequestAndWaitForReceiptAsync(RegisterStoreHookFunction registerStoreHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerStoreHookFunction, cancellationToken);
         }
@@ -261,7 +261,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerStoreHookFunction);
         }
 
-        public Task<TransactionReceipt> RegisterStoreHookRequestAndWaitForReceiptAsync(byte[] tableId, string hookAddress, byte enabledHooksBitmap, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterStoreHookRequestAndWaitForReceiptAsync(byte[] tableId, string hookAddress, byte enabledHooksBitmap, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerStoreHookFunction = new RegisterStoreHookFunction();
                 registerStoreHookFunction.TableId = tableId;
@@ -276,7 +276,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerSystemFunction);
         }
 
-        public Task<TransactionReceipt> RegisterSystemRequestAndWaitForReceiptAsync(RegisterSystemFunction registerSystemFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterSystemRequestAndWaitForReceiptAsync(RegisterSystemFunction registerSystemFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerSystemFunction, cancellationToken);
         }
@@ -291,7 +291,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerSystemFunction);
         }
 
-        public Task<TransactionReceipt> RegisterSystemRequestAndWaitForReceiptAsync(byte[] systemId, string system, bool publicAccess, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterSystemRequestAndWaitForReceiptAsync(byte[] systemId, string system, bool publicAccess, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerSystemFunction = new RegisterSystemFunction();
                 registerSystemFunction.SystemId = systemId;
@@ -306,7 +306,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerSystemHookFunction);
         }
 
-        public Task<TransactionReceipt> RegisterSystemHookRequestAndWaitForReceiptAsync(RegisterSystemHookFunction registerSystemHookFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterSystemHookRequestAndWaitForReceiptAsync(RegisterSystemHookFunction registerSystemHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerSystemHookFunction, cancellationToken);
         }
@@ -321,7 +321,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerSystemHookFunction);
         }
 
-        public Task<TransactionReceipt> RegisterSystemHookRequestAndWaitForReceiptAsync(byte[] systemId, string hookAddress, byte enabledHooksBitmap, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterSystemHookRequestAndWaitForReceiptAsync(byte[] systemId, string hookAddress, byte enabledHooksBitmap, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerSystemHookFunction = new RegisterSystemHookFunction();
                 registerSystemHookFunction.SystemId = systemId;
@@ -336,7 +336,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerTableFunction);
         }
 
-        public Task<TransactionReceipt> RegisterTableRequestAndWaitForReceiptAsync(RegisterTableFunction registerTableFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterTableRequestAndWaitForReceiptAsync(RegisterTableFunction registerTableFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(registerTableFunction, cancellationToken);
         }
@@ -354,7 +354,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(registerTableFunction);
         }
 
-        public Task<TransactionReceipt> RegisterTableRequestAndWaitForReceiptAsync(byte[] tableId, byte[] fieldLayout, byte[] keySchema, byte[] valueSchema, List<string> keyNames, List<string> fieldNames, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> RegisterTableRequestAndWaitForReceiptAsync(byte[] tableId, byte[] fieldLayout, byte[] keySchema, byte[] valueSchema, List<string> keyNames, List<string> fieldNames, CancellationToken cancellationToken = default(CancellationToken))
         {
             var registerTableFunction = new RegisterTableFunction();
                 registerTableFunction.TableId = tableId;
@@ -386,7 +386,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterDelegationFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterDelegationRequestAndWaitForReceiptAsync(UnregisterDelegationFunction unregisterDelegationFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterDelegationRequestAndWaitForReceiptAsync(UnregisterDelegationFunction unregisterDelegationFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unregisterDelegationFunction, cancellationToken);
         }
@@ -399,7 +399,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterDelegationFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterDelegationRequestAndWaitForReceiptAsync(string delegatee, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterDelegationRequestAndWaitForReceiptAsync(string delegatee, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unregisterDelegationFunction = new UnregisterDelegationFunction();
                 unregisterDelegationFunction.Delegatee = delegatee;
@@ -412,7 +412,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterNamespaceDelegationFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterNamespaceDelegationRequestAndWaitForReceiptAsync(UnregisterNamespaceDelegationFunction unregisterNamespaceDelegationFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterNamespaceDelegationRequestAndWaitForReceiptAsync(UnregisterNamespaceDelegationFunction unregisterNamespaceDelegationFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unregisterNamespaceDelegationFunction, cancellationToken);
         }
@@ -425,7 +425,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterNamespaceDelegationFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterNamespaceDelegationRequestAndWaitForReceiptAsync(byte[] namespaceId, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterNamespaceDelegationRequestAndWaitForReceiptAsync(byte[] namespaceId, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unregisterNamespaceDelegationFunction = new UnregisterNamespaceDelegationFunction();
                 unregisterNamespaceDelegationFunction.NamespaceId = namespaceId;
@@ -438,7 +438,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterStoreHookFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterStoreHookRequestAndWaitForReceiptAsync(UnregisterStoreHookFunction unregisterStoreHookFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterStoreHookRequestAndWaitForReceiptAsync(UnregisterStoreHookFunction unregisterStoreHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unregisterStoreHookFunction, cancellationToken);
         }
@@ -452,7 +452,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterStoreHookFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterStoreHookRequestAndWaitForReceiptAsync(byte[] tableId, string hookAddress, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterStoreHookRequestAndWaitForReceiptAsync(byte[] tableId, string hookAddress, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unregisterStoreHookFunction = new UnregisterStoreHookFunction();
                 unregisterStoreHookFunction.TableId = tableId;
@@ -466,7 +466,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterSystemHookFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterSystemHookRequestAndWaitForReceiptAsync(UnregisterSystemHookFunction unregisterSystemHookFunction, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterSystemHookRequestAndWaitForReceiptAsync(UnregisterSystemHookFunction unregisterSystemHookFunction, CancellationToken cancellationToken = default(CancellationToken))
         {
              return ContractHandler.SendRequestAndWaitForReceiptAsync(unregisterSystemHookFunction, cancellationToken);
         }
@@ -480,7 +480,7 @@ namespace Nethereum.Mud.Contracts.World.Systems.RegistrationSystem
              return ContractHandler.SendRequestAsync(unregisterSystemHookFunction);
         }
 
-        public Task<TransactionReceipt> UnregisterSystemHookRequestAndWaitForReceiptAsync(byte[] systemId, string hookAddress, CancellationTokenSource cancellationToken = null)
+        public Task<TransactionReceipt> UnregisterSystemHookRequestAndWaitForReceiptAsync(byte[] systemId, string hookAddress, CancellationToken cancellationToken = default(CancellationToken))
         {
             var unregisterSystemHookFunction = new UnregisterSystemHookFunction();
                 unregisterSystemHookFunction.SystemId = systemId;

@@ -16,9 +16,9 @@ namespace Nethereum.AppChain.Anchoring.ZiskVerifier
 {
     public partial class ZiskVerifierService: ZiskVerifierServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierDeployment ziskVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierDeployment ziskVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<ZiskVerifierDeployment>().SendRequestAndWaitForReceiptAsync(ziskVerifierDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<ZiskVerifierDeployment>().SendRequestAndWaitForReceiptAsync(ziskVerifierDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierDeployment ziskVerifierDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AppChain.Anchoring.ZiskVerifier
             return web3.Eth.GetContractDeploymentHandler<ZiskVerifierDeployment>().SendRequestAsync(ziskVerifierDeployment);
         }
 
-        public static async Task<ZiskVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierDeployment ziskVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<ZiskVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, ZiskVerifierDeployment ziskVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ziskVerifierDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, ziskVerifierDeployment, cancellationToken);
             return new ZiskVerifierService(web3, receipt.ContractAddress);
         }
 

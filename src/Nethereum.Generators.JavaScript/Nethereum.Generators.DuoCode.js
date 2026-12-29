@@ -4766,7 +4766,7 @@ $d.define(Nethereum.Generators.Service.ContractDeploymentServiceMethodsCSharpTem
         var messageType = this._contractDeploymentCQSMessageModel.GetTypeName();
         var messageVariableName = this._contractDeploymentCQSMessageModel.GetVariableName();
 
-        var sendRequestReceipt = String.Format("{0}public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, {1} {2}, CancellationTokenSource cancellationTokenSource = null)\r\n{3}{{\r\n{4}return web3.Eth.GetContractDeploymentHandler<{5}>().SendRequestAndWaitForReceiptAsync({6}, cancellationTokenSource);\r\n{7}}}", 
+        var sendRequestReceipt = String.Format("{0}public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, {1} {2}, CancellationToken cancellationToken = default(CancellationToken))\r\n{3}{{\r\n{4}return web3.Eth.GetContractDeploymentHandler<{5}>().SendRequestAndWaitForReceiptAsync({6}, cancellationToken);\r\n{7}}}",
             [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, messageType, messageVariableName, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, 
                 Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, messageVariableName, 
                 Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
@@ -4776,7 +4776,7 @@ $d.define(Nethereum.Generators.Service.ContractDeploymentServiceMethodsCSharpTem
                 Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, messageVariableName, 
                 Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-        var sendRequestContract = String.Format("{0}public static async Task<{1}> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, {2} {3}, CancellationTokenSource cancellationTokenSource = null)\r\n{4}{{\r\n{5}var receipt = await DeployContractAndWaitForReceiptAsync(web3, {6}, cancellationTokenSource);\r\n{7}return new {8}(web3, receipt.ContractAddress);\r\n{9}}}", 
+        var sendRequestContract = String.Format("{0}public static async Task<{1}> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, {2} {3}, CancellationToken cancellationToken = default(CancellationToken))\r\n{4}{{\r\n{5}var receipt = await DeployContractAndWaitForReceiptAsync(web3, {6}, cancellationToken);\r\n{7}return new {8}(web3, receipt.ContractAddress);\r\n{9}}}",
             [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, this._serviceModel.GetTypeName(), messageType, 
                 messageVariableName, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                 messageVariableName, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, this._serviceModel.GetTypeName(), 
@@ -4942,16 +4942,16 @@ $d.define(Nethereum.Generators.Service.FunctionServiceMethodCSharpTemplate, null
                     Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageVariableName, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
 
-            var transactionRequestAndReceiptWithInput = String.Format("{0}public virtual Task<TransactionReceipt> {1}RequestAndWaitForReceiptAsync({2} {3}, CancellationTokenSource cancellationToken = null)\r\n{4}{{\r\n{5} return ContractHandler.SendRequestAndWaitForReceiptAsync({6}, cancellationToken);\r\n{7}}}", 
+            var transactionRequestAndReceiptWithInput = String.Format("{0}public virtual Task<TransactionReceipt> {1}RequestAndWaitForReceiptAsync({2} {3}, CancellationToken cancellationToken = default(CancellationToken))\r\n{4}{{\r\n{5} return ContractHandler.SendRequestAndWaitForReceiptAsync({6}, cancellationToken);\r\n{7}}}",
                 [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, functionNameUpper, messageType, messageVariableName, 
                     Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                     messageVariableName, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-            var transactionRequestAndReceiptWithoutInput = String.Format("{0}public virtual Task<TransactionReceipt> {1}RequestAndWaitForReceiptAsync(CancellationTokenSource cancellationToken = null)\r\n{2}{{\r\n{3} return ContractHandler.SendRequestAndWaitForReceiptAsync<{4}>(null, cancellationToken);\r\n{5}}}", 
+            var transactionRequestAndReceiptWithoutInput = String.Format("{0}public virtual Task<TransactionReceipt> {1}RequestAndWaitForReceiptAsync(CancellationToken cancellationToken = default(CancellationToken))\r\n{2}{{\r\n{3} return ContractHandler.SendRequestAndWaitForReceiptAsync<{4}>(null, cancellationToken);\r\n{5}}}",
                 [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, functionNameUpper, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, 
                     Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-            var transactionRequestAndReceiptWithSimpleParams = String.Format("{0}public virtual Task<TransactionReceipt> {1}RequestAndWaitForReceiptAsync({2}, CancellationTokenSource cancellationToken = null)\r\n{3}{{\r\n{4}var {5} = new {6}();\r\n{7}\r\n{8}\r\n{9} return ContractHandler.SendRequestAndWaitForReceiptAsync({10}, cancellationToken);\r\n{11}}}", 
+            var transactionRequestAndReceiptWithSimpleParams = String.Format("{0}public virtual Task<TransactionReceipt> {1}RequestAndWaitForReceiptAsync({2}, CancellationToken cancellationToken = default(CancellationToken))\r\n{3}{{\r\n{4}var {5} = new {6}();\r\n{7}\r\n{8}\r\n{9} return ContractHandler.SendRequestAndWaitForReceiptAsync({10}, cancellationToken);\r\n{11}}}",
                 [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, functionNameUpper, this._parameterAbiFunctionDtocSharpTemplate.GenerateAllFunctionParameters(functionABIModel.get_FunctionABI().get_InputParameters()), 
                     Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                     messageVariableName, messageType, this._parameterAbiFunctionDtocSharpTemplate.GenerateAssigmentFunctionParametersToProperties(functionABIModel.get_FunctionABI().get_InputParameters(), 
@@ -5022,7 +5022,7 @@ $d.define(Nethereum.Generators.Service.ContractDeploymentServiceMethodsFSharpTem
         var messageType = this._contractDeploymentCQSMessageModel.GetTypeName();
         var messageVariableName = this._contractDeploymentCQSMessageModel.GetVariableName();
 
-        var sendRequestReceipt = String.Format("{0}static member DeployContractAndWaitForReceiptAsync(web3: Web3, {1}: {2}, ?cancellationTokenSource : CancellationTokenSource): Task<TransactionReceipt> = \r\n{3}let cancellationTokenSourceVal = defaultArg cancellationTokenSource null\r\n{4}web3.Eth.GetContractDeploymentHandler<{5}>().SendRequestAndWaitForReceiptAsync({6}, cancellationTokenSourceVal)\r\n{7}", 
+        var sendRequestReceipt = String.Format("{0}static member DeployContractAndWaitForReceiptAsync(web3: Web3, {1}: {2}, ?cancellationToken : CancellationToken): Task<TransactionReceipt> = \r\n{3}let cancellationTokenVal = defaultArg cancellationToken CancellationToken.None\r\n{4}web3.Eth.GetContractDeploymentHandler<{5}>().SendRequestAndWaitForReceiptAsync({6}, cancellationTokenVal)\r\n{7}",
             [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, messageVariableName, messageType, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                 Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, messageVariableName, 
                 Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
@@ -5031,7 +5031,7 @@ $d.define(Nethereum.Generators.Service.ContractDeploymentServiceMethodsFSharpTem
             [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, messageVariableName, messageType, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                 messageType, messageVariableName, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-        var sendRequestContract = String.Format("{0}static member DeployContractAndGetServiceAsync(web3: Web3, {1}: {2}, ?cancellationTokenSource : CancellationTokenSource) = async {{\r\n{3}let cancellationTokenSourceVal = defaultArg cancellationTokenSource null\r\n{4}let! receipt = {5}.DeployContractAndWaitForReceiptAsync(web3, {6}, cancellationTokenSourceVal) |> Async.AwaitTask\r\n{7}return new {8}(web3, receipt.ContractAddress);\r\n{9}}}", 
+        var sendRequestContract = String.Format("{0}static member DeployContractAndGetServiceAsync(web3: Web3, {1}: {2}, ?cancellationToken : CancellationToken) = async {{\r\n{3}let cancellationTokenVal = defaultArg cancellationToken CancellationToken.None\r\n{4}let! receipt = {5}.DeployContractAndWaitForReceiptAsync(web3, {6}, cancellationTokenVal) |> Async.AwaitTask\r\n{7}return new {8}(web3, receipt.ContractAddress);\r\n{9}}}",
             [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, messageVariableName, messageType, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                 Nethereum.Generators.Core.SpaceUtils().Three____Tabs, this._serviceModel.GetTypeName(), 
                 messageVariableName, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, this._serviceModel.GetTypeName(), 
@@ -5099,7 +5099,7 @@ $d.define(Nethereum.Generators.Service.FunctionServiceMethodFSharpTemplate, null
                     messageType, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageVariableName, 
                     Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-            var transactionRequestAndReceipt = String.Format("{0}member this.{1}RequestAndWaitForReceiptAsync({2}: {3}, ?cancellationTokenSource : CancellationTokenSource): Task<TransactionReceipt> =\r\n{4}let cancellationTokenSourceVal = defaultArg cancellationTokenSource null\r\n{5}this.ContractHandler.SendRequestAndWaitForReceiptAsync({6}, cancellationTokenSourceVal);\r\n{7}", 
+            var transactionRequestAndReceipt = String.Format("{0}member this.{1}RequestAndWaitForReceiptAsync({2}: {3}, ?cancellationToken : CancellationToken): Task<TransactionReceipt> =\r\n{4}let cancellationTokenVal = defaultArg cancellationToken CancellationToken.None\r\n{5}this.ContractHandler.SendRequestAndWaitForReceiptAsync({6}, cancellationTokenVal);\r\n{7}",
                 [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, functionNameUpper, messageVariableName, 
                     messageType, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                     messageVariableName, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
@@ -5151,7 +5151,7 @@ $d.define(Nethereum.Generators.Service.ContractDeploymentServiceMethodsVbTemplat
         var messageType = this._contractDeploymentCQSMessageModel.GetTypeName();
         var messageVariableName = this._contractDeploymentCQSMessageModel.GetVariableName();
 
-        var sendRequestReceipt = String.Format("{0}Public Shared Function DeployContractAndWaitForReceiptAsync(ByVal web3 As Nethereum.Web3.IWeb3, ByVal {1} As {2}, ByVal Optional cancellationTokenSource As CancellationTokenSource = Nothing) As Task(Of TransactionReceipt)\r\n{3}\r\n{4}Return web3.Eth.GetContractDeploymentHandler(Of {5})().SendRequestAndWaitForReceiptAsync({6}, cancellationTokenSource)\r\n{7}\r\n{8}End Function", 
+        var sendRequestReceipt = String.Format("{0}Public Shared Function DeployContractAndWaitForReceiptAsync(ByVal web3 As Nethereum.Web3.IWeb3, ByVal {1} As {2}, ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of TransactionReceipt)\r\n{3}\r\n{4}Return web3.Eth.GetContractDeploymentHandler(Of {5})().SendRequestAndWaitForReceiptAsync({6}, cancellationToken)\r\n{7}\r\n{8}End Function",
             [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, messageVariableName, messageType, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, 
                 Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, messageVariableName, 
                 Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
@@ -5161,7 +5161,7 @@ $d.define(Nethereum.Generators.Service.ContractDeploymentServiceMethodsVbTemplat
                 Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, messageVariableName, 
                 Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-        var sendRequestContract = String.Format("{0}Public Shared Async Function DeployContractAndGetServiceAsync(ByVal web3 As Nethereum.Web3.IWeb3, ByVal {1} As {2}, ByVal Optional cancellationTokenSource As CancellationTokenSource = Nothing) As Task(Of {3})\r\n{4}\r\n{5}Dim receipt = Await DeployContractAndWaitForReceiptAsync(web3, {6}, cancellationTokenSource)\r\n{7}Return New {8}(web3, receipt.ContractAddress)\r\n{9}\r\n{10}End Function", 
+        var sendRequestContract = String.Format("{0}Public Shared Async Function DeployContractAndGetServiceAsync(ByVal web3 As Nethereum.Web3.IWeb3, ByVal {1} As {2}, ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of {3})\r\n{4}\r\n{5}Dim receipt = Await DeployContractAndWaitForReceiptAsync(web3, {6}, cancellationToken)\r\n{7}Return New {8}(web3, receipt.ContractAddress)\r\n{9}\r\n{10}End Function",
             [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, messageVariableName, messageType, this._serviceModel.GetTypeName(), 
                 Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                 messageVariableName, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, this._serviceModel.GetTypeName(), 
@@ -5291,19 +5291,19 @@ $d.define(Nethereum.Generators.Service.FunctionServiceMethodVbTemplate, null, fu
                     Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, messageVariableName, 
                     Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-            var transactionRequestAndReceiptWithInput = String.Format("{0}Public Function {1}RequestAndWaitForReceiptAsync(ByVal {2} As {3}, ByVal Optional cancellationToken As CancellationTokenSource = Nothing) As Task(Of TransactionReceipt)\r\n{4}\r\n{5}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {6})({7}, cancellationToken)\r\n{8}\r\n{9}End Function", 
+            var transactionRequestAndReceiptWithInput = String.Format("{0}Public Function {1}RequestAndWaitForReceiptAsync(ByVal {2} As {3}, ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of TransactionReceipt)\r\n{4}\r\n{5}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {6})({7}, cancellationToken)\r\n{8}\r\n{9}End Function",
                 [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, functionNameUpper, messageVariableName, 
                     messageType, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 
                     messageType, messageVariableName, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, 
                     Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
-            var transactionRequestAndReceiptWithoutInput = String.Format("{0}Public Function {1}RequestAndWaitForReceiptAsync(ByVal Optional cancellationToken As CancellationTokenSource = Nothing) As Task(Of TransactionReceipt)\r\n{2}\r\n{3}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {4})(Nothing, cancellationToken)\r\n{5}\r\n{6}End Function", 
+            var transactionRequestAndReceiptWithoutInput = String.Format("{0}Public Function {1}RequestAndWaitForReceiptAsync(ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of TransactionReceipt)\r\n{2}\r\n{3}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {4})(Nothing, cancellationToken)\r\n{5}\r\n{6}End Function",
                 [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, functionNameUpper, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, 
                     Nethereum.Generators.Core.SpaceUtils().Three____Tabs, messageType, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, 
                     Nethereum.Generators.Core.SpaceUtils().Two___Tabs]);
 
 
-            var transactionRequestAndReceiptWithSimpleParams = String.Format("{0}\r\n{1}Public Function {2}RequestAndWaitForReceiptAsync({3}, ByVal Optional cancellationToken As CancellationTokenSource = Nothing) As Task(Of TransactionReceipt)\r\n{4}\r\n{5}Dim {6} = New {7}()\r\n{8}\r\n{9}\r\n{10}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {11})({12}, cancellationToken)\r\n{13}\r\n{14}End Function", 
+            var transactionRequestAndReceiptWithSimpleParams = String.Format("{0}\r\n{1}Public Function {2}RequestAndWaitForReceiptAsync({3}, ByVal Optional cancellationToken As CancellationToken = Nothing) As Task(Of TransactionReceipt)\r\n{4}\r\n{5}Dim {6} = New {7}()\r\n{8}\r\n{9}\r\n{10}Return ContractHandler.SendRequestAndWaitForReceiptAsync(Of {11})({12}, cancellationToken)\r\n{13}\r\n{14}End Function",
                 [Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Two___Tabs, 
                     functionNameUpper, this._parameterAbiFunctionDtoVbTemplate.GenerateAllFunctionParameters(functionABIModel.get_FunctionABI().get_InputParameters()), 
                     Nethereum.Generators.Core.SpaceUtils().Two___Tabs, Nethereum.Generators.Core.SpaceUtils().Three____Tabs, 

@@ -181,7 +181,7 @@ var receipt = await transferFunction.SendTransactionAndWaitForReceiptAsync(
     whaleAddress, // from (impersonated)
     new HexBigInteger(300000), // gas
     null, // value
-    null, // cancellation token source
+    CancellationToken.None,
     "0xYourTestAccount", // to
     1000000 // amount
 );
@@ -285,7 +285,7 @@ await contract.GetFunction("withdraw").SendTransactionAndWaitForReceiptAsync(
     account.Address,
     new HexBigInteger(300000), // gas
     null, // value
-    null, // cancellation token source
+    CancellationToken.None,
     1000000 // amount
 );
 var balance1 = await contract.GetFunction("getBalance").CallAsync<int>();
@@ -299,7 +299,7 @@ await contract.GetFunction("deposit").SendTransactionAndWaitForReceiptAsync(
     account.Address,
     new HexBigInteger(300000), // gas
     null, // value
-    null, // cancellation token source
+    CancellationToken.None,
     500000 // amount
 );
 var balance2 = await contract.GetFunction("getBalance").CallAsync<int>();

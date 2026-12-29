@@ -171,6 +171,11 @@ namespace Nethereum.DevP2P.Sync.Snap.Bootstrap
         {
             try { backfillCts.Cancel(); }
             catch (ObjectDisposedException) { }
+            await WaitForStopAsync(backfill, logger).ConfigureAwait(false);
+        }
+
+        internal static async Task WaitForStopAsync(Task backfill, ILogger logger)
+        {
             if (backfill == null) return;
             if (await Task.WhenAny(backfill, Task.Delay(SnapBootstrapper.BackfillStopTimeout)).ConfigureAwait(false) != backfill)
             {

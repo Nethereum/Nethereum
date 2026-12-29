@@ -16,9 +16,9 @@ namespace Nethereum.AppChain.Anchoring.MockProofVerifier
 {
     public partial class MockProofVerifierService: MockProofVerifierServiceBase
     {
-        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MockProofVerifierDeployment mockProofVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static Task<TransactionReceipt> DeployContractAndWaitForReceiptAsync(Nethereum.Web3.IWeb3 web3, MockProofVerifierDeployment mockProofVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return web3.Eth.GetContractDeploymentHandler<MockProofVerifierDeployment>().SendRequestAndWaitForReceiptAsync(mockProofVerifierDeployment, cancellationTokenSource);
+            return web3.Eth.GetContractDeploymentHandler<MockProofVerifierDeployment>().SendRequestAndWaitForReceiptAsync(mockProofVerifierDeployment, cancellationToken);
         }
 
         public static Task<string> DeployContractAsync(Nethereum.Web3.IWeb3 web3, MockProofVerifierDeployment mockProofVerifierDeployment)
@@ -26,9 +26,9 @@ namespace Nethereum.AppChain.Anchoring.MockProofVerifier
             return web3.Eth.GetContractDeploymentHandler<MockProofVerifierDeployment>().SendRequestAsync(mockProofVerifierDeployment);
         }
 
-        public static async Task<MockProofVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MockProofVerifierDeployment mockProofVerifierDeployment, CancellationTokenSource cancellationTokenSource = null)
+        public static async Task<MockProofVerifierService> DeployContractAndGetServiceAsync(Nethereum.Web3.IWeb3 web3, MockProofVerifierDeployment mockProofVerifierDeployment, CancellationToken cancellationToken = default(CancellationToken))
         {
-            var receipt = await DeployContractAndWaitForReceiptAsync(web3, mockProofVerifierDeployment, cancellationTokenSource);
+            var receipt = await DeployContractAndWaitForReceiptAsync(web3, mockProofVerifierDeployment, cancellationToken);
             return new MockProofVerifierService(web3, receipt.ContractAddress);
         }
 

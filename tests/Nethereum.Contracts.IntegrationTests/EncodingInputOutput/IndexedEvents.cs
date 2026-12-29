@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System.Threading;
+using System.Numerics;
 using Nethereum.ABI.FunctionEncoding.Attributes;
 using Nethereum.Hex.HexTypes;
 using Nethereum.XUnitEthereumClients;
@@ -58,12 +59,12 @@ namespace Nethereum.Contracts.IntegrationTests.EncodingInputOutput
 
             var receipt =
                 await web3.Eth.DeployContract.SendRequestAndWaitForReceiptAsync(BYTE_CODE, senderAddress,
-                    new HexBigInteger(900000), null).ConfigureAwait(false);
+                    new HexBigInteger(900000), default(CancellationToken)).ConfigureAwait(false);
             var contract = web3.Eth.GetContract(ABI, receipt.ContractAddress);
 
             var function = contract.GetFunction("sendEvent");
             receipt = await function.SendTransactionAndWaitForReceiptAsync(senderAddress, new HexBigInteger(900000),
-                null, null).ConfigureAwait(false);
+                null, default(CancellationToken)).ConfigureAwait(false);
 
 
             var eventLog = contract.GetEvent("Event");
@@ -84,12 +85,12 @@ namespace Nethereum.Contracts.IntegrationTests.EncodingInputOutput
 
             var receipt =
                 await web3.Eth.DeployContract.SendRequestAndWaitForReceiptAsync(BYTE_CODE, senderAddress,
-                    new HexBigInteger(900000), null).ConfigureAwait(false);
+                    new HexBigInteger(900000), default(CancellationToken)).ConfigureAwait(false);
             var contract = web3.Eth.GetContract(ABI, receipt.ContractAddress);
 
             var function = contract.GetFunction("sendEvent");
             receipt = await function.SendTransactionAndWaitForReceiptAsync(senderAddress, new HexBigInteger(900000),
-                null, null).ConfigureAwait(false);
+                null, default(CancellationToken)).ConfigureAwait(false);
 
             var events = receipt.Logs.DecodeAllEvents<EventEventDTO>();
 
