@@ -1678,6 +1678,16 @@ public class PaymentTooEarlyError : IErrorDTO { }
 | `erc20_approval_broadcast_failed` / `erc20_approval_tx_failed` | Relaying the approval failed to broadcast / mined with a failed status |
 | `unsupported_scheme` / `invalid_exact_evm_payload_authorization_value_mismatch` | Defined in `X402ErrorCodes` for API compatibility but never returned by this library: an unsupported scheme is reported as `invalid_exact_evm_scheme` and a value mismatch as `invalid_exact_evm_authorization_value` |
 
+### Troubleshooting an insufficient balance
+
+For `invalid_exact_evm_insufficient_balance` or `permit2_insufficient_balance`, check the selected `PaymentRequirements` entry. Read `balanceOf(payer)` from the `Asset` contract on `Network` and compare it with `Amount` in atomic units. Increasing an allowance does not change this balance.
+
+For example, `Amount = "1000000"` for native USDC on Base (`eip155:8453`) requires 1 USDC. A payer with 0.4 USDC on Base and 0.6 USDC on Arbitrum is still 600,000 units short on Base.
+
+- Check whether another option in `accepts` is already funded and meets your payment policy.
+- Otherwise, fund the payer on the required network. If bridging, compare the minimum received after fees with the shortfall (see an example [Arbitrum to Base USDC quote on Bitpont](https://www.bitpont.com/bridge/arbitrum/usdc/base/usdc/)).
+- Use the payer's wallet as the funding destination, never the merchant's `PayTo`. Recheck the balance before retrying.
+
 ## Payment Flow (v2)
 
 The default `authorization` flow:
