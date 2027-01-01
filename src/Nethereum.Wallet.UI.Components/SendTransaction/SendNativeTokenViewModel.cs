@@ -184,7 +184,7 @@ namespace Nethereum.Wallet.UI.Components.SendTransaction
 
             if (NativeTransfer.IsNativeToken)
             {
-                Transaction.Transaction.Amount = NativeTransfer.Amount;
+                Transaction.Transaction.Amount = NativeTransfer.GetInvariantAmount();
                 Transaction.Transaction.Data = NativeTransfer.TransactionData;
             }
             else
@@ -431,7 +431,7 @@ namespace Nethereum.Wallet.UI.Components.SendTransaction
             get
             {
                 if (SelectedToken == null || !SelectedToken.Price.HasValue) return null;
-                if (!decimal.TryParse(NativeTransfer?.Amount, out var amount)) return null;
+                if (NativeTransfer == null || !NativeTransfer.TryGetAmountValue(out var amount)) return null;
                 var value = amount * SelectedToken.Price.Value;
                 return $"{CurrencySymbol}{value:N2}";
             }
