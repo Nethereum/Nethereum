@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Nethereum.ABI.FunctionEncoding.Attributes;
@@ -70,7 +71,19 @@ namespace Nethereum.Wallet.UI.Components.SendTransaction.Models
         [NotifyPropertyChangedFor(nameof(IsValid))]
         private string _nonce = "";
         
-        public decimal AmountValue => decimal.TryParse(Amount, out var amt) ? amt : 0;
+        // Group separators are not accepted: "1.5" typed where "." groups thousands would otherwise be read as 15.
+        private const NumberStyles AmountNumberStyles =
+            NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite |
+            NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint;
+
+        public bool TryGetAmountValue(out decimal amount) =>
+            decimal.TryParse(Amount, AmountNumberStyles, CultureInfo.CurrentCulture, out amount);
+
+        public decimal AmountValue => TryGetAmountValue(out var amt) ? amt : 0;
+
+        // TransactionModel.Amount is read with the invariant culture, Amount with the culture of the user.
+        public string GetInvariantAmount() =>
+            TryGetAmountValue(out var amt) ? amt.ToString(CultureInfo.InvariantCulture) : "";
         
         public BigInteger GetTransferAmountInSmallestUnit() => 
             UnitConversion.Convert.ToWei(AmountValue, TokenDecimals);
@@ -157,7 +170,7 @@ namespace Nethereum.Wallet.UI.Components.SendTransaction.Models
                 return;
             }
             
-            if (!decimal.TryParse(Amount, out var amt))
+            if (!TryGetAmountValue(out var amt))
             {
                 AddCustomError(Keys.AmountMustBeValidNumber, nameof(Amount));
                 return;
@@ -175,7 +188,7 @@ namespace Nethereum.Wallet.UI.Components.SendTransaction.Models
         public bool ValidateAmountBalance()
         {
             if (string.IsNullOrWhiteSpace(Amount)) return false;
-            if (!decimal.TryParse(Amount, out var amt) || amt <= 0) return false;
+            if (!TryGetAmountValue(out var amt) || amt <= 0) return false;
             
             if (GetTransferAmountInSmallestUnit() > AvailableBalance)
             {
